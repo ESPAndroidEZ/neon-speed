@@ -3,6 +3,10 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-07
+- **Drifts build a multiplier** up to x5 the longer you hold one slide; banking a big one shows a label (SMOOTH up to NEON LEGEND!). Hitting a wall loses the open drift and drops you back to x1.
+- **Drift events show your total against the target** and your best drift on screen while you drive (playtest item 3). Drift Ring now needs 10,000 points (was 8,000), because long slides around the circle score much more now.
+- **Traffic is worth something now:** slip past a car close and fast in Free Drive for a little nitro and a growing style combo; crash into traffic and the combo is gone.
+- **New settings (Advanced > Driving): Free Drive traffic** (none, light, normal, heavy; street challengers always drive) and **Police in Free Drive** (on by default, or off to cruise in peace).
 - **Events are easy to tell apart:** every kind of event has its own colour, the same on the street, the minimap, the full map and its legend (circuit violet, sprint gold, drift lime, drag blue, challengers orange, shops mint, story pink).
 - **The minimap points the way:** the nearest six things to do (up to 1.5 km away) show as coloured arrows on the minimap's edge.
 - **Street driving style camera:** in a slide the camera swings further toward where the car is going, so you see the drift angle, and it leans a few degrees into turns (never more than 5, builds up smoothly). Classic style is unchanged (level horizon).
