@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-07
+- **Street chases (outruns) are free-form now.** No set route and no finish line: the challenger runs anywhere through the open districts. Pass them to take the lead, then pull 350 m clear to win; if they get past you, the lead swaps back. When you fall more than 60 m behind, an arrow under the chase bar points at them. After 5 minutes whoever is ahead wins. Inspired by the old Need for Speed chases, with our own numbers and words.
 - **New helper tool installed: OpenGame** (open-source game agent toolkit, outside the game repo in `~/opengame`). It gives Claude extra tools for headless playtesting, balance simulation and finding free 3D models and sprites. Nothing in the game changed. Usage reporting is switched off.
 
 ## 2026-11-25
