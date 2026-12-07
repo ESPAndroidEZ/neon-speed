@@ -7,25 +7,29 @@ import { aiTuning } from '../data/rivals';
 import { CHALLENGERS, FLOW_HOOK, type RoamFlow } from './roamFlow';
 import { RoamContact } from '../physics/roamContact';
 import type { CarController } from '../physics/carController';
-import { CityDriver, cityPath, nearestIndex, progressIndex, type CityPath } from '../physics/cityDriver';
+import { CityDriver, nearestIndex, progressIndex, type CityPath } from '../physics/cityDriver';
 import { resolveCarPair } from '../physics/carCollision';
 import { fillEnv, type PhysicsEnv } from '../physics/weatherLevels';
-import { findRoute } from '../core/route';
+import { chasePath, roamPath } from './outrunPlan';
 import { outrunHud } from '../ui/outrunHud';
 import { roamToast } from '../ui/roamToast';
 import { t } from '../i18n';
 
-/** Outrun rules (docs/research-open-world.md): first to the finish, or pull this far clear; lose when they lead by LOSE. */
-export const OUTRUN = { win: 300, lose: 400, minLen: 1000, maxLen: 1700, count: 3, cash: 1500, rep: 40, maxSecs: 240 } as const;
+/**
+ * Outrun rules (inspired by the free-form chases in docs/nfsu2-mechanics.md section 6, our own numbers): no route, no finish.
+ * Whoever leads by `gap` metres wins; the lead swaps when the chaser passes; after `overtime` s the leader wins.
+ * Arrow to the rival when behind by more than `arrow` m.
+ */
+export const OUTRUN = { gap: 350, arrow: 60, count: 3, cash: 1500, rep: 40, overtime: 300, replan: 1.5 } as const;
 /** Progress only counts within this distance (m) of the route; a shortcut through the same streets is fine. */
 const OFF_ROUTE = 45;
 const GRIP: Record<string, number> = { CLEAR: 1, RAIN: 0.72, SNOW: 0.63 };
 
-interface Run { racer: Racer; drv: CityDriver; path: CityPath; contact: RoamContact; pIdx: number; t: number; go: boolean; name: string; id: string; beat: number }
+interface Run { racer: Racer; drv: CityDriver; path: CityPath; contact: RoamContact; pIdx: number; t: number; go: boolean; name: string; id: string; beat: number; lead: 'rival' | 'player'; plan: number; seed: number; flow: RoamFlow }
 
 /**
- * The in-city outrun (Underground round): a challenger leaves traffic and races you along a GPS route through the
- * streets you are in. The rival is a real car (its own CarController, a RoamContact for the city, a racer view), steered
+ * The in-city outrun (Underground round): a challenger leaves traffic and runs anywhere through open districts; you
+ * chase, pass to take the lead, then pull away. The rival is a real car (its own CarController, a RoamContact for the city, a racer view), steered
  * by physics/cityDriver; catch-up only changes its target speed, at most +-9 %. Installed by game/flowLaunch.
  */
 export function installOutrun(d: { game: Game; store: SaveStore; hud: Hud; goTo: (x: number, z: number) => void }): { start(rival: FieldEntry, slot: number, x: number, z: number): void } {
@@ -42,21 +46,25 @@ export function installOutrun(d: { game: Game; store: SaveStore; hud: Hud; goTo:
     if (i >= 0) game.rm.racers.splice(i, 1);
     game.views.remove(r.racer);
     ui.hide();
-    d.goTo(NaN, NaN);
     if (won === null) return;
     if (won && store.claimRace(r.id)) { store.data.cash += OUTRUN.cash; store.addRep(OUTRUN.rep); store.commit(); }
     roamToast(won ? t('run.won', { name: r.name, cash: OUTRUN.cash.toLocaleString() }) : t('run.lost', { name: r.name }), won ? '#3ddc97' : '#ff5470', 4500);
   };
 
+  const grip = (): number => GRIP[game.weather] ?? 1;
+  /** The rival's next way: away through the city while it leads, toward the player while it chases. */
+  const replan = (r: Run, car: CarController): void => {
+    const rc = r.racer.car.state, pp = car.state.position, f = r.flow;
+    const path = r.lead === 'rival' ? roamPath(f.g, rc.position.x, rc.position.z, rc.heading, (dd) => f.open(dd), ++r.seed, grip()) : chasePath(f.g, rc.position.x, rc.position.z, pp.x, pp.z, grip());
+    r.plan = OUTRUN.replan;
+    if (!path) return;
+    r.path = path; r.drv = new CityDriver(path); r.drv.idx = progressIndex(path, rc.position.x, rc.position.z, 0); r.pIdx = nearestIndex(path, pp.x, pp.z);
+  };
+
   const begin = (p: NonNullable<typeof pending>, flow: RoamFlow): void => {
-    const g = flow.g, nodes = g.nodes.filter((n) => n.edges.length >= 2);
-    const near = nodes.reduce((b, n) => (Math.hypot(n.x - p.x, n.z - p.z) < Math.hypot(b.x - p.x, b.z - p.z) ? n : b));
-    const far = nodes.filter((n) => { const k = Math.hypot(n.x - near.x, n.z - near.z); return k > OUTRUN.minLen * 0.7 && k < OUTRUN.maxLen * 0.8 && flow.open(n.district); });
-    let rt = null;
-    for (let k = 0; k < Math.min(8, far.length) && !rt; k++) { const r = findRoute(g, near.id, far[(p.slot * 37 + k * 11) % far.length].id); if (r && r.length > OUTRUN.minLen && r.length < OUTRUN.maxLen * 1.3) rt = r; }
-    if (!rt) { roamToast(t('ch.none')); return; }
-    const path = cityPath(g, rt.nodes, rt.edges, GRIP[game.weather] ?? 1);
-    if (contactFor !== flow) { contact = new RoamContact(g, flow.fs); contactFor = flow; } // the hash over the buildings is built once per city
+    const h0 = flow.traffic?.h[CHALLENGERS[p.slot]] ?? 0, path = roamPath(flow.g, p.x, p.z, h0, (dd) => flow.open(dd), p.slot, grip());
+    if (!path) { roamToast(t('ch.none')); return; }
+    if (contactFor !== flow) { contact = new RoamContact(flow.g, flow.fs); contactFor = flow; } // the hash over the buildings is built once per city
     const c = contact as RoamContact;
     c.traffic = flow.traffic;
     const racer = game.rm.addRacer('rival', p.rival.agent.name, aiTuning(p.rival.car, p.rival.upgrades), null, false);
@@ -66,8 +74,7 @@ export function installOutrun(d: { game: Game; store: SaveStore; hud: Hud; goTo:
     drv.idx = i0;
     const j = Math.min(path.s.length - 1, i0 + 2);
     racer.car.reset(path.x[i0], path.z[i0], Math.atan2(path.x[j] - path.x[i0], path.z[j] - path.z[i0]));
-    run = { racer, drv, path, contact: c, pIdx: 0, t: 0, go: false, name: p.rival.agent.name, id: `run:${Date.now().toString(36)}`, beat: OUTRUN.count + 1 };
-    d.goTo(path.x[path.x.length - 1], path.z[path.z.length - 1]);
+    run = { racer, drv, path, contact: c, pIdx: 0, t: 0, go: false, name: p.rival.agent.name, id: `run:${Date.now().toString(36)}`, beat: OUTRUN.count + 1, lead: 'rival', plan: OUTRUN.replan, seed: p.slot, flow };
     ui.show(run.name);
   };
 
@@ -88,17 +95,30 @@ export function installOutrun(d: { game: Game; store: SaveStore; hud: Hud; goTo:
     r.contact.update(rc);
     r.racer.contact.pitch = r.contact.pitch;
     resolveCarPair(car, rc);
-    // the player's progress on the route (a full search when far off it: a shortcut, a respawn)
-    const pp = car.state.position;
-    let pi = progressIndex(r.path, pp.x, pp.z, r.pIdx);
-    if ((r.path.x[pi] - pp.x) ** 2 + (r.path.z[pi] - pp.z) ** 2 > 3600) pi = nearestIndex(r.path, pp.x, pp.z);
-    if ((r.path.x[pi] - pp.x) ** 2 + (r.path.z[pi] - pp.z) ** 2 < OFF_ROUTE * OFF_ROUTE) r.pIdx = pi; // off the route: progress waits (no win by driving away)
-    const me = r.path.s[r.pIdx], them = r.drv.distance, lead = me - them, L = r.path.length;
+    const pp = car.state.position, rp = rc.state.position, apart = Math.hypot(pp.x - rp.x, pp.z - rp.z);
+    let gap: number;
+    if (r.lead === 'rival') { // the player chases along the rival's way (off it: the straight distance)
+      let pi = progressIndex(r.path, pp.x, pp.z, r.pIdx);
+      if ((r.path.x[pi] - pp.x) ** 2 + (r.path.z[pi] - pp.z) ** 2 > 3600) pi = nearestIndex(r.path, pp.x, pp.z);
+      const on = (r.path.x[pi] - pp.x) ** 2 + (r.path.z[pi] - pp.z) ** 2 < OFF_ROUTE * OFF_ROUTE;
+      if (on) r.pIdx = pi;
+      gap = on ? Math.max(apart, r.drv.distance - r.path.s[r.pIdx]) : apart;
+      if (r.go && on && r.path.s[r.pIdx] > r.drv.distance + 4 && apart < 30) { r.lead = 'player'; hud.popUp(t('run.youLead'), '#3ddc97'); replan(r, car); }
+      else if (r.drv.distance > r.path.length - 150) replan(r, car); // keep running: a new way before this one ends
+    } else { // the rival chases the player: re-planned toward them; it takes the lead back by getting past
+      r.plan -= dt;
+      if (r.plan <= 0 || r.drv.distance > r.path.length - 10) replan(r, car);
+      gap = Math.max(apart, r.path.length - r.drv.distance);
+      const fx = Math.sin(car.state.heading), fz = Math.cos(car.state.heading);
+      if (apart < 14 && (rp.x - pp.x) * fx + (rp.z - pp.z) * fz > 4) { r.lead = 'rival'; hud.popUp(t('run.theyLead'), '#ff5470'); replan(r, car); }
+    }
+    const lead = r.lead === 'player' ? gap : -gap;
     r.drv.pace = 1 + Math.max(-0.09, Math.min(0.09, lead / 2000)); // catch-up: a target-speed change only, capped like the race AI
-    ui.update(L - Math.max(me, them), lead, OUTRUN.win, OUTRUN.lose);
+    const behind = r.lead === 'rival' && gap > OUTRUN.arrow ? Math.atan2(rp.x - pp.x, rp.z - pp.z) - car.state.heading : null;
+    ui.update(r.lead === 'player', lead, OUTRUN.gap, behind);
     if (!r.go) return true;
-    if (me > L - 20 || lead > OUTRUN.win) end(true);
-    else if (them > L - 20 || -lead > OUTRUN.lose || r.t > OUTRUN.maxSecs) end(false);
+    if (lead >= OUTRUN.gap || (r.t > OUTRUN.overtime && r.lead === 'player')) end(true);
+    else if (-lead >= OUTRUN.gap || r.t > OUTRUN.overtime) end(false);
     return true;
   };
 

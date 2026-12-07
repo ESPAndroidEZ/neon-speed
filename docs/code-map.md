@@ -210,6 +210,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - menuLook.ts (14) Bloom is eased down in the menus: a white car facing the camera with its headlights on ... | fn attachMenuLook
 - nitroCue.ts (31) Nitro tank cues (display only): "EMPTY" when a burn runs the tank dry, then "READY" onc... | class NitroCue; const NITRO_EMPTY_AT, NITRO_READY_AT; type NitroCueKind
 - onlineRace.ts (107) The player as the room sees them: name and garage car. | fn installOnline; const saveOnlineName; iface OnlineDeps, Online
+- outrunPlan.ts (33) Routes for the in-city outrun (free-form chase, docs/nfsu2-mechanics.md section 6): the... | fn roamPath, chasePath
 - pause.ts (65) Pause state and saving: pause on Esc or a hidden tab, autosave when pausing or leaving,... | class PauseController
 - pauseStatus.ts (24) Pure text for the line under PAUSED: "LAP 2/3 · P3/6 · 1:24.1". No DOM, no i18n (labels... | fn pauseStatus; iface PauseStatusInput
 - photoFinish.ts (18) A photo finish: the top two finishers crossed the line within PHOTO_GAP seconds, and th... | fn isPhotoFinish; const PHOTO_GAP
@@ -228,7 +229,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - roamHeat.ts (103) Free Drive police (docs/nfs-vision.md section 2): a speed camera flash at 200 km/h or a... | class RoamHeat
 - roamMarkers.ts (38) The full map's markers (race rings, drift zones, speed cameras, car meet, tokens not ye... | fn roamMarkers
 - roamMissions.ts (73) Free Drive missions (data in data/world/missions.ts, logic in core/missions.ts): an off... | class RoamMissions
-- roamOutrun.ts (111) Outrun rules (docs/research-open-world.md): first to the finish, or pull this far clear... | fn installOutrun; const OUTRUN
+- roamOutrun.ts (131) Outrun rules (inspired by the free-form chases in docs/nfsu2-mechanics.md section 6, ou... | fn installOutrun; const OUTRUN
 - roamProgress.ts (85) Free Drive progress in the profile save (`SaveData.roam`): camera / drift-zone bests an... | class RoamProgress
 - roamStory.ts (155) Between the city (RoamStory.step) and the launcher (game/storyPinLaunch.ts): which ring... | class RoamStory; const STORY_HOOK, whoAt
 - roamStuck.ts (22) Free Drive stuck detector (pure): the car is stuck when it is on the gas but not moving... | class RoamStuck
@@ -406,7 +407,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - noSelect.ts (7) Long-press on a phone must never select text, open a context menu or the image/link cal... | fn installNoSelect
 - nowPlaying.ts (34) The tiny "Now playing: <song>" line (Settings > Advanced > Sound, on by default). The m... | fn setNowPlaying
 - onlineMenu.ts (97) Online screen: name, create or join a room by code; in the room the player list, the ho... | fn buildOnlineMenu
-- outrunHud.ts (37) The in-city outrun's bar under the Free Drive top bar: rival name, metres to the finish... | fn outrunHud; iface OutrunHud
+- outrunHud.ts (42) The in-city outrun's bar under the Free Drive top bar: rival name, pull away / close th... | fn outrunHud; iface OutrunHud
 - pauseMenu.ts (108) Extra buttons under the list (full screen, recalibrate tilt); nulls are skipped. | class PauseMenu; iface PauseHandlers
 - phoneCss.ts (19) Phone fixes from the UI audit (docs/ui-story.md): short landscape screens get a narrow ... | const PHONE_CSS
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource

@@ -18,6 +18,16 @@ const rt = findRoute(g, a.id, b.id)!, p = cityPath(g, rt.nodes, rt.edges), wet =
 check('route points every ~4 m', p.s.length > rt.length / 5 && Math.abs(p.length - rt.length) < rt.length * 0.05, `${p.s.length} points, ${p.length.toFixed(0)} m`);
 check('corner speeds bounded and lower in the wet', Math.max(...p.v) <= 62 && wet.v.every((v, i) => v <= p.v[i] + 1e-3), `max ${Math.max(...p.v).toFixed(1)} m/s`);
 check('progress search follows the route forward', progressIndex(p, p.x[50], p.z[50], 40) === 50 && nearestIndex(p, p.x[p.x.length - 3], p.z[p.z.length - 3]) === p.x.length - 3);
-check('outrun rules: win clear before the rival is clear, lengths sensible', OUTRUN.win < OUTRUN.lose && OUTRUN.minLen >= 800 && OUTRUN.maxLen <= 2500);
+check('outrun rules: a clear lead wins, arrow only when far behind, overtime', OUTRUN.gap >= 250 && OUTRUN.gap <= 500 && OUTRUN.arrow < OUTRUN.gap / 3 && OUTRUN.overtime >= 180);
+// the leader's way runs on through open districts; the chaser's way leads to the leader
+{
+  const { roamPath, chasePath } = await import('../src/game/outrunPlan.ts');
+  const rp = roamPath(g, a.x, a.z, 0, () => true, 1, 1), cp = chasePath(g, a.x, a.z, b.x, b.z, 1);
+  check('a fleeing route of 0.7-2.5 km exists', !!rp && rp.length > 700 && rp.length < 2500, rp ? rp.length.toFixed(0) : 'none');
+  check('the chase route ends at the leader', !!cp && Math.hypot(cp.x[cp.x.length - 1] - b.x, cp.z[cp.z.length - 1] - b.z) < 5);
+  const closed = roamPath(g, a.x, a.z, 0, (dd) => dd === a.district, 1, 1);
+  const { districtAt } = await import('../src/data/world/districtMap.ts');
+  check('a fleeing route ends in an open district', !closed || districtAt(closed.x[closed.x.length - 1], closed.z[closed.z.length - 1]) === a.district);
+}
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASS');
 process.exit(failed ? 1 : 0);
