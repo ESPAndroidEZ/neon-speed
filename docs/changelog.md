@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-07
+- **Free Drive streets are solid:** street lights, fire hydrants, benches and bus shelters stop the car now; bins get knocked through and cost a little speed. The narrow gaps between buildings the car could slip into (mostly downtown and the old town) are closed with filler buildings.
 - **Drifts build a multiplier** up to x5 the longer you hold one slide; banking a big one shows a label (SMOOTH up to NEON LEGEND!). Hitting a wall loses the open drift and drops you back to x1.
 - **Drift events show your total against the target** and your best drift on screen while you drive (playtest item 3). Drift Ring now needs 10,000 points (was 8,000), because long slides around the circle score much more now.
 - **Traffic is worth something now:** slip past a car close and fast in Free Drive for a little nitro and a growing style combo; crash into traffic and the combo is gone.
