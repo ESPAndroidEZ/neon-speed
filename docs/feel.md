@@ -18,6 +18,7 @@ Restore point: tag `driving-backup-2026-11-25`.
 | yaw damping | car data | x1.08 |
 | key steering at speed (rise / cross per s) | 3.4 / 9 | 4.6 / 11.5 |
 | camera at speed (distance / height / yaw lag) | 8.4 / 3.0 / 5 | 7.3 / 2.65 / 6.2 |
+| camera slide follow (share of the drift angle shown) / lean into turns | 0.5 / 0 | 0.72 / 1.8 deg per g, max 5 deg, ~0.5 s filter (2026-12-07) |
 | nitro FOV kick / edge blur | 8 deg / 0.15 | 12 deg / 0.4 |
 
 ## Lab numbers (`npx tsx tests/lab/feel.mts classic|street`, flat pad, CLEAR)

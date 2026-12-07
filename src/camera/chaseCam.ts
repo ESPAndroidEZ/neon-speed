@@ -20,10 +20,14 @@ export interface ChaseTuning {
   fullSpeed: number;
   /** Camera shake multiplier (settings: Off 0, Low 0.5, Normal 1). Shake comes only from impacts and big slides. */
   shake: number;
+  /** Lean into the turn, degrees per g of sideways acceleration (0 = level horizon; Street style sets it). Capped at ROLL_MAX. */
+  roll: number;
 }
 
 /** Hard cap on the shake displacement per axis, metres. */
 const MAX_OFFSET = 0.3;
+/** Largest camera lean, radians (5 degrees). */
+const ROLL_MAX = 0.087;
 
 export function createChaseTuning(): ChaseTuning {
   return {
@@ -38,6 +42,7 @@ export function createChaseTuning(): ChaseTuning {
     yawLag: 5,
     fullSpeed: 65,
     shake: 0.5,
+    roll: 0,
   };
 }
 
@@ -64,6 +69,8 @@ export class ChaseCam implements CameraRig {
   private shakeT = 0;
   private slideAmp = 0;
   private slipFilt = 0;
+  /** Camera lean (rad), low-passed (~0.5 s) from the sideways g; positive banks left. */
+  private rollF = 0;
   /** Speed fraction for the zoom: it follows speed up quickly but eases down slowly, so a long handbrake slide does not pull the camera in (owner 2026-11-21). */
   private spFilt = 0;
   /** Line of sight (Free Drive sets it: RoamContact.rayFree): free fraction car -> camera; null = open roads (races). */
@@ -127,6 +134,7 @@ export class ChaseCam implements CameraRig {
       this.height = t.height * fr.height;
       this.gy = car.position.y;
       this.fov = fr.fov;
+      this.rollF = 0;
       this.ready = true;
     }
     this.yaw += wrapAngle(targetYaw - this.yaw) * (1 - Math.exp(-t.yawLag * frameDt));
@@ -134,6 +142,8 @@ export class ChaseCam implements CameraRig {
     this.height = damp(this.height, lerp(t.height, t.heightFast, sp) * fr.height, 3, frameDt);
     this.kick = damp(this.kick, this.nitro ? t.nitroKick : 0, this.nitro ? 4 : 2, frameDt);
     this.fov = damp(this.fov, fr.fov, 4, frameDt);
+    const latG = ((car.yawRate || 0) * car.speed) / 9.81; // yawRate > 0 = turning left
+    this.rollF = damp(this.rollF, clamp(latG * t.roll * (Math.PI / 180), -ROLL_MAX, ROLL_MAX), 2, frameDt);
 
     this.gy = damp(this.gy, car.position.y, 5, frameDt);
     const sy = Math.sin(this.yaw);
@@ -167,6 +177,7 @@ export class ChaseCam implements CameraRig {
       c.position.z += clamp(Math.sin(t * 6.2 + 2.1) * 0.5 * amp, -MAX_OFFSET, MAX_OFFSET);
     }
     c.lookAt(this._pose.lookAt);
+    if (this.rollF !== 0) c.rotateZ(this.rollF); // lean into the turn (Street style); rotateZ on the view axis allocates nothing
     if (c.fov !== this._pose.fov) {
       c.fov = this._pose.fov; // every frame: a dead band would turn the smooth zoom into visible steps
       c.updateProjectionMatrix();

@@ -1,4 +1,4 @@
-import { PerspectiveCamera } from 'three';
+import { PerspectiveCamera, Vector3 } from 'three';
 import { ChaseCam } from '../src/camera/chaseCam.ts';
 import { CarController } from '../src/physics/carController.ts';
 import { applyTuning, createDefaultTuning } from '../src/physics/carTuning.ts';
@@ -160,6 +160,22 @@ check('nitro kick is smooth (no jitter)', n.pos < POS_MAX && n.fov < FOV_MAX, `f
   const back = Math.hypot(cam.pose.position.x, cam.pose.position.z);
   check('spring arm: in at once behind a wall', near < far * 0.45, `${far.toFixed(2)} -> ${near.toFixed(2)} m`);
   check('spring arm: out slowly, then all the way', mid < far * 0.75 && Math.abs(back - far) < 0.05, `${mid.toFixed(2)} then ${back.toFixed(2)} m`);
+}
+// Street style leans into turns (a few degrees, capped, smooth); Classic keeps a level horizon
+{
+  const { chaseStyle } = await import('../src/camera/cameraStyle.ts');
+  const lean = (style: 'CLASSIC' | 'STREET', yawRate: number, frames: number): number => {
+    const cam = new PerspectiveCamera(60, 16 / 9, 0.1, 500), ch = new Cam(cam);
+    chaseStyle(ch.tuning, style);
+    ch.setTarget({ position: { x: 0, y: 0, z: 0 }, heading: 0, velocity: { x: 0, y: 0, z: 0 }, speed: 30, yawRate, slipAngle: 0 });
+    for (let i = 0; i < frames; i++) ch.update(1 / 60);
+    const right = new Vector3(1, 0, 0).applyQuaternion(cam.quaternion); // the camera's right axis in the world
+    return (Math.asin(right.y) * 180) / Math.PI; // > 0: right side up = leaning left
+  };
+  const classic = lean('CLASSIC', 0.5, 120), left = lean('STREET', 0.5, 120), right = lean('STREET', -0.5, 120), hard = lean('STREET', 3, 120), early = lean('STREET', 0.5, 6);
+  check('Classic camera keeps a level horizon in a turn', Math.abs(classic) < 0.01, `${classic.toFixed(3)} deg`);
+  check('Street camera leans 2-5 deg INTO a 1.5 g turn (left turn = lean left), mirrored', left > 2 && Math.abs(left) <= 5.01 && Math.abs(left + right) < 0.01, `${left.toFixed(2)} / ${right.toFixed(2)} deg`);
+  check('the lean is capped at 5 deg and builds up smoothly (no snap)', Math.abs(hard) <= 5.01 && Math.abs(early) < Math.abs(left) * 0.4, `hard ${hard.toFixed(2)}, after 0.1 s ${early.toFixed(2)} deg`);
 }
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASS');
 process.exit(failed ? 1 : 0);
