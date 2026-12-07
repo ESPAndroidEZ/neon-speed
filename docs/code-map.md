@@ -56,6 +56,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - driftZones.ts (54) A drift zone: a circle around a big junction (x, z, radius m). | fn placeDriftZones; class DriftRun; iface DriftZone
 - duels.ts (24) One rival duel (docs/nfs-vision.md section 2): you against one named rival on their map... | fn duelsFor; const duelLevel, duelCash, duelFlag; iface Duel
 - engine.ts (218) Luminance above which pixels bloom. The pipeline is HDR, so emissive > 1 glows. | class Engine; const FIXED_DT; iface BloomSettings, EngineOptions
+- eventColors.ts (24) One colour per Free Drive marker kind, used everywhere: the rings on the street (world/... | const EVENT_HEX, EVENT_CSS, RACE_MARK, EDGE_KIND; type MarkerKind
 - feedbackForm.ts (35) Feedback form rules (shared by the form and its test; the server checks the same limits... | fn validateFeedback, buildPayload, ibanValid; const MIN_MESSAGE, MAX_MESSAGE, groupIban; type FeedbackKind, FeedbackError
 - fullscreen.ts (119) Full screen through the Fullscreen API with the webkit-prefixed fallback. The state alw... | fn lockLandscape; class FullscreenControl; const isNative, isIPhone, isStandalone; iface FsDocument; type FsMode
 - gameSave.ts (127) Bump when the snapshot layout changes, and add a step to MIGRATIONS. | fn parseSnapshot; class SaveSlots; const SAVE_VERSION, MANUAL_SLOTS; iface SaveSummary, GameSnapshot; type SlotId
@@ -68,6 +69,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - launch.ts (71) Launch timing at the 3-2-1 countdown (player only). The car is locked until GO; how lon... | class LaunchControl; iface LaunchData; type LaunchResult
 - leaderboard.ts (105) Online lap boards (server/api/scores.php). A board is one map + weather (with the weath... | class Leaderboard; const LB_QUEUE_KEY, boardKey, dailyKey; iface LbEntry, LbRow, LbBoard, LbStore; type LbResult
 - looks.ts (45) Look presets (docs/art-direction.md). A look multiplies the weather grade: exposure, bl... | fn setLook; const LOOKS, LOOK_IDS, look; iface Look; type LookId
+- mapEdge.ts (33) Minimap edge pointers (pure, no DOM): which far markers get an icon on the minimap's ri... | fn edgeDir; class EdgePick
 - math.ts (31) Easing: maps t in [0, 1] to eased progress in [0, 1]. | const TAU, clamp, lerp, smoothstep, damp, wrapAngle, linear, easeInCubic, easeOutCubic, easeInOutSine, easeInOutCubic; type Ease
 - medals.ts (41) Time Attack medals (docs/nfs-vision.md section 2): every map has a par time (a full-ski... | fn medalTimes, medalFor, driftMedal; const PAR, MEDALS, MEDAL_PAY, medalRank, driftTimes; type Medal
 - missions.ts (69) Where a mission wants you: resolved from a place name by the game (null = place not ava... | class MissionRunner; const MISSION_R; type Resolve, MissionEvent
@@ -224,10 +226,10 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - recap.ts (13) "Previously..." cards before the first event of a season chapter: once per save, skippa... | fn playRecap
 - repAward.ts (16) REP for a finished race (story events pay half as much again; a failed story event a th... | fn repNote
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
-- roamActivities.ts (169) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
-- roamFlow.ts (146) Traffic cars that are challengers (fixed pool slots: the pool recycles them around the ... | class RoamFlow; const CHALLENGERS, FLOW_HOOK
+- roamActivities.ts (170) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
+- roamFlow.ts (147) Traffic cars that are challengers (fixed pool slots: the pool recycles them around the ... | class RoamFlow; const CHALLENGERS, FLOW_HOOK
 - roamHeat.ts (103) Free Drive police (docs/nfs-vision.md section 2): a speed camera flash at 200 km/h or a... | class RoamHeat
-- roamMarkers.ts (38) The full map's markers (race rings, drift zones, speed cameras, car meet, tokens not ye... | fn roamMarkers
+- roamMarkers.ts (39) The full map's markers (race rings, drift zones, speed cameras, car meet, tokens not ye... | fn roamMarkers
 - roamMissions.ts (73) Free Drive missions (data in data/world/missions.ts, logic in core/missions.ts): an off... | class RoamMissions
 - roamOutrun.ts (131) Outrun rules (inspired by the free-form chases in docs/nfsu2-mechanics.md section 6, ou... | fn installOutrun; const OUTRUN
 - roamProgress.ts (85) Free Drive progress in the profile save (`SaveData.roam`): camera / drift-zone bests an... | class RoamProgress
@@ -375,7 +377,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - drivingSettings.ts (161) Copy the saved driving preferences into the physics singleton and the gamepad. | fn applyDrivingSettings, drivingRows
 - duelMenu.ts (37) Rival duels (docs/nfs-vision.md): one card per rival with their car, map and weather; a... | fn buildDuelMenu
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
-- eventsMenu.ts (63) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
+- eventsMenu.ts (64) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
 - feedback.ts (114) Small, non-identifying device facts that help with bug reports (only sent if the player... | fn openSupport
 - freeDriveButton.ts (10) main wires Free Drive here once it is installed (the menu is built before). | const setFreeDrive, freeDriveButton
 - fullscreenButton.ts (75) One-time "Add to Home Screen" card for iPhone Safari (no Fullscreen API there). `force`... | fn showHomescreenHint, fullscreenButton
@@ -417,9 +419,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - results.ts (102) Story events add an objective verdict and their own buttons. | class ResultsScreen; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
-- roamFullMap.ts (124) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap; type MarkerKind
+- roamFullMap.ts (127) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap
 - roamHud.ts (41) Free Drive top bar (menu style): Respawn and Pause icon buttons (phones have no keyboar... | fn roamHud; iface RoamHud
-- roamMap.ts (109) Free Drive minimap (rotates with the car) and full map (tap to set a waypoint; GPS rout... | fn roamMap; iface RoamMap
+- roamMap.ts (135) Rim pointers: the nearest EDGE_N things to drive to beyond the minimap's view, up to ED... | fn roamMap; iface RoamMap
 - roamMapCss.ts (12) Free Drive full map styles (menu look): canvas on the left, legend and buttons in a sid... | const MAP_CSS
 - roamOffer.ts (30) A small offer card under the Free Drive top bar (shops, challengers): title, one line, ... | fn roamOffer; iface RoamOffer
 - roamPause.ts (36) Free Drive pause: Resume, fast travel to a district, photo (PNG without the UI), respaw... | fn roamPause; iface RoamPause
@@ -504,7 +506,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - furnitureGeo.ts (55) Street furniture as plain boxes appended to a chunk's ROOFS arrays (the dark material t... | fn furnitureGeo
 - groundCarve.ts (57) Ground height with the roads laid in (W5.7 fix: on the hills the 16 m ground grid bulge... | fn groundAt
 - lockGates.ts (70) Where roads cross into another district: point, road heading, width, and the two distri... | fn roadCrossings; class LockGates
-- meetView.ts (28) The car meet: 8 parked show cars (instanced, lamps on) and a pink ring on the ground. 3... | fn meetGroup
+- meetView.ts (29) The car meet: 8 parked show cars (instanced, lamps on) and a pink ring on the ground. 3... | fn meetGroup
 - pedView.ts (44) Pedestrians as one instanced mesh (one draw call): a simple figure (body, head) with a ... | class PedView
 - pinView.ts (62) Story places as rings on the street with a light beam over the one that is next: all ri... | fn pinView; iface PinView
 - policeView.ts (44) The police cars: a dark body, a white door stripe and a light bar that flashes red and ... | fn policeView; iface PoliceView
@@ -517,7 +519,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - trafficShapes.ts (54) Traffic vehicle shapes for Neon Harbor (task 067, built by Claude): saloon, hatch, van,... | fn trafficShape; const TRAFFIC_VARIANTS; iface TrafficShape; type TrafficVariant
 - trafficView.ts (122) Body paints of the traffic cars (muted, so the player's car stands out). | fn carShapes; class TrafficView
 - trapView.ts (25) Speed cameras as one static mesh (one draw call): a dark post at the kerb with a glowin... | fn trapMesh
-- zoneView.ts (23) Drift zones as glowing rings on the ground: every zone in one mesh (one draw call). | fn zoneMesh
+- zoneView.ts (30) Glowing rings on the ground (drift zones, race starts, shops): every ring in one mesh (... | fn zoneMesh
 ## src/world
 - partsHoods.ts (54) | const HOOD_MORE
 - partsSkirts.ts (55) | const SKIRTS_MORE

@@ -8,8 +8,12 @@ import { t } from '../i18n';
 import { toast } from './uiKit';
 import { fullMap, MK, ROAD_COL, type MapState, type Marker } from './roamFullMap';
 import { injectRoamCss } from './roamCss';
+import { EDGE_KIND } from '../core/eventColors';
+import { edgeDir, EdgePick } from '../core/mapEdge';
 
 const VIEW = 640; // metres across the minimap
+/** Rim pointers: the nearest EDGE_N things to drive to beyond the minimap's view, up to EDGE_FAR metres away. */
+const EDGE_N = 6, EDGE_FAR = 1500, EDGE_IN = VIEW / 2 - 20;
 
 export interface RoamMap { update(dt: number, x: number, z: number, heading: number, traffic: RoamTraffic): void; open(): void; closeFull(): void; show(on: boolean): void; setMarkers(fn: () => readonly Marker[]): void; readonly fullOpen: boolean; waypoint(x: number, z: number): void; clearWaypoint(): void; readonly route: Route | null }
 
@@ -25,6 +29,7 @@ export function roamMap(g: RoadGraph, chunks: readonly ChunkInfo[], roads: RoadI
   const n = chunkCount(g), stamp = new Uint32Array(g.edges.length), onRoute = new Uint8Array(g.edges.length);
   let frame = 1, acc = 0, stray = 0, route: Route | null = null, wx = 0, wz = 0, px = 0, pz = 0, ph = 0;
   const hit = createRoadHit();
+  const edge = new EdgePick(EDGE_N), dir = { x: 0, y: 0 };
 
   const setRoute = (r: Route | null): void => {
     st.route = r;
@@ -64,15 +69,36 @@ export function roamMap(g: RoadGraph, chunks: readonly ChunkInfo[], roads: RoadI
     }
     mc.fillStyle = '#ffffffaa';
     for (let i = 0; i < traffic.agents.length; i++) mc.fillRect(traffic.x[i] - 3, traffic.z[i] - 3, 6, 6);
-    const near = (m: Marker): boolean => Math.abs(m.x - px) < VIEW / 2 && Math.abs(m.z - pz) < VIEW / 2;
-    for (const m of st.markers()) if (m.k !== 'token' && m.k !== 'storyLock' && near(m)) { mc.fillStyle = MK[m.k]; mc.beginPath(); mc.arc(m.x, m.z, m.k === 'story' ? 24 : 16, 0, Math.PI * 2); mc.fill(); }
+    const ms = st.markers();
+    edge.reset();
+    for (let i = 0; i < ms.length; i++) {
+      const m = ms[i], d = Math.hypot(m.x - px, m.z - pz);
+      if (d < EDGE_IN) { if (m.k !== 'token' && m.k !== 'storyLock') { mc.fillStyle = MK[m.k]; mc.beginPath(); mc.arc(m.x, m.z, m.k === 'story' ? 24 : 16, 0, Math.PI * 2); mc.fill(); } }
+      else if (EDGE_KIND[m.k]) edge.offer(i, d, EDGE_IN, EDGE_FAR);
+    }
     if (route) { mc.fillStyle = '#ff2a9d'; mc.beginPath(); mc.arc(wx, wz, 16, 0, Math.PI * 2); mc.fill(); }
     mc.restore();
+    drawEdge(ms, s);
     mc.fillStyle = '#e8f6ffcc'; mc.font = `700 ${11 * dpr}px system-ui`; mc.textAlign = 'center'; // N marker: where north is
     const nr = s / 2 - 10 * dpr; // north (+Z) after the heading rotation points to (sin h, -cos h)
     mc.fillText('N', s / 2 + Math.sin(ph) * nr, s / 2 - Math.cos(ph) * nr + 4 * dpr);
     mc.fillStyle = '#ff2a9d'; // the player: an arrow pointing up
     mc.beginPath(); mc.moveTo(s / 2, s / 2 - 9 * dpr); mc.lineTo(s / 2 + 6 * dpr, s / 2 + 7 * dpr); mc.lineTo(s / 2 - 6 * dpr, s / 2 + 7 * dpr); mc.fill();
+  };
+
+  // far things on the rim (screen space, nearest drawn last = on top), each with a small arrow pointing outward
+  const drawEdge = (ms: readonly Marker[], s: number): void => {
+    mc.strokeStyle = '#05060d'; mc.lineWidth = 1.5 * dpr;
+    for (let j = edge.count - 1; j >= 0; j--) {
+      const m = ms[edge.idx[j]], k = 1 - 0.35 * (edge.dist[j] / EDGE_FAR), r = s / 2 - 12 * dpr, c = s / 2;
+      edgeDir(m.x - px, m.z - pz, ph, dir);
+      mc.fillStyle = MK[m.k];
+      mc.beginPath(); mc.moveTo(c + dir.x * (s / 2 - 1.5 * dpr), c + dir.y * (s / 2 - 1.5 * dpr)); // arrow tip on the rim
+      mc.lineTo(c + dir.x * (r + 3 * dpr) - dir.y * 4 * dpr, c + dir.y * (r + 3 * dpr) + dir.x * 4 * dpr);
+      mc.lineTo(c + dir.x * (r + 3 * dpr) + dir.y * 4 * dpr, c + dir.y * (r + 3 * dpr) - dir.x * 4 * dpr);
+      mc.fill();
+      mc.beginPath(); mc.arc(c + dir.x * r, c + dir.y * r, 5.5 * dpr * k, 0, Math.PI * 2); mc.fill(); mc.stroke();
+    }
   };
 
   const st: MapState = { px: 0, pz: 0, ph: 0, wx: 0, wz: 0, route: null, markers: () => [] };

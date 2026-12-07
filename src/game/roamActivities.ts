@@ -6,6 +6,7 @@ import { crossed, placeSpeedTraps, trapTier, TRAP_TIERS, TRAP_TIER_REP, type Spe
 import { trapMesh } from '../world/open/trapView';
 import { DriftRun, placeDriftZones, type DriftZone } from '../core/driftZones';
 import { zoneMesh } from '../world/open/zoneView';
+import { EVENT_HEX, RACE_MARK } from '../core/eventColors';
 import { MeetWatch, placeCarMeet } from '../core/carMeet';
 import { meetGroup } from '../world/open/meetView';
 import type { RoamContact } from '../physics/roamContact';
@@ -76,11 +77,11 @@ export class RoamActivities {
     const cams = trapMesh(this.traps);
     this.zones = placeDriftZones(g);
     this.run = new DriftRun(this.zones);
-    const rings = zoneMesh(this.zones);
+    const rings = zoneMesh(this.zones, EVENT_HEX.zone);
     this.races = new CityRaceSpots(g);
     this.where = new RoamWhere(g, contact.roads);
     this.disposers.push(() => this.where.dispose());
-    const starts = zoneMesh(this.races.races.map((r) => ({ x: r.x, z: r.z, r: RING })), 0xffb020);
+    const starts = zoneMesh(this.races.races.map((r) => ({ x: r.x, z: r.z, r: RING, color: EVENT_HEX[RACE_MARK[r.kind]] })));
     group.add(cams, rings, starts);
     const meet = placeCarMeet(g, this.zones);
     this.meetSpot = meet;
