@@ -6,13 +6,16 @@ import { t } from '../i18n';
 import { button, h } from './uiKit';
 import { injectRoamCss } from './roamCss';
 
-export type MarkerKind = 'race' | 'trap' | 'zone' | 'meet' | 'token' | 'job' | 'story' | 'storyDone' | 'storyLock' | 'cop' | 'sprint' | 'drift' | 'drag' | 'run' | 'challenger' | 'garage' | 'parts' | 'paint' | 'lock';
+import { EVENT_CSS, type MarkerKind } from '../core/eventColors';
+
+export type { MarkerKind };
 export interface Marker { x: number; z: number; k: MarkerKind; label?: string }
 /** What the minimap owns and the full map reads. */
 export interface MapState { px: number; pz: number; ph: number; wx: number; wz: number; route: Route | null; markers: () => readonly Marker[] }
 
 export const ROAD_COL: Readonly<Record<string, string>> = { highway: '#8fa8d8', bridge: '#8fa8d8', avenue: '#cfd6e6', runway: '#5a6070' };
-export const MK: Record<MarkerKind, string> = { race: '#ffd27d', trap: '#ff5470', zone: '#7dff9a', meet: '#b46bff', token: '#18d8ff', job: '#ffffff', story: '#ff3aa6', storyDone: '#3ddc97', storyLock: '#6a7286', cop: '#4d8dff', sprint: '#ffb020', drift: '#7dff9a', drag: '#ff8a3d', run: '#ff2a9d', challenger: '#ff2a9d', garage: '#7dffcf', parts: '#7dffcf', paint: '#7dffcf', lock: '#3a4050' };
+/** Marker colours: the shared table in core/eventColors (also used by the rings on the street). */
+export const MK: Readonly<Record<MarkerKind, string>> = EVENT_CSS;
 /** Event and place icons: a letter on the dot (the same letter in the legend). */
 export const GLYPH: Partial<Record<MarkerKind, string>> = { race: 'C', sprint: 'S', drift: 'D', drag: '»', run: '!', challenger: '!', garage: 'G', parts: 'T', paint: 'P', lock: '×' };
 const KEYS: MarkerKind[] = ['story', 'storyDone', 'storyLock', 'race', 'sprint', 'drift', 'drag', 'challenger', 'garage', 'parts', 'paint', 'lock', 'zone', 'trap', 'meet', 'token'];

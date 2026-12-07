@@ -8,6 +8,7 @@ import { placeShops, shopAt, type Shop } from '../core/shops';
 import { districtAt } from '../data/world/districtMap';
 import { heightAt } from '../world/roads/height';
 import { zoneMesh } from '../world/open/zoneView';
+import { EVENT_HEX } from '../core/eventColors';
 import { LockGates } from '../world/open/lockGates';
 import { t } from '../i18n';
 import { roamToast } from '../ui/roamToast';
@@ -68,8 +69,8 @@ export class RoamFlow {
     this.busy = busy;
     this.shops = placeShops(g, avoid);
     this.centres = districtCentres(g);
-    this.ring = zoneMesh(this.shops.map((s) => ({ x: s.x, z: s.z, r: 10 })), 0x7dffcf);
-    this.marks = new InstancedMesh(new OctahedronGeometry(0.75), new MeshBasicMaterial({ color: 0xff2a9d }), CHALLENGERS.length);
+    this.ring = zoneMesh(this.shops.map((s) => ({ x: s.x, z: s.z, r: 10, color: EVENT_HEX[s.kind] })));
+    this.marks = new InstancedMesh(new OctahedronGeometry(0.75), new MeshBasicMaterial({ color: EVENT_HEX.challenger }), CHALLENGERS.length);
     this.marks.frustumCulled = false;
     this.gates = new LockGates(g);
     group.add(this.ring, this.marks, this.gates.mesh);

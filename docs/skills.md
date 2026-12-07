@@ -54,6 +54,7 @@ For Claude and Qwen. Read this first, then `docs/handoff.md` (status), then `doc
 | city collisions, off-road, camera arm | `physics/obbHit.ts` (box vs box), `physics/roamContact.ts` (3 passes, seam fallback, CITY_OFF ground, `rayFree` camera line of sight), `wallHit(..., share)`; `camera/chaseCam.ts clip` (set by freeRoam); labs `tests/lab/roam-snag.mts`, `roam-offroad.mts` |
 | city traffic driving | `physics/idm.ts` (Intelligent Driver Model) used in `physics/roamTraffic.ts` step; respawn out of the view cone; test `roam-traffic-check` |
 | in-city outrun (challengers) | `physics/cityDriver.ts` (route polyline, speed profile, pure pursuit), `game/roamOutrun.ts` (state, rules OUTRUN, rival racer + view, `FLOW_HOOK.tick`), `ui/outrunHud.ts`; lab `tests/lab/city-driver.mts`, test `city-driver-check`; research `docs/research-open-world.md` |
+| event colours, minimap rim pointers | ONE table `core/eventColors.ts` (`EVENT_HEX` numbers for three, `EVENT_CSS` for canvas/DOM, `RACE_MARK` city kind -> marker, `EDGE_KIND` = what gets a rim pointer); used by `ui/roamFullMap.ts MK` (map, legend, `ui/eventsMenu.ts`), `ui/roamMap.ts` (minimap + rim pointers: nearest 6 within 1.5 km, `core/mapEdge.ts` `edgeDir`/`EdgePick`), street rings `world/open/zoneView.ts` (per-ring vertex colour, still one draw call) from `roamActivities`/`roamFlow`/`meetView`; test `event-colors-check` |
 | server saving (player code, sync) | `core/serverSync.ts`, `boot.ts`, `ui/playerCode.ts`, `server/api/storage.php`, `server/db/*`, section 6 |
 
 ## 4. Playbooks

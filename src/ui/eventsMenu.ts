@@ -3,6 +3,7 @@ import type { CityKind, CityRace } from '../core/cityRace';
 import { areaOpen, AREA_REP } from '../core/areaLocks';
 import { repLevel } from '../core/rep';
 import { GLYPH, MK, type MarkerKind } from './roamFullMap';
+import { RACE_MARK } from '../core/eventColors';
 import { button, h } from './uiKit';
 import { t, tx } from '../i18n';
 import type { StringKey } from '../i18n';
@@ -13,7 +14,7 @@ let deps: EventsDeps | null = null;
 export const setEvents = (d: EventsDeps): void => { deps = d; };
 
 const TABS: readonly CityKind[] = ['circuit', 'sprint', 'drift', 'drag'];
-const MARK: Record<CityKind, MarkerKind> = { circuit: 'race', sprint: 'sprint', drift: 'drift', drag: 'drag', run: 'run' };
+const MARK: Record<CityKind, MarkerKind> = RACE_MARK;
 const mmss = (sec: number): string => `${Math.floor(sec / 60)}:${(sec % 60).toFixed(2).padStart(5, '0')}`;
 
 /**

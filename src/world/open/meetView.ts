@@ -3,6 +3,7 @@ import type { CarMeet } from '../../core/carMeet';
 import { heightAt } from '../roads/height';
 import { carShapes } from './trafficView';
 import { zoneMesh } from './zoneView';
+import { EVENT_HEX } from '../../core/eventColors';
 
 const PAINT = [0xff2a9d, 0x18d8ff, 0xffd27d, 0x7a5cff, 0x39ff88, 0xff6a3a, 0xe8e8f0, 0x14161c]; // show cars: loud paint
 
@@ -20,7 +21,7 @@ export function meetGroup(m: CarMeet): { group: Group; dispose(): void } {
     lamps.setMatrixAt(i, o.matrix);
     cars.setColorAt(i, c.setHex(PAINT[i % PAINT.length]));
   });
-  const ring = zoneMesh([m], 0xff2a9d);
+  const ring = zoneMesh([m], EVENT_HEX.meet);
   const group = new Group();
   group.name = 'car-meet';
   group.add(cars, lamps, ring);
