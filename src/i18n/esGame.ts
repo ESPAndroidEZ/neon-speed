@@ -43,6 +43,7 @@ export const ES_GAME: Record<keyof typeof EN_GAME, string> = {
   'rw.near': 'POR LOS PELOS', 'rw.slip': 'ESTELA', 'rw.clean': 'CURVA LIMPIA',
   'lap.done': 'VUELTA {n}',
   'drift.record': 'RÉCORD DE DERRAPE {n}',
+  'drift.l1': 'LIMPIO', 'drift.l2': '¡DE LADO!', 'drift.l3': '¡ÁNGULO ENORME!', 'drift.l4': '¡HUMAREDA!', 'drift.l5': '¡LEYENDA DE NEÓN!', 'drift.lost': 'DERRAPE PERDIDO', 'drift.total': '{n} / {target}', 'drift.best': 'mejor {n}',
   'nitro.empty': 'NITRO VACÍO', 'nitro.ready': 'NITRO LISTO',
   'lap.final': 'ÚLTIMA VUELTA',
   'weather.cueRAIN': 'LLUVIA ENTRANDO: MENOS AGARRE',

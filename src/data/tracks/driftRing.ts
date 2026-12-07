@@ -21,7 +21,7 @@ export const DRIFT_RING: TrackDef = {
   id: 'drift-ring',
   name: 'Drift Ring',
   district: 'Redline Docks',
-  blurb: 'A dock circle with no straights. Pitch the car in, hold the slide and keep the chain alive: 8,000 points wins.',
+  blurb: 'A dock circle with no straights. Pitch the car in, hold the slide and keep the chain alive: 10,000 points wins.',
   theme: 'port',
   type: 'drift',
   vertices: RING,
@@ -30,7 +30,7 @@ export const DRIFT_RING: TrackDef = {
   propsDensity: 0.3,
   defaultWeather: 'CLEAR',
   recommendedWeather: ['CLEAR', 'RAIN'],
-  driftTarget: 8000,
+  driftTarget: 10000,
 };
 
 /** Left-right sweepers in a long loop: every bend flips the slide, so the chain needs a clean transition. */

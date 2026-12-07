@@ -57,7 +57,7 @@ export function positionOf(racers: readonly Racer[], r: Racer): number {
 
 export function buildResult(racers: readonly Racer[], p: Racer, totalLaps: number): RaceResult {
   const position = positionOf(racers, p);
-  const drift = p.car.drift.bank + p.car.drift.chain;
+  const drift = p.car.drift.bank + p.car.drift.live;
   const base = PAYOUT[Math.min(position - 1, PAYOUT.length - 1)];
   const rows = racers
     .map((r) => ({ name: r.name, position: positionOf(racers, r), time: r.finished && !r.out ? r.finishTime : null, isPlayer: r.isPlayer }))

@@ -1,6 +1,8 @@
 import type { RaceTelemetry, Weather } from '../types/game';
 import { ArcGauge } from './gauge';
 import { onLangChange, t } from '../i18n';
+import { DriftHud } from './driftHud';
+import type { DriftScorer } from '../physics/driftScorer';
 
 const CSS = `
 #hud{position:fixed;inset:0;pointer-events:none;font:700 14px/1.1 system-ui,sans-serif;color:#e8f6ff;text-shadow:0 0 8px #18d8ff;--mr:max(18px,env(safe-area-inset-right),2.5vw);--ml:max(18px,env(safe-area-inset-left),2.5vw);--mt:max(14px,env(safe-area-inset-top),2vh);--mb:max(16px,env(safe-area-inset-bottom),2.5vh)}
@@ -41,9 +43,11 @@ export class Hud {
   private readonly gauge = new ArcGauge();
   private readonly lines = document.createElement('div');
   private readonly pop = document.createElement('div');
-  private lastTier = 0;
   private lastInfoKey = -1;
-  private lastScore = -1;
+  private readonly driftHud: DriftHud;
+  /** The player's drift scorer and the event's drift target (set every frame by game/raceFeedback; 0 = no target). */
+  driftSrc: DriftScorer | null = null;
+  driftTarget = 0;
   private weatherNow: Weather | null = null;
 
   /** Add a small HUD button (full screen) in the top-left button row; null is ignored. */
@@ -80,9 +84,10 @@ export class Hud {
     for (let i = 0; i < 3; i++) { const d = document.createElement('i'); this.lamps.push(d); this.lights.append(d); }
     this.root.append(style, this.lines, this.weather, this.info, this.banner, this.lights, this.drift, this.pop, br);
     parent.appendChild(this.root);
+    this.driftHud = new DriftHud(this.drift, (text, color) => this.popUp(text, color));
     onLangChange(() => {
       this.lastInfoKey = -1;
-      this.lastScore = -1; // labels re-render on the next update
+      this.driftHud.invalidate(); // labels re-render on the next update
       if (this.weatherNow) this.setWeather(this.weatherNow);
     });
   }
@@ -139,14 +144,6 @@ export class Hud {
     // edge speed lines fade in between 110 and 220 km/h
     const lo = Math.round(Math.max(0, Math.min(1, (tel.speedKph - 110) / 110)) * 85) / 100;
     if (lo !== this.lastLines) this.lines.style.opacity = String((this.lastLines = lo)); // style write (and string) only on change
-    if (tel.driftScore !== this.lastScore) {
-      const tier = Math.floor(tel.driftScore / 1000);
-      if (tier > this.lastTier) this.popUp(`+${tier * 1000}`, '#ff2a9d');
-      else if (tel.driftScore === 0 && this.lastScore > 600) this.popUp(t('hud.banked', { n: this.lastScore }), 'var(--green)');
-      this.lastTier = tier;
-      this.lastScore = tel.driftScore;
-      this.drift.textContent = `${t('hud.drift')} ${tel.driftScore}`;
-      this.drift.style.opacity = tel.driftScore > 0 ? '1' : '0';
-    }
+    this.driftHud.step(this.driftSrc, this.driftTarget);
   }
 }
