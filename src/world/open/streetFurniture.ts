@@ -12,7 +12,9 @@ export type FurnitureKind = (typeof FURNITURE_KINDS)[number];
 /** Floats per item: kind index, x, z, heading (facing the road), y (sidewalk surface). */
 export const FURN_STRIDE = 5;
 
-const LAMP_EVERY = 34, WALK_Y = 0.16, GAP = 6; // lamp spacing as chunkGeo; min gap between items on one side (m)
+/** Street lights: spacing along a road and the post's offset past the tarmac edge (m); chunkGeo draws them, physics/streetSolids makes them solid. */
+export const LAMP_EVERY = 34, LAMP_OUT = 0.6;
+const WALK_Y = 0.16, GAP = 6; // min gap between items on one side (m)
 const SKIP: ReadonlySet<string> = new Set(['highway', 'runway', 'bridge']);
 const DENSITY: Record<string, number> = { strip: 1, downtown: 1, oldtown: 0.8, harbour: 0.4, industrial: 0.4, hills: 0.3, bay: 0 };
 const NO_BENCH: ReadonlySet<string> = new Set(['harbour', 'industrial']);
@@ -31,6 +33,12 @@ function at(e: RoadGraph['edges'][number], s: number, lat: number, o: number[]):
   const cx = e.pts[k * 2] + tx * len * t, cz = e.pts[k * 2 + 1] + tz * len * t;
   o[0] = cx + tz * lat; o[1] = cz - tx * lat; o[2] = tx; o[3] = tz;
   o[4] = (e.ys ? e.ys[k] + (e.ys[k + 1] - e.ys[k]) * t : heightAt(cx, cz)) + WALK_Y;
+}
+
+/** Lamp posts of one edge (first at LAMP_EVERY / 2, alternate sides starting left): calls back x, z of each post. */
+export function lampPosts(e: RoadGraph['edges'][number], each: (x: number, z: number) => void): void {
+  const p = [0, 0, 0, 0, 0];
+  for (let s = LAMP_EVERY / 2, side = 1; s < e.length; s += LAMP_EVERY, side = -side) { at(e, s, side * (e.width / 2 + LAMP_OUT), p); each(p[0], p[1]); }
 }
 
 /** Items along the given edges (FURN_STRIDE floats each). */

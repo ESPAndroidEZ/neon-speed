@@ -32,12 +32,14 @@ for (const f of fs) {
 check('no building corner or centre on a road or sidewalk', onRoad === 0, String(onRoad));
 check('no building in the water', wet === 0, String(wet));
 let over = 0;
+const lots = generateFootprints(g, g.seed, false); // slit fillers (world/open/slitFill) tuck into both neighbours on purpose
+check('slit fillers come after the lots and are few', fs.length > lots.length && fs.length - lots.length < lots.length * 0.05 && lots.every((f, i) => f.x === fs[i].x), `${fs.length - lots.length} fillers`);
 const cell = new Map<string, number[]>();
-fs.forEach((f, i) => { const k = `${Math.floor(f.x / 100)},${Math.floor(f.z / 100)}`; (cell.get(k) ?? cell.set(k, []).get(k)!).push(i); });
-fs.forEach((f, i) => {
-  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (const j of cell.get(`${Math.floor(f.x / 100) + dx},${Math.floor(f.z / 100) + dz}`) ?? []) if (j > i && overlaps(f, fs[j])) over++;
+lots.forEach((f, i) => { const k = `${Math.floor(f.x / 100)},${Math.floor(f.z / 100)}`; (cell.get(k) ?? cell.set(k, []).get(k)!).push(i); });
+lots.forEach((f, i) => {
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (const j of cell.get(`${Math.floor(f.x / 100) + dx},${Math.floor(f.z / 100) + dz}`) ?? []) if (j > i && overlaps(f, lots[j])) over++;
 });
-check('no two buildings overlap', over === 0, String(over));
+check('no two building lots overlap', over === 0, String(over));
 const hit = createRoadHit();
 let facing = 0;
 for (const f of fs) {

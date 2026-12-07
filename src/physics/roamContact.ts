@@ -10,6 +10,8 @@ import { trafficSize } from './trafficSize';
 import { GridHash } from '../world/roads/spatial';
 import { SIDEWALK } from '../world/roads/grammar';
 import { obbHit, type ObbOut } from './obbHit';
+import { streetSolids, type StreetSolids } from './streetSolids';
+import { streetKnock, streetProbe, type BoxTest } from './streetContact';
 
 const HALF_W = 0.92, HALF_L = 2.1; // car half width / length (same as TrackContact)
 const POINTS: readonly (readonly [number, number])[] = [
@@ -24,16 +26,14 @@ const CITY_OFF = { grip: 0.72, drag: 0.26 };
 
 /**
  * Car vs the open city (pure, no allocation per step): tyre surface from the road index (asphalt, wet, kerb, grass),
- * road height (bridge deck profile or terrain), and walls: building footprints, the quay edge (water is a wall except on
+ * road height (bridge deck profile or terrain), and walls: building footprints, lamp posts and street furniture, the quay edge (water is a wall except on
  * a road such as the bridge) and the world border. Same wall response as races (`wallHit`).
  */
 export class RoamContact {
-  impact = 0;
-  scrape = 0;
+  impact = 0; scrape = 0;
+  bin = -1; // the street bin the car is rolling through (-1 none): one knock per bin
   readonly contact = { x: 0, z: 0 };
-  offroad = false;
-  groundY = 0;
-  pitch = 0;
+  offroad = false; groundY = 0; pitch = 0;
   /** Rain 0..1: low spots of the tarmac hold water. */
   rain = 0;
   /** City traffic: solid boxes; a car hit hard stops for a moment. */
@@ -45,15 +45,14 @@ export class RoamContact {
   onCop: ((i: number) => void) | null = null;
   /** The traffic car the last step hit (-1 none), for the police heat. */
   hitCar = -1;
-  private hitCop = -1;
-  private hitSide = 1;
+  private hitCop = -1; private hitSide = 1;
   readonly roads: RoadIndex;
   private readonly graph: RoadGraph;
   readonly fs: readonly Footprint[];
   private readonly hash: GridHash;
   private readonly hit = createRoadHit();
-  private wb = 0; private wnx = 0; private wnz = 0;
-  private pen = 0; private nx = 0; private nz = 0; private px = 0; private pz = 0; private share = 1; private ovx = 0; private ovz = 0;
+  readonly street: StreetSolids; private readonly boxTest: BoxTest; // lamp posts + street furniture (built once per city)
+  private wb = 0; private wnx = 0; private wnz = 0; private pen = 0; private nx = 0; private nz = 0; private px = 0; private pz = 0; private share = 1; private ovx = 0; private ovz = 0;
   private readonly ob: ObbOut = { pen: 0, nx: 0, nz: 0, px: 0, pz: 0 };
   private cx0 = 0; private cz0 = 0; private ch0 = 0;
   /** Last spot where the car touched nothing too deep (the seam fallback; a jump of over 6 m between steps is a teleport and clears it). */
@@ -65,12 +64,12 @@ export class RoamContact {
     this.roads = roads;
     this.hash = new GridHash(graph.half, 32);
     fs.forEach((f, i) => { const r = Math.hypot(f.hw, f.hd); this.hash.insert(i, f.x - r, f.z - r, f.x + r, f.z + r); });
+    this.street = streetSolids(graph, roads); this.boxTest = (x, z, r, hw, hd, share) => this.box(x, z, r, hw, hd, share);
   }
 
   update(car: CarController): void {
     const st = car.state, x = st.position.x, z = st.position.z;
-    this.impact = 0;
-    this.scrape = 0;
+    this.impact = 0; this.scrape = 0;
     const kind = this.roads.surfaceAt(x, z, this.rain);
     const sf = SURFACES[kind];
     this.offroad = kind === 'grass';
@@ -111,6 +110,7 @@ export class RoamContact {
     if (this.pen > 0.05 && this.clean) car.nudge(this.cleanX - st.position.x, this.cleanZ - st.position.z, -st.velocity.x * 0.8, -st.velocity.z * 0.8, 0);
     else if (this.pen <= 0.05) { this.cleanX = st.position.x; this.cleanZ = st.position.z; this.clean = true; }
     this.lastX = st.position.x; this.lastZ = st.position.z;
+    this.bin = streetKnock(this.street, car, HALF_W, HALF_L, this.bin); // bins: rolled through with a little speed lost
     if (this.hitCar >= 0 && this.impact > 2) { const a = this.traffic?.agents[this.hitCar], h = this.traffic?.h[this.hitCar] ?? 0, v = a?.speed ?? 0; this.traffic?.bump(this.hitCar, pvx - Math.sin(h) * v, pvz - Math.cos(h) * v, this.hitSide); } // the closing velocity shoves it
     if (this.hitCop >= 0 && this.impact > 2) this.onCop?.(this.hitCop);
   }
@@ -141,9 +141,8 @@ export class RoamContact {
       this.water(cx, cz);
       this.border(cx, cz);
     }
-    this.cars();
-    this.boxes(this.parked, false);
-    this.boxes(this.police, true);
+    this.cars(); this.boxes(this.parked, false); this.boxes(this.police, true);
+    streetProbe(this.street, x, z, this.boxTest); // lamp posts, hydrants, benches, bus shelters
   }
 
   private set(pen: number, nx: number, nz: number, px: number, pz: number, share = 1, ovx = 0, ovz = 0): boolean {

@@ -6,7 +6,7 @@ import { cornerOf } from './footprints';
 import { SIGNS } from '../city/signs';
 import { groundAt } from './groundCarve';
 import { roofDetails } from './roofKit';
-import { placeFurniture } from './streetFurniture';
+import { LAMP_EVERY, LAMP_OUT, placeFurniture } from './streetFurniture';
 import { furnitureGeo } from './furnitureGeo';
 
 /** Share of buildings with a shop sign on the front, per district (the Strip is wall-to-wall neon). */
@@ -20,7 +20,7 @@ export interface ChunkGeo { ground: Geo; water: Geo; road: Geo; walk: Geo; walls
 const geo = (): Geo => ({ pos: [], nrm: [], uv: [], idx: [] });
 const GROUND_N = 16; // ground grid per chunk: 8 m quads (16 m ones bulged through the hill roads)
 const ROAD_Y = 0.04, WALK_Y = 0.16;
-const LAMP_EVERY = 34, LAMP_H = 7, POOL_R = 9; // street lights: spacing along a road (m), post height, light pool radius
+const LAMP_H = 7, POOL_R = 9; // street lights: post height, light pool radius (spacing and kerb offset: streetFurniture)
 
 function quad(o: Geo, p: readonly number[], n: readonly number[], uv: readonly number[]): void {
   const b = o.pos.length / 3;
@@ -87,7 +87,7 @@ function lamps(pools: Geo, posts: Geo, e: RoadGraph['edges'][number], own: (x: n
     const len = e.cum[k + 1] - e.cum[k] || 1, t = (s - e.cum[k]) / len;
     const tx = (e.pts[k * 2 + 2] - e.pts[k * 2]) / len, tz = (e.pts[k * 2 + 3] - e.pts[k * 2 + 1]) / len;
     const cx = e.pts[k * 2] + tx * len * t, cz = e.pts[k * 2 + 1] + tz * len * t;
-    const px = cx + tz * side * (w + 0.6), pz = cz - tx * side * (w + 0.6); // post on the kerb
+    const px = cx + tz * side * (w + LAMP_OUT), pz = cz - tx * side * (w + LAMP_OUT); // post on the kerb (same spot as lampPosts)
     if (!own(px, pz)) continue;
     const y = yAt(e, k, cx, cz), ox = cx + tz * side * (w - 2.5), oz = cz - tx * side * (w - 2.5);
     quad(pools, [ox - POOL_R, y + ROAD_Y + 0.03, oz - POOL_R, ox + POOL_R, y + ROAD_Y + 0.03, oz - POOL_R, ox - POOL_R, y + ROAD_Y + 0.03, oz + POOL_R, ox + POOL_R, y + ROAD_Y + 0.03, oz + POOL_R], [0, 1, 0], [0, 0, 1, 0, 0, 1, 1, 1]);
