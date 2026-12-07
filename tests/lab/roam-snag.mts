@@ -32,7 +32,7 @@ export function overlapDepth(x: number, z: number, h: number, f: Footprint): num
 export interface SnagStats { runs: number; clipMax: number; clipMean: number; stuckRuns: number; keptGlancing: number }
 
 export function snagStats(n = 60): SnagStats {
-  const g = generateRoads(7), fs = generateFootprints(g), contact = new RoamContact(g, fs);
+  const g = generateRoads(7), fs = generateFootprints(g, g.seed, !process.env.SNAG_RAW), contact = new RoamContact(g, fs); // SNAG_RAW=1: without slit fillers (same sample as before them)
   const tu = applyTuning(createDefaultTuning(), CARS[0].tuning);
   let clipMax = 0, clipSum = 0, stuck = 0, runs = 0, kept = 0, glancing = 0;
   const inp = { throttle: 1, brake: 0, steer: 0, handbrake: false, nitro: false };

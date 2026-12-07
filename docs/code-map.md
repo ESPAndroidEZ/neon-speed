@@ -332,10 +332,12 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 ## src/physics
 - obbHit.ts (35) Box against box on the ground plane (separating axis test): the car's box (centre, head... | fn obbHit; iface ObbOut
 - obstacles.ts (27) A static circular obstacle (parked car half, bollard). | class ObstacleField; iface Obstacle
-- roamContact.ts (219) Share of a hit's impulse the player takes: a wall or a building takes none of it, a tra... | class RoamContact
+- roamContact.ts (218) Share of a hit's impulse the player takes: a wall or a building takes none of it, a tra... | class RoamContact
 - roamPeds.ts (104) A car this close (m) makes a pedestrian step back onto the far edge of the sidewalk; cl... | class RoamPeds
 - roamPolice.ts (159) Police cars on the road graph (pure, fixed pool): each cop drives along the quickest ro... | class RoamPolice; const COPS
 - roamTraffic.ts (219) Traffic lights: each axis gets green, then yellow, then the other axis (s). | fn lightFor, yellowLeft; class RoamTraffic; const LIGHT_GREEN, TRAFFIC_LAT_G
+- streetContact.ts (33) Obstacle box test of RoamContact (centre, rotation, half width, half depth): true when ... | fn streetProbe, streetKnock; type BoxTest
+- streetSolids.ts (51) Floats per solid: x, z, rotation (footprint axes), half width, half depth, kind. | fn streetSolids; const SOLID_STRIDE, SOLID_POST; iface StreetSolids
 - surfaces.ts (137) What the tyres feel at one spot. Reused by the caller; never allocated per query. | class SurfaceMap; const createSurfaceHit; iface Puddle, SurfaceHit; type SurfaceKind
 - trackContact.ts (128) Car vs the street (pure, no allocation). Each step: find the track position, apply verg... | class TrackContact
 - trafficKnock.ts (56) Knock-on for city traffic (owner playtest 2026-11-21 #11): a car the player hits is sho... | class TrafficKnock
@@ -500,7 +502,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - chunkGeo.ts (147) Share of buildings with a shop sign on the front, per district (the Strip is wall-to-wa... | fn chunkGeo; const triangles; iface Geo, ChunkGeo
 - chunkIndex.ts (37) Streaming cell size (m): the 6144 m world is 48 x 48 chunks. | fn chunkIndex; const CHUNK, chunkCount, cellOf, chunkKey
 - chunkMesh.ts (120) One shared material per chunk part (walls: one per district; a chunk uses its own): dra... | fn roamMaterials, chunkJob, disposeChunk; const SIDE_SHADE; iface RoamMaterials
-- footprints.ts (86) Free space between the sidewalk and a building front (m). | fn cornerOf, overlaps, generateFootprints
+- footprints.ts (87) Free space between the sidewalk and a building front (m). | fn cornerOf, overlaps, generateFootprints
 - furnitureGeo.ts (55) Street furniture as plain boxes appended to a chunk's ROOFS arrays (the dark material t... | fn furnitureGeo
 - groundCarve.ts (57) Ground height with the roads laid in (W5.7 fix: on the hills the 16 m ground grid bulge... | fn groundAt
 - lockGates.ts (70) Where roads cross into another district: point, road heading, width, and the two distri... | fn roadCrossings; class LockGates
@@ -510,8 +512,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - policeView.ts (44) The police cars: a dark body, a white door stripe and a light bar that flashes red and ... | fn policeView; iface PoliceView
 - roamLook.ts (73) Facade per district (docs/art-direction.md: downtown glass towers, old town brick, harb... | fn districtWalls, weatherSurfaces, districtFog
 - roofKit.ts (90) Roof clutter for Neon Harbor buildings (task 063, built by Claude): AC units, water tan... | fn roofDetails
+- slitFill.ts (86) Slits a car fits into (m): narrower ones already stop the car's box; wider ones read as... | fn slitFiller, fillSlits; const SLIT
 - streamer.ts (90) Time-sliced chunk streaming (pure: no three, no DOM). Chunks within `live` cells of the... | class Streamer; iface ChunkJob
-- streetFurniture.ts (75) Street furniture along Neon Harbor's sidewalks (task 063-067 set, built by Claude): bin... | fn placeFurniture; const FURNITURE_KINDS, FURN_STRIDE; type FurnitureKind
+- streetFurniture.ts (83) Street furniture along Neon Harbor's sidewalks (task 063-067 set, built by Claude): bin... | fn lampPosts, placeFurniture; const FURNITURE_KINDS, FURN_STRIDE, LAMP_EVERY; type FurnitureKind
 - timeOfDay.ts (102) Free Drive time of day (docs/nfs-vision.md section 4): night is the game's own look; th... | class TimeOfDay; const TODS; type Tod
 - tokenView.ts (25) Neon tokens as glowing diamonds: all of them in one instanced mesh (one draw call); a c... | fn tokenMesh
 - trafficShapes.ts (54) Traffic vehicle shapes for Neon Harbor (task 067, built by Claude): saloon, hatch, van,... | fn trafficShape; const TRAFFIC_VARIANTS; iface TrafficShape; type TrafficVariant

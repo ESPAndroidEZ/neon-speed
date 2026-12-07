@@ -1,10 +1,12 @@
 /* Free-roam contact (physics/roamContact.ts) with a real car: drives on the avenue with full grip, grass is slower,
  * buildings are walls (never inside one), the quay stops the car at the water, the Bay Bridge carries it over the water
- * on its deck, and the world border holds. */
+ * on its deck, and the world border holds; lamp posts stop the car, bins are rolled through, car-wide slits between buildings are closed. */
 import { CARS } from '../src/data/cars.ts';
 import { snagStats } from './lab/roam-snag.mts';
 import { offroadRun } from './lab/roam-offroad.mts';
 import { crashRuns } from './lab/roam-crash.mts';
+import { streetRuns } from './lab/roam-street.mts';
+import { gapStats } from './lab/roam-gaps.mts';
 import { generateRoads as genRoads2 } from '../src/world/roads/generate.ts';
 import { generateFootprints as genFp2 } from '../src/world/open/footprints.ts';
 import { CarController } from '../src/physics/carController.ts';
@@ -99,5 +101,12 @@ check('a head-on wall hit stops the car without throwing it back', cr.wall60 > -
 check('rear-ending a moving car keeps speed and shoves it on', cr.rear > 40 && cr.rearOther > 54, `you ${cr.rear.toFixed(0)} km/h, it ${cr.rearOther.toFixed(0)} km/h`);
 const sn = snagStats(200);
 check('no clipping into buildings (box contact, seam fallback)', sn.clipMax < 0.1, `max ${sn.clipMax.toFixed(2)} m, ${sn.stuckRuns} head-on stops`);
+// street solids and slit fillers (2026-12-07; playtest 2026-11-25: posts and furniture were not solid, narrow gaps drivable)
+const st = streetRuns();
+check('a lamp post stops the car (along the kerb, never through it)', st.posts >= 10 && st.postStops === st.posts && st.postPassed === 0, `${st.postStops}/${st.posts} stopped, ${st.postPassed} through`);
+check('a bin is rolled through with a little speed lost (once)', st.bins >= 10 && st.binThrough === st.bins && st.binKeep > 0.85 && st.binKeep < 0.95, `${st.binThrough}/${st.bins} through, keeps ${(st.binKeep * 100).toFixed(0)} %`);
+check('car-wide slits between buildings: drivable before, closed now', st.slits >= 10 && st.slitInRaw > 0 && st.slitInNow === 0, `${st.slits} slits, entered ${st.slitInRaw} without fillers, ${st.slitInNow} with`);
+const gs = gapStats();
+check('every car-wide slit gets a filler block', gs.slits > 100 && gs.open === 0, `${gs.slits} slits, ${gs.fillers} fillers, ${gs.open} open`);
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASS');
 process.exit(failed ? 1 : 0);

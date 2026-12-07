@@ -3,6 +3,7 @@ import { createRng } from '../../core/rng';
 import { GRAMMAR, SIDEWALK, isWater } from '../roads/grammar';
 import { RoadIndex, createRoadHit } from '../roads/roadIndex';
 import { GridHash } from '../roads/spatial';
+import { fillSlits } from './slitFill';
 
 /** Free space between the sidewalk and a building front (m). */
 const SETBACK = 1.5;
@@ -37,9 +38,9 @@ export function overlaps(p: Footprint, q: Footprint, pad = 0): boolean {
 /**
  * Buildings along every street, from the district grammar (lot frontage, depth, height, gap, empty share). Deterministic
  * for a graph and seed. A lot is dropped when any part of it is on a road or its sidewalk, in the water, or on another
- * building. Pure (no three): the chunk builder makes the meshes, the free-roam contact uses them as walls.
+ * building; slits a car fits between two neighbours get a filler block (slitFill). Pure (no three): the chunk builder makes the meshes, the free-roam contact uses them as walls.
  */
-export function generateFootprints(g: RoadGraph, seed = g.seed): Footprint[] {
+export function generateFootprints(g: RoadGraph, seed = g.seed, fill = true): Footprint[] {
   const rnd = createRng(seed * 7919 + 13);
   const idx = new RoadIndex(g);
   const hash = new GridHash(g.half, 64);
@@ -82,5 +83,5 @@ export function generateFootprints(g: RoadGraph, seed = g.seed): Footprint[] {
       }
     }
   }
-  return out;
+  return fill ? out.concat(fillSlits(out, g.half, clear)) : out; // close car-wide slits between neighbours (playtest 2026-11-25: drivable gaps)
 }
