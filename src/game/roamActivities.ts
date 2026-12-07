@@ -19,6 +19,7 @@ import { REP_FD } from '../core/rep';
 import { RoamHeat } from './roamHeat';
 import { WANTED_KMH } from '../core/police';
 import { RoamFlow } from './roamFlow';
+import { RoamStyle } from './roamStyle';
 
 /**
  * Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that follow). Built with the city,
@@ -63,6 +64,8 @@ export class RoamActivities {
   readonly flow: RoamFlow;
   /** Street and district line (task 066). */
   private readonly where: RoamWhere;
+  /** Close passes, traffic hits and the traffic amount setting (game/roamStyle). */
+  readonly style: RoamStyle;
 
   constructor(g: RoadGraph, group: Group, hud: Hud, contact: RoamContact, carName: () => string) {
     this.hud = hud;
@@ -71,6 +74,7 @@ export class RoamActivities {
     this.tokenView = tokenMesh(this.tokens.tokens, this.tokens.got);
     group.add(this.tokenView.mesh);
     this.carName = carName;
+    this.style = new RoamStyle(contact, hud);
     this.heat = new RoamHeat(g, group, hud, contact, { cash: () => this.onCash(0), pay: (n) => void this.onCash(n), rep: (n) => this.award(n) });
     this.traps = placeSpeedTraps(g);
     const cams = trapMesh(this.traps);
@@ -120,6 +124,7 @@ export class RoamActivities {
     this.flow.place(x, z);
     this.onPlace(x, z);
     this.where.reset();
+    this.style.place();
   }
 
   step(car: CarController, dt: number): void {
@@ -138,6 +143,7 @@ export class RoamActivities {
       this.hud.popUp(cash > 0 ? t('roam.tokenPay', { n: this.tokens.count, all: TOKEN_COUNT, cash: cash.toLocaleString() }) : t('roam.token', { n: this.tokens.count, all: TOKEN_COUNT }), cash > 0 ? '#ffd27d' : '#18d8ff');
     }
     this.where.update(dt, x, z);
+    this.style.step(car, dt);
     this.heat.step(car, dt);
     this.flow.step(car, dt);
     const ev = this.run.update(x, z, car.drift.bank + car.drift.chain);

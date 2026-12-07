@@ -54,6 +54,7 @@ For Claude and Qwen. Read this first, then `docs/handoff.md` (status), then `doc
 | city collisions, off-road, camera arm | `physics/obbHit.ts` (box vs box), `physics/roamContact.ts` (3 passes, seam fallback, CITY_OFF ground, `rayFree` camera line of sight), `wallHit(..., share)`; `camera/chaseCam.ts clip` (set by freeRoam); labs `tests/lab/roam-snag.mts`, `roam-offroad.mts` |
 | city traffic driving | `physics/idm.ts` (Intelligent Driver Model) used in `physics/roamTraffic.ts` step; respawn out of the view cone; test `roam-traffic-check` |
 | in-city outrun (challengers) | `physics/cityDriver.ts` (route polyline, speed profile, pure pursuit), `game/roamOutrun.ts` (state, rules OUTRUN, rival racer + view, `FLOW_HOOK.tick`), `ui/outrunHud.ts`; lab `tests/lab/city-driver.mts`, test `city-driver-check`; research `docs/research-open-world.md` |
+| city close passes, traffic-hit combo wipe, Traffic / Police settings | `core/cityStyle.ts` (pure CityStyle on a StyleCombo), `game/roamStyle.ts` (stepped in RoamActivities, popups, nitro, applies the traffic mask), `core/roamPrefs.ts` (`ROAM_PREFS`, `TRAFFIC_COUNT`, `TRAFFIC_POOL` 60, `trafficMask`; challengers always drive), `RoamTraffic.on` (off cars parked at 1e5, drawn at zero size), police off in `game/roamHeat.ts`; settings `traffic` / `roamPolice` (Advanced > Driving); test `roam-style-check` |
 | server saving (player code, sync) | `core/serverSync.ts`, `boot.ts`, `ui/playerCode.ts`, `server/api/storage.php`, `server/db/*`, section 6 |
 
 ## 4. Playbooks

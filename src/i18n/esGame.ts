@@ -56,6 +56,7 @@ export const ES_GAME: Record<keyof typeof EN_GAME, string> = {
   'menu.freeDrive': 'Conducción libre', 'roam.respawn': 'Reaparecer', 'roam.keys': 'Neon Harbor · R reaparecer · Esc pausa', 'roam.loading': 'Construyendo la ciudad… {n}/{of}',
   'roam.pause': 'Pausa', 'roam.travel': 'Viaje rápido', 'district.downtown': 'Centro', 'district.harbour': 'Puerto', 'district.oldtown': 'Casco Antiguo', 'district.strip': 'La Avenida', 'district.hills': 'Las Colinas', 'district.industrial': 'Zona Industrial', 'district.bay': 'La Bahía',
   'roam.mapBtn': 'Mapa (M)', 'map.race': 'Carrera urbana', 'map.zone': 'Zona de derrape', 'map.trap': 'Radar', 'map.meet': 'Quedada de coches', 'map.token': 'Ficha neón', 'map.zoomIn': 'Acercar al coche', 'map.zoomOut': 'Toda la ciudad', 'roam.map': 'Mapa', 'roam.mapHint': 'Toca un lugar para marcar el destino (tócalo otra vez para quitarlo). El norte está arriba.', 'roam.clear': 'Quitar ruta', 'roam.arrived': 'Has llegado',
+  'roam.close': '¡Por los pelos! x{m}', 'roam.comboLost': 'Choque con el tráfico: combo perdido', 'roam.styleBank': 'Estilo +{n}',
   'roam.trap': 'Radar: {v}', 'roam.trapBest': 'Radar: {v} · ¡nuevo récord!',
   'roam.token': 'Ficha de neón {n}/{all}', 'roam.tokenPay': 'Ficha de neón {n}/{all} · bonus {cash} $',
   'mission.go': 'Ir', 'mission.key': '(G)', 'mission.done': 'Trabajo hecho', 'mission.failed': 'Demasiado tarde', 'mission.paid': 'Cobras {cash} $', 'mission.late': 'Se acabó el tiempo. Vendrá otro encargo.',

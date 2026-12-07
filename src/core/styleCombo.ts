@@ -57,6 +57,9 @@ export class StyleCombo {
     }
   }
 
+  /** Take the drift scorer's current total as already counted (entering Free Drive, a teleport). */
+  sync(driftBank: number): void { this.bank = driftBank; }
+
   private note(e: 'link' | 'banked' | 'broken'): void {
     this.event = e;
     this.seq++;

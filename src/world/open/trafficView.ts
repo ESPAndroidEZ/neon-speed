@@ -6,6 +6,7 @@ import { lightFor } from '../../physics/roamTraffic';
 import { heightAt } from '../roads/height';
 import { TRAFFIC_VARIANTS, trafficShape } from './trafficShapes';
 import { trafficSize } from '../../physics/trafficSize';
+import { TRAFFIC_POOL } from '../../core/roamPrefs';
 
 /** Body paints of the traffic cars (muted, so the player's car stands out). */
 const PAINT = [0x2b2f3a, 0x8a8f99, 0x4a1c22, 0x1d3550, 0xc9c6bd, 0x3a3f2a, 0x0f1115, 0x5a4630];
@@ -47,7 +48,7 @@ export class TrafficView {
   private readonly g: RoadGraph;
   private readonly dispose0: () => void;
 
-  constructor(g: RoadGraph, count: number) {
+  constructor(g: RoadGraph, count = TRAFFIC_POOL) {
     this.g = g;
     const s = carShapes();
     const shapes = TRAFFIC_VARIANTS.map((v) => trafficShape(v));
@@ -86,10 +87,11 @@ export class TrafficView {
       const sz = trafficSize(t.agents[i].variant);
       o.position.set(t.x[i], heightAt(t.x[i], t.z[i]), t.z[i]);
       o.rotation.set(0, t.h[i], 0);
-      o.scale.set(1, 1, 1);
+      const on = t.on[i]; // a car switched off by Settings > Traffic is drawn at zero size
+      o.scale.set(on, on, on);
       o.updateMatrix();
       this.bodies[slot[i * 2]].setMatrixAt(slot[i * 2 + 1], o.matrix);
-      o.scale.set(sz[0] / 1.8, 1, sz[1] / 4.4); // the saloon's lamps stretched to this shape
+      o.scale.set((on * sz[0]) / 1.8, on, (on * sz[1]) / 4.4); // the saloon's lamps stretched to this shape
       o.updateMatrix();
       this.lamps.setMatrixAt(i, o.matrix);
     }

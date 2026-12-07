@@ -57,7 +57,7 @@ export function installFreeRoam(d: { engine: Engine; game: Game; hud: Hud; store
   let mapFromDrive = false; // the M key / map button opened the map over the drive (Back resumes), not from the pause menu
   let active = false, hinted = false; const stuck = new RoamStuck();
   let shownWeather: Weather | null = null;
-  const cars = new Float32Array(2 * 41);
+  const cars = new Float32Array(2 * 64); // the player + the traffic pool (core/roamPrefs TRAFFIC_POOL 60, tests/roam-style-check)
   const hit = createRoadHit(), p = { x: 0, z: 0 };
   const env: PhysicsEnv = fillEnv({ name: 'CLEAR', grip: 1, fogDensity: 0, fogColor: 0, precipitation: 0, roadRoughness: 0, level: 'NORMAL', yawDampMul: 1, assistMul: 1, rearGripMul: 1, intensity: 1 }, 'CLEAR', 'NORMAL');
 
@@ -70,7 +70,7 @@ export function installFreeRoam(d: { engine: Engine; game: Game; hud: Hud; store
       start: (i) => { const job = chunkJob(g, fs, ci[i], mats); return { next: () => { const r = job.next(); if (r.done) group.add(r.value); return r; } }; },
       dispose: (_i, c) => disposeChunk(c),
     });
-    const traffic = new RoamTraffic(g, 40), trafficView = new TrafficView(g, 40), contact = new RoamContact(g, fs);
+    const traffic = new RoamTraffic(g), trafficView = new TrafficView(g), contact = new RoamContact(g, fs);
     const peds = new RoamPeds(g, 30), pedView = new PedView(30);
     contact.traffic = traffic;
     group.add(trafficView.group, pedView.mesh);
