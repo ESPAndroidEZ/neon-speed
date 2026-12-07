@@ -6,3 +6,4 @@ dist/
 assets-src/
 logs/
 __pycache__/
+.claude/worktrees/

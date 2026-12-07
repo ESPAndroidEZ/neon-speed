@@ -3,6 +3,8 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-07
+- **Events are easy to tell apart:** every kind of event has its own colour, the same on the street, the minimap, the full map and its legend (circuit violet, sprint gold, drift lime, drag blue, challengers orange, shops mint, story pink).
+- **The minimap points the way:** the nearest six things to do (up to 1.5 km away) show as coloured arrows on the minimap's edge.
 - **Street driving style camera:** in a slide the camera swings further toward where the car is going, so you see the drift angle, and it leans a few degrees into turns (never more than 5, builds up smoothly). Classic style is unchanged (level horizon).
 - **Street chases (outruns) are free-form now.** No set route and no finish line: the challenger runs anywhere through the open districts. Pass them to take the lead, then pull 350 m clear to win; if they get past you, the lead swaps back. When you fall more than 60 m behind, an arrow under the chase bar points at them. After 5 minutes whoever is ahead wins. Inspired by the old Need for Speed chases, with our own numbers and words.
 - **New helper tool installed: OpenGame** (open-source game agent toolkit, outside the game repo in `~/opengame`). It gives Claude extra tools for headless playtesting, balance simulation and finding free 3D models and sprites. Nothing in the game changed. Usage reporting is switched off.
