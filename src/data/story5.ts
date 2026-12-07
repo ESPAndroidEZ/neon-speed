@@ -7,7 +7,7 @@ export const CHAPTER_5 = { id: 5, title: "The Bay Bridge", tagline: "One bridge.
 export const EVENTS_5: StoryEvent[] = [
   {
     id: 'c5-key', cutBefore: 'ch5-open', chapter: 5, trackId: 'drift-ring', title: "The Archive Key", blurb: "The key hangs under the old drift ring's lamp. Slide the whole ring clean to drop it.",
-    kind: 'drift', weather: 'CLEAR', laps: 3, rivals: [], skillScale: 1, needPosition: 1, driftTarget: 8000, bonus: 12000, unlocks: [],
+    kind: 'drift', weather: 'CLEAR', laps: 3, rivals: [], skillScale: 1, needPosition: 1, driftTarget: 10000, bonus: 12000, unlocks: [],
     card: "Slide until the lamp drops.",
     before: KEY_BEFORE, afterWin: KEY_WIN, afterLose: KEY_LOSE, loseAlt: [KEY_LOSE_2, KEY_LOSE_3],
   },

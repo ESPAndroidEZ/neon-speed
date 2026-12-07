@@ -35,7 +35,7 @@ export interface LapStats {
   driftPts: number;
 }
 
-export interface RunOpts { car: string; track: string; weather: Weather; bot: BotKind; laps?: number; seed?: number; assist?: AssistLevel; tune?: Partial<CarTuning>; mod?: (t: CarTuning, id: string) => void; trace?: string[] }
+export interface RunOpts { car: string; track: string; weather: Weather; bot: BotKind; laps?: number; seed?: number; assist?: AssistLevel; tune?: Partial<CarTuning>; mod?: (t: CarTuning, id: string) => void; trace?: string[]; probe?: (car: CarController) => void }
 
 /** Drive `laps` laps with a bot and count what went wrong. Same step order as the race manager (car, then contact). */
 export function runLaps(o: RunOpts): LapStats {
@@ -66,6 +66,7 @@ export function runLaps(o: RunOpts): LapStats {
     applyDriving(car);
     car.step(D, inp, env);
     contact.update(car);
+    o.probe?.(car);
     t += D;
     if (o.trace && Math.round(t * 60) % 12 === 0) { log.push(`[s${inp.steer.toFixed(1)} t${inp.throttle.toFixed(0)}b${inp.brake.toFixed(0)}${inp.handbrake ? 'H' : ''}${car.flags.wheelspin ? 'W' : ''} ${(car.u * 3.6).toFixed(0)} a${car.state.slipAngle.toFixed(2)} g${car.surfaceGrip.toFixed(1)}${contact.impact > 2 ? '!' : ''}]`); if (log.length > 12) log.shift(); }
     const st = car.state;
@@ -95,5 +96,5 @@ export function runLaps(o: RunOpts): LapStats {
   const mean = times.reduce((a, b) => a + b, 0) / Math.max(1, times.length);
   const sd = Math.sqrt(times.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, times.length));
   DRIVING.level = 'STANDARD';
-  return { laps: times.length, spins, stuck, hits, lapMean: mean || 999, lapSd: sd, driftShare: drift / Math.max(1, moving), slip90: pct(0.9), slip99: pct(0.99), driftPts: car.drift.bank + car.drift.chain };
+  return { laps: times.length, spins, stuck, hits, lapMean: mean || 999, lapSd: sd, driftShare: drift / Math.max(1, moving), slip90: pct(0.9), slip99: pct(0.99), driftPts: car.drift.bank + car.drift.live };
 }

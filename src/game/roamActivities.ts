@@ -140,7 +140,7 @@ export class RoamActivities {
     this.where.update(dt, x, z);
     this.heat.step(car, dt);
     this.flow.step(car, dt);
-    const ev = this.run.update(x, z, car.drift.bank + car.drift.chain);
+    const ev = this.run.update(x, z, car.drift.bank + car.drift.live);
     if (ev === 1) this.hud.popUp(t('roam.zoneIn'), '#18d8ff');
     else if (ev === 2) this.zoneDone(this.run.score);
     if (this.meet?.update(x, z, car.state.speed, dt)) { this.hud.popUp(t('roam.meet', { car: this.carName() }), '#ff2a9d'); this.onVisit('meet'); }

@@ -141,7 +141,7 @@ function toTrack(g: RoadGraph, id: string, district: DistrictId, nodes: number[]
   if (sprint) def.sprintEnd = SPRINT_END;
   const tr = buildTrack(def);
   if (tr.samples.length < 10) return null; // degenerate polygon (a leg of zero length)
-  if (kind === 'drift') def.driftTarget = Math.round((tr.length * LAPS * 1.2) / 100) * 100; // 1.2 pts per m: bots that do not try score 400-3200 (tests/lab/city-drift.mts)
+  if (kind === 'drift') def.driftTarget = Math.round((tr.length * LAPS * 1.2) / 100) * 100; // 1.2 pts per m: bots that do not try score 30-4600 with the drift multiplier, 2 of 36 runs pass (tests/lab/city-drift.mts)
   const f = tr.samples[sprint ? tr.raceSamples : 0].position;
   return validateTrack(tr, { minLength: MIN_LEN, maxLength: MAX_LEN, sprint }).length ? null : { def, length: tr.length, ox, oz, fx: f.x + ox, fz: f.z + oz };
 }

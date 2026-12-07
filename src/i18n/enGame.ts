@@ -41,6 +41,7 @@ export const EN_GAME = {
   'rw.near': 'NEAR MISS', 'rw.slip': 'SLIPSTREAM', 'rw.clean': 'CLEAN CORNER',
   'lap.done': 'LAP {n}',
   'drift.record': 'DRIFT RECORD {n}',
+  'drift.l1': 'SMOOTH', 'drift.l2': 'SIDEWAYS!', 'drift.l3': 'BIG ANGLE!', 'drift.l4': 'SMOKE SHOW!', 'drift.l5': 'NEON LEGEND!', 'drift.lost': 'DRIFT LOST', 'drift.total': '{n} / {target}', 'drift.best': 'best {n}',
   'nitro.empty': 'NITRO EMPTY', 'nitro.ready': 'NITRO READY',
   'lap.final': 'FINAL LAP',
   'weather.cueRAIN': 'RAIN SETTING IN: GRIP DROPPING',

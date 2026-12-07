@@ -188,6 +188,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - cutscene.ts (108) Plays a cutscene (data/cutscenes*.ts) in the showroom: the camera follows the shots (co... | class CutscenePlayer; const getCutscenePlayer; iface CutsceneDeps
 - districtDone.ts (20) How much of a district is done, 0..100: its neon tokens taken, its story places finishe... | fn districtPct
 - driftRecord.ts (35) Tells the player when a banked drift beats their lifetime best (display only). | class DriftRecordCue
+- driftTarget.ts (19) The drift target of a race: its story event's target, else its map's (drift maps and ci... | fn driftTargetFor
 - driverStats.ts (67) Lifetime driver record. Lives under its own localStorage key (`ns.stats`), not in the g... | fn newStats, parseStats, addRace, recordRace, loadStats; const STATS_KEY; iface DriverStats
 - extras.ts (34) HUD extras tied to the current track: the minimap (hidden outside races). | fn installMinimap
 - finalLap.ts (19) Fires once when the player starts the last lap of a multi-lap race (display only). | class FinalLapCue
@@ -216,7 +217,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - photoFinish.ts (18) A photo finish: the top two finishers crossed the line within PHOTO_GAP seconds, and th... | fn isPhotoFinish; const PHOTO_GAP
 - platform.ts (78) Leave the race for the menu (Android back button from the pause menu). | fn installPlatform; iface PlatformDeps
 - posCue.ts (32) Detects a real change of the player's race position (display only). | class PosCue
-- raceFeedback.ts (99) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
+- raceFeedback.ts (104) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
 - raceStats.ts (43) Per-race driving stats for the results screen (display only: reads the game, never feed... | class RaceStats; const raceStats
 - racerViews.ts (112) Interpolated world pose, valid after update(). | fn rivalPlate; class RacerViews; iface RacerView
 - radio.ts (132) Race is on (countdown over, not finished). | class RadioDirector; iface RadioSnapshot
@@ -247,7 +248,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - en.ts (26) English UI strings: the reference table. Spanish (es.ts) must have exactly the same key... | const EN; type StringKey
 - enAch.ts (21) Achievements (game/achievements): name and how to get it. Spanish in esAch.ts with the ... | const EN_ACH
 - enControls.ts (74) Phone controls, tilt, full screen, car navigation, language (English). | const EN_CONTROLS
-- enGame.ts (69) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
+- enGame.ts (70) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
 - enLook.ts (14) Garage look options (vinyl, rim, part and glow names). Keys are `lookid.<id>`; ids come... | const EN_LOOK
 - enMenu.ts (94) Menus, settings, garage, tuning, maps: English UI strings. Placeholders use {name}. | const EN_MENU
 - enOnline.ts (14) Online races: English UI strings. | const EN_ONLINE
@@ -270,7 +271,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - esContentL.ts (116) Spanish for Chapter 5 "The Bay Bridge", the Season 2 cutscenes and recaps, and the new ... | const ES_CONTENT_L
 - esContentM.ts (26) Spanish for the Underground round's content texts: city event names (core/cityRace CITY... | const ES_CONTENT_M
 - esControls.ts (76) Controles del móvil, inclinación, pantalla completa, navegación de coches, idioma. | const ES_CONTROLS
-- esGame.ts (71) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
+- esGame.ts (72) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
 - esLook.ts (16) Opciones de aspecto del garaje (vinilos, llantas, piezas, luces). Mismas claves que enL... | const ES_LOOK
 - esMenu.ts (96) Menús, ajustes, garaje, tuning y mapas (español neutro). Mismas claves que enMenu.ts. | const ES_MENU
 - esOnline.ts (16) Carreras online (español neutro). Mismas claves que enOnline.ts. | const ES_ONLINE
@@ -315,7 +316,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - carStats.ts (46) 0-100 km/h, seconds. | fn measureCar; iface CarStats
 - carTuning.ts (145) Every number here is live-tunable from the in-game panel (backtick key). | fn createDefaultTuning, applyTuning; const GEAR_RATIOS, gearRatio, REVERSE_RATIO; iface CarTuning
 - cityDriver.ts (94) A rival that races through the open city (in-city outrun, docs/research-open-world.md):... | fn cityPath, progressIndex, nearestIndex; class CityDriver; iface CityPath
-- driftScorer.ts (46) Chain scoring: points grow with speed x angle x chain time; banked after a calm spell, ... | class DriftScorer
+- driftScorer.ts (82) Base points per (m/s x rad x s); scaled with the multiplier so bot totals stay near the... | fn driftMult; class DriftScorer; const DRIFT_BASE, DRIFT_STEPS
 - driveEvents.ts (54) Event types pushed by the drivetrain. | class EventReader, EventChannel; const EV_UPSHIFT, EV_DOWNSHIFT, EV_LIFT, EV_CUT, EV_BACKFIRE
 - drivetrain.ts (152) Engine, automatic 6-speed gearbox, reverse and nitro. Outputs one drive force at the wh... | class Drivetrain
 - drivingStyle.ts (49) Driving style (setting `drivingStyle`). CLASSIC = the approved handling, bit for bit (n... | fn streetTuning, applyStyle; const DRIVING_STYLES, STYLE, STREET_FEEL; type DrivingStyle
@@ -372,6 +373,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - crewMenu.ts (64) Characters whose relationship value is shown once Chapter 2 starts. | fn buildCrewMenu
 - dailyButton.ts (16) Main-menu button for today's challenge: shows the map and weather, starts that free race. | fn dailyButton
 - dialogue.ts (187) Speaker card with a portrait (mood changes the face), typewriter text, click / Enter / ... | class DialogueBox; const DIALOGUE
+- driftHud.ts (84) Labels for one big banked drift (our own words), lowest first: points needed, string ke... | fn driftLabel; class DriftHud; const DRIFT_LABELS
 - drivingSettings.ts (161) Copy the saved driving preferences into the physics singleton and the gamepad. | fn applyDrivingSettings, drivingRows
 - duelMenu.ts (37) Rival duels (docs/nfs-vision.md): one card per rival with their car, map and weather; a... | fn buildDuelMenu
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
@@ -391,7 +393,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - haptics.ts (22) Short haptic tick: Capacitor Haptics in the app, navigator.vibrate on Android browsers,... | fn buzz
 - heatHud.ts (31) Wanted stars and the busted meter, top left while the police are out. | fn heatHud; iface HeatHud
 - howToPlay.ts (50) "How to play": four short slides (drive, the overpowered handbrake, nitro, modes). Open... | fn showHowTo
-- hud.ts (152) Plain-DOM HUD. Only touches the DOM when a value actually changes. | class Hud
+- hud.ts (149) Plain-DOM HUD. Only touches the DOM when a value actually changes. | class Hud
 - icons.ts (18) Inline SVG icons (stroke = currentColor), so no font glyphs ever show up as boxes. 24x2... | const ICONS
 - installButton.ts (18) "Install app" menu button, or null when there is nothing to offer (already installed, n... | fn installButton
 - keyName.ts (9) Key name in the player's language (Space and Shift are translated; the rest is the same... | fn niceKey

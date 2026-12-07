@@ -135,7 +135,7 @@ export class CarController {
     out.nitroLevel = d.nitroLevel;
     out.nitroActive = d.nitroActive;
     out.drifting = this.drift.drifting;
-    out.driftScore = Math.floor(this.drift.chain);
+    out.driftScore = Math.floor(this.drift.live);
   }
 
   /** Collision response: move by (dx,dz), add a world-space velocity change and a yaw-rate change. */
