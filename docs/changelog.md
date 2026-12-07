@@ -2,6 +2,9 @@
 
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
+## 2026-12-07
+- **New helper tool installed: OpenGame** (open-source game agent toolkit, outside the game repo in `~/opengame`). It gives Claude extra tools for headless playtesting, balance simulation and finding free 3D models and sprites. Nothing in the game changed. Usage reporting is switched off.
+
 ## 2026-11-25
 - **Free Drive feels better (open-world block, DEPLOYED as a0cdce8).**
   - **No more snagging or clipping into buildings**: the car now collides as a real box. Before, a building corner could go up to 3.6 m into the car; now 0 in 200 test drives, and head-on stops dropped from 32 to 2.
