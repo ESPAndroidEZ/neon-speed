@@ -54,6 +54,7 @@ export const EN_GAME = {
   'menu.freeDrive': 'Free Drive', 'roam.respawn': 'Respawn', 'roam.keys': 'Neon Harbor · R respawn · Esc pause', 'roam.loading': 'Building the city… {n}/{of}',
   'roam.pause': 'Pause', 'roam.travel': 'Fast travel', 'district.downtown': 'Downtown', 'district.harbour': 'Harbour', 'district.oldtown': 'Old Town', 'district.strip': 'The Strip', 'district.hills': 'The Hills', 'district.industrial': 'Industrial', 'district.bay': 'The Bay',
   'roam.mapBtn': 'Map (M)', 'map.race': 'City race', 'map.zone': 'Drift zone', 'map.trap': 'Speed camera', 'map.meet': 'Car meet', 'map.token': 'Neon token', 'map.zoomIn': 'Zoom on car', 'map.zoomOut': 'Whole city', 'roam.map': 'Map', 'roam.mapHint': 'Tap a place to set a waypoint (tap it again to remove it). North is up.', 'roam.clear': 'Clear route', 'roam.arrived': 'You have arrived',
+  'roam.close': 'Close call! x{m}', 'roam.comboLost': 'Traffic hit: combo lost', 'roam.styleBank': 'Style +{n}',
   'roam.trap': 'Speed trap: {v}', 'roam.trapBest': 'Speed trap: {v} · new best!',
   'roam.token': 'Neon token {n}/{all}', 'roam.tokenPay': 'Neon token {n}/{all} · bonus ${cash}',
   'mission.go': 'Go', 'mission.key': '(G)', 'mission.done': 'Job done', 'mission.failed': 'Too late', 'mission.paid': 'Paid ${cash}', 'mission.late': 'The clock ran out. Another job will come.',

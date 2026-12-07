@@ -8,6 +8,7 @@ import { copsFor, ESCALATE_AFTER, escapeCash, escapeRep, fineFor, Heat } from '.
 import { policeView, type PoliceView } from '../world/open/policeView';
 import { heatHud, type HeatHud } from '../ui/heatHud';
 import { createRoadHit } from '../world/roads/roadIndex';
+import { ROAM_PREFS } from '../core/roamPrefs';
 import { t } from '../i18n';
 
 const CRASH = 7; // m/s: a crash into a traffic car this hard calls the police
@@ -44,7 +45,7 @@ export class RoamHeat {
 
   /** A star (a camera flash at speed, a hard crash). */
   wanted(): void {
-    if (this.cool > 0) return;
+    if (this.cool > 0 || !ROAM_PREFS.police) return; // Settings > Police in Free Drive: Off = no stars at all
     this.cool = 6;
     if (!this.heat.raise()) return;
     this.police.top = 42 + 5 * this.heat.level; this.chase = 0;
@@ -58,6 +59,7 @@ export class RoamHeat {
     this.clock += dt;
     if (this.cool > 0) this.cool -= dt;
     if (this.contact.hitCar >= 0 && this.contact.impact > CRASH) this.wanted();
+    if (!ROAM_PREFS.police && this.heat.level > 0) this.leave(); // switched off mid-chase: the cops go home
     if (this.heat.level === 0) { if (this.police.count) this.stop(); return; }
     const speed = Math.abs(st.speed), level = this.heat.level;
     if (level < 3 && (this.chase += dt) > ESCALATE_AFTER) { this.cool = 0; this.wanted(); }

@@ -2,6 +2,7 @@ import type { RoadGraph, TrafficAgent } from '../types/world';
 import { createRng } from '../core/rng';
 import { TrafficKnock } from './trafficKnock';
 import { IDM, idmAccel } from './idm';
+import { TRAFFIC_POOL } from '../core/roamPrefs';
 
 /** Traffic lights: each axis gets green, then yellow, then the other axis (s). */
 export const LIGHT_GREEN = 12, LIGHT_YELLOW = 3, LIGHT_CYCLE = 2 * (LIGHT_GREEN + LIGHT_YELLOW);
@@ -36,10 +37,9 @@ export function yellowLeft(n: { id: number; light: boolean }, t: number, dx: num
 export class RoamTraffic {
   readonly agents: TrafficAgent[] = [];
   /** World pose per agent (x, z, heading), filled by `step`. */
-  readonly x: Float32Array;
-  readonly z: Float32Array;
-  readonly h: Float32Array;
-  private readonly stall: Float32Array;
+  readonly x: Float32Array; readonly z: Float32Array; readonly h: Float32Array;
+  /** 1 = this car drives (Settings > Traffic, core/roamPrefs trafficMask); 0 = parked far outside the city. */
+  readonly on: Uint8Array; private readonly stall: Float32Array;
   private leadV = 0; private pvx = 0; private pvz = 0;
   readonly knock: TrafficKnock; // shove and spin of cars the player hit
   /** Per car, the decision taken when its light turned yellow: 0 none, 1 go, 2 stop (kept until green or the next street). */
@@ -50,10 +50,10 @@ export class RoamTraffic {
   private nx = 0; private nz = 0; private lx = 0; private lz = 0; // where `near` was collected; the player, last step
   time = 0;
 
-  constructor(g: RoadGraph, count = 40, seed = 3) {
+  constructor(g: RoadGraph, count = TRAFFIC_POOL, seed = 3) {
     this.g = g;
     this.rnd = createRng(seed);
-    this.x = new Float32Array(count); this.z = new Float32Array(count); this.h = new Float32Array(count); this.stall = new Float32Array(count);
+    this.x = new Float32Array(count); this.z = new Float32Array(count); this.h = new Float32Array(count); this.stall = new Float32Array(count); this.on = new Uint8Array(count).fill(1);
     this.knock = new TrafficKnock(count);
     this.yellow = new Int8Array(count);
     for (let i = 0; i < count; i++) this.agents.push({ edge: 0, lane: 0, dir: 1, s: 0, speed: 0, variant: i % 8, role: 'civil' });
@@ -76,7 +76,7 @@ export class RoamTraffic {
     const g = this.g;
     for (let i = 0; i < this.agents.length; i++) {
       const a = this.agents[i], e = g.edges[a.edge];
-      if (this.knock.active(i)) this.knock.step(i, dt, this.stall[i]);
+      if (!this.on[i]) continue; if (this.knock.active(i)) this.knock.step(i, dt, this.stall[i]);
       if (Math.hypot(this.x[i] - px, this.z[i] - pz) > DESPAWN_R) { if (Math.hypot(px - this.nx, pz - this.nz) > 120) this.collectNear(px, pz); this.respawn(i); continue; }
       if (this.stall[i] > 0) { this.stall[i] -= dt; a.speed = Math.max(0, a.speed - 5 * dt); a.s = Math.min(e.length - 0.1, Math.max(0.1, a.s + a.dir * a.speed * dt)); continue; } // shaken: rolls to a stop, no driving
       let want = Math.min(e.limit, this.cornerLimit(e, a.s, a.dir, grip));
@@ -106,7 +106,7 @@ export class RoamTraffic {
 
   /** Fill x, z, h from edge, lane and s. */
   poses(): void {
-    for (let i = 0; i < this.agents.length; i++) { this.pose(i); this.knock.add(i, this.x, this.z, this.h); }
+    for (let i = 0; i < this.agents.length; i++) { if (!this.on[i]) { this.x[i] = this.z[i] = 1e5; continue; } this.pose(i); this.knock.add(i, this.x, this.z, this.h); } // off cars: far away, no contact, no view
   }
 
   private pose(i: number): void {

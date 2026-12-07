@@ -40,8 +40,8 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - boot.ts (24) Entry point: load the player's progress from the server (a few seconds at most, then th...
 ## src/camera
 - aspectFrame.ts (52) Reference shape the chase camera was tuned on. | fn framing; const REF_ASPECT, horizontalFov; iface Framing
-- cameraStyle.ts (15) Street camera: stays closer and lower at speed, follows the heading a little faster, bi... | fn chaseStyle; const STREET_CAM
-- chaseCam.ts (175) Fraction of the slip angle the camera yaw follows. | fn createChaseTuning; class ChaseCam; iface ChaseTuning
+- cameraStyle.ts (20) Street camera: stays closer and lower at speed, follows the heading a little faster, bi... | fn chaseStyle; const STREET_CAM
+- chaseCam.ts (186) Fraction of the slip angle the camera yaw follows. | fn createChaseTuning; class ChaseCam; iface ChaseTuning
 - cinematicCam.ts (195) Engine's camera. The cinematic rig and the chase rig share it. | class CinematicCam; iface CinematicOptions
 - shotSampler.ts (44) Working pose: a CameraPose plus roll (radians). | fn buildCurves, samplePath, addShake; const makePose, copyPose; iface Pose
 - shots.ts (105) Circular orbit around the subject. `angle` 0 = in front of the nose; increasing angle s... | fn createIntroShots, createFlybyShots; iface OrbitPath, SplinePath, CameraShot; type Pair, ShotPath
@@ -52,6 +52,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - cityDrag.ts (33) The drag strip (m): a straight this long, a return road this far to the side. The race ... | fn planDrag
 - cityEvents.ts (55) Every city event (Underground round): the W5.5 circuits plus a sprint and a drift run p... | fn placeCityEvents, planOutrun, planCityEvent; const kindOf
 - cityRace.ts (194) City races in Free Drive (W5.5, docs/open-world.md): a GPS loop over Neon Harbor's road... | fn planLoop, placeCityRaces; const cityId, CITY_PREFIX, isCityTrack, CITY_TEXT; iface CityRace; type CityKind, LoopKind
+- cityStyle.ts (54) City style rules (Free Drive): a close pass of a traffic car at speed pays a little nit... | class CityStyle; const CITY_STYLE; type CityStyleEvent
 - cutsceneTimeline.ts (99) Cutscene data types and the pure timeline maths (no three.js: unit tested). Coordinates... | fn sampleCut, activeLine, clipAt; const cutDuration, yawToward; iface CutShot, CutActor, CutLine, Cutscene, CutSample; type V3, CutEase, CutClip
 - driftZones.ts (54) A drift zone: a circle around a big junction (x, z, radius m). | fn placeDriftZones; class DriftRun; iface DriftZone
 - duels.ts (24) One rival duel (docs/nfs-vision.md section 2): you against one named rival on their map... | fn duelsFor; const duelLevel, duelCash, duelFlag; iface Duel
@@ -85,17 +86,18 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - rep.ts (40) Reputation (REP, docs/nfs-vision.md section 3): one number that grows with everything t... | fn repLevel, repBar, raceRep; const MAX_REP_LEVEL, xpToReach, CAR_REP, carLevel, levelCash, REP_FD; iface RepBar
 - rewards.ts (98) Racer fields the rewards read (structural, so tests can pass plain objects). | class RaceRewards; const REWARD; iface RewardRacer, RewardData; type RewardKind
 - rng.ts (11) Small deterministic PRNG (mulberry32): same seed, same city. | fn createRng
+- roamPrefs.ts (32) How much city traffic Free Drive runs (Settings > Driving > Traffic). | fn setRoamPrefs, trafficMask; const TRAFFIC_LEVELS, TRAFFIC_COUNT, TRAFFIC_POOL, ROAM_PREFS; type TrafficLevel
 - roamSaveParse.ts (33) The Free Drive part of a save (`SaveData.roam`, contract `RoamSave` in types/world.ts),... | fn parseRoam; const emptyRoam
 - route.ts (89) GPS for Neon Harbor: the quickest way over the road graph (A*, cost = length / speed li... | fn nearestNode, findRoute; iface Route
-- save.ts (214) Small / Medium / Large for HUD elements (subtitles, minimap). | class SaveStore; const defaultSave; iface SaveData, KeyValueStore; type Quality, UiSize
-- saveParse.ts (107) Parse and sanitise stored JSON. Anything corrupt falls back to defaults field by field;... | fn parseSave; const num
+- save.ts (215) Small / Medium / Large for HUD elements (subtitles, minimap). | class SaveStore; const defaultSave; iface SaveData, KeyValueStore; type Quality, UiSize
+- saveParse.ts (109) Parse and sanitise stored JSON. Anything corrupt falls back to defaults field by field;... | fn parseSave; const num
 - serverSync.ts (194) Server storage. The game's progress (save, save slots, achievements, stats, ghosts) liv... | fn newPlayerCode, normalizeCode, installSync; class ServerSync; const SYNC_KEY, CODE_RE, showCode, getSync; iface SyncStore, SyncDeps; type SyncStatus
 - shopItems.ts (28) Look items bought in the paint shop (Underground round, stage 4): an underglow kit and ... | fn ownsItem, buyItem; const GLOW_PRICE, VINYL_PRICE, itemPrice
 - shops.ts (30) Shops as places in the city (Underground round, stage 2): the garage, a parts shop and ... | fn placeShops, shopAt; const SHOP_R; iface Shop; type ShopKind
 - speedTraps.ts (39) One speed camera: a line across the road at (x, z), along the road's direction (tx, tz)... | fn placeSpeedTraps, crossed; const TRAP_TIERS, TRAP_TIER_REP, trapTier; iface SpeedTrap
 - storyPins.ts (46) Where a story event waits in the city: a junction in its district. Ring radius in metres. | fn placeStoryPins, pinStates, greeter; const PIN_R; iface StoryPin; type PinState
 - streetName.ts (19) The name of the street an edge belongs to (Neon Harbor, task 066). On the grid, every b... | fn streetName
-- styleCombo.ts (76) What the combo saves (part of the reward snapshot). | class StyleCombo; const COMBO; iface ComboData
+- styleCombo.ts (79) What the combo saves (part of the reward snapshot). | class StyleCombo; const COMBO; iface ComboData
 - tipBag.ts (36) Shuffled bag: every item comes out once before any repeats, and the first item of a new... | class TipBag
 - tokens.ts (69) A neon token floats above the street (x, z, y metres above the ground). | fn placeTokens; class TokenWatch; const CORE_DISTRICTS, TOKEN_R, TOKEN_REWARDS, TOKEN_COUNT; iface Token
 - viewport.ts (44) Keeps the game sized to the REAL visible viewport: ResizeObserver on the container, vis... | fn watchViewport; const isPortrait
@@ -226,15 +228,16 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - recap.ts (13) "Previously..." cards before the first event of a season chapter: once per save, skippa... | fn playRecap
 - repAward.ts (16) REP for a finished race (story events pay half as much again; a failed story event a th... | fn repNote
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
-- roamActivities.ts (170) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
+- roamActivities.ts (176) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
 - roamFlow.ts (147) Traffic cars that are challengers (fixed pool slots: the pool recycles them around the ... | class RoamFlow; const CHALLENGERS, FLOW_HOOK
-- roamHeat.ts (103) Free Drive police (docs/nfs-vision.md section 2): a speed camera flash at 200 km/h or a... | class RoamHeat
+- roamHeat.ts (105) Free Drive police (docs/nfs-vision.md section 2): a speed camera flash at 200 km/h or a... | class RoamHeat
 - roamMarkers.ts (39) The full map's markers (race rings, drift zones, speed cameras, car meet, tokens not ye... | fn roamMarkers
 - roamMissions.ts (73) Free Drive missions (data in data/world/missions.ts, logic in core/missions.ts): an off... | class RoamMissions
 - roamOutrun.ts (131) Outrun rules (inspired by the free-form chases in docs/nfsu2-mechanics.md section 6, ou... | fn installOutrun; const OUTRUN
 - roamProgress.ts (85) Free Drive progress in the profile save (`SaveData.roam`): camera / drift-zone bests an... | class RoamProgress
 - roamStory.ts (155) Between the city (RoamStory.step) and the launcher (game/storyPinLaunch.ts): which ring... | class RoamStory; const STORY_HOOK, whoAt
 - roamStuck.ts (22) Free Drive stuck detector (pure): the car is stuck when it is on the gas but not moving... | class RoamStuck
+- roamStyle.ts (41) A banked chain this big (style points) gets a pop-up; a single close pass does not. | class RoamStyle
 - saveGame.ts (67) Can this moment be saved? Only a race in progress (countdown or racing) that was set up... | fn canSave, captureGame, restoreGame
 - showroomCam.ts (44) Slow orbit around the car for the menu and garage. The car's screen position comes from... | class ShowroomCam
 - speedUnit.ts (53) Speed display unit (km/h or mph). Display only: physics stays in m/s. Own localStorage ... | fn parseUnit, getUnit, setUnit, loadUnit, toUnit, unitLabel, speedText; const UNITS_KEY; type SpeedUnit
@@ -249,9 +252,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - en.ts (26) English UI strings: the reference table. Spanish (es.ts) must have exactly the same key... | const EN; type StringKey
 - enAch.ts (21) Achievements (game/achievements): name and how to get it. Spanish in esAch.ts with the ... | const EN_ACH
 - enControls.ts (74) Phone controls, tilt, full screen, car navigation, language (English). | const EN_CONTROLS
-- enGame.ts (69) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
+- enGame.ts (70) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
 - enLook.ts (14) Garage look options (vinyl, rim, part and glow names). Keys are `lookid.<id>`; ids come... | const EN_LOOK
-- enMenu.ts (94) Menus, settings, garage, tuning, maps: English UI strings. Placeholders use {name}. | const EN_MENU
+- enMenu.ts (97) Menus, settings, garage, tuning, maps: English UI strings. Placeholders use {name}. | const EN_MENU
 - enOnline.ts (14) Online races: English UI strings. | const EN_ONLINE
 - enStory.ts (18) Story places in Free Drive (docs/nfs-vision.md): English UI strings. | const EN_STORY
 - enStreet.ts (17) Underground round (docs/underground-plan.md): challengers, shops, locked areas, city ev... | const EN_STREET
@@ -272,9 +275,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - esContentL.ts (116) Spanish for Chapter 5 "The Bay Bridge", the Season 2 cutscenes and recaps, and the new ... | const ES_CONTENT_L
 - esContentM.ts (26) Spanish for the Underground round's content texts: city event names (core/cityRace CITY... | const ES_CONTENT_M
 - esControls.ts (76) Controles del móvil, inclinación, pantalla completa, navegación de coches, idioma. | const ES_CONTROLS
-- esGame.ts (71) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
+- esGame.ts (72) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
 - esLook.ts (16) Opciones de aspecto del garaje (vinilos, llantas, piezas, luces). Mismas claves que enL... | const ES_LOOK
-- esMenu.ts (96) Menús, ajustes, garaje, tuning y mapas (español neutro). Mismas claves que enMenu.ts. | const ES_MENU
+- esMenu.ts (99) Menús, ajustes, garaje, tuning y mapas (español neutro). Mismas claves que enMenu.ts. | const ES_MENU
 - esOnline.ts (16) Carreras online (español neutro). Mismas claves que enOnline.ts. | const ES_ONLINE
 - esStory.ts (18) Story places in Free Drive: Spanish UI strings (same keys as enStory.ts). | const ES_STORY
 - esStreet.ts (17) Underground round: Spanish UI strings (same keys as enStreet.ts). | const ES_STREET
@@ -374,7 +377,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - crewMenu.ts (64) Characters whose relationship value is shown once Chapter 2 starts. | fn buildCrewMenu
 - dailyButton.ts (16) Main-menu button for today's challenge: shows the map and weather, starts that free race. | fn dailyButton
 - dialogue.ts (187) Speaker card with a portrait (mood changes the face), typewriter text, click / Enter / ... | class DialogueBox; const DIALOGUE
-- drivingSettings.ts (161) Copy the saved driving preferences into the physics singleton and the gamepad. | fn applyDrivingSettings, drivingRows
+- drivingSettings.ts (165) Copy the saved driving preferences into the physics singleton and the gamepad. | fn applyDrivingSettings, drivingRows
 - duelMenu.ts (37) Rival duels (docs/nfs-vision.md): one card per rival with their car, map and weather; a... | fn buildDuelMenu
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
 - eventsMenu.ts (64) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
@@ -517,7 +520,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - timeOfDay.ts (102) Free Drive time of day (docs/nfs-vision.md section 4): night is the game's own look; th... | class TimeOfDay; const TODS; type Tod
 - tokenView.ts (25) Neon tokens as glowing diamonds: all of them in one instanced mesh (one draw call); a c... | fn tokenMesh
 - trafficShapes.ts (54) Traffic vehicle shapes for Neon Harbor (task 067, built by Claude): saloon, hatch, van,... | fn trafficShape; const TRAFFIC_VARIANTS; iface TrafficShape; type TrafficVariant
-- trafficView.ts (122) Body paints of the traffic cars (muted, so the player's car stands out). | fn carShapes; class TrafficView
+- trafficView.ts (124) Body paints of the traffic cars (muted, so the player's car stands out). | fn carShapes; class TrafficView
 - trapView.ts (25) Speed cameras as one static mesh (one draw call): a dark post at the kerb with a glowin... | fn trapMesh
 - zoneView.ts (30) Glowing rings on the ground (drift zones, race starts, shops): every ring in one mesh (... | fn zoneMesh
 ## src/world
