@@ -67,12 +67,16 @@ check('heap flat (end <= first + 40 MB)', !end.heap || end.heap <= first.heap + 
 await page.locator('.rb-roam button[aria-label="Pause"]').click(); await page.locator('.rb-layer button', { hasText: /^Menu$/ }).click();
 await page.waitForTimeout(1500);
 check('Menu button: back to the main menu, city removed', await page.evaluate(() => window.__rbGame.state === 'MENU' && !window.__rbGame.d.engine.scene.getObjectByName('neon-harbor') && window.__rbGame.world.root.visible));
+// wait until the menu's crowd has finished pre-baking its far models (3 per frame, 2026-12-08): a count taken mid-bake is timing, not a leak
+await page.waitForFunction(() => { const n = window.__rbGame.d.engine.renderer.info.memory.geometries, w = (window.__settle ??= { n: -1, t: 0 }); if (n !== w.n) { w.n = n; w.t = performance.now(); return false; } return performance.now() - w.t > 2500; }, null, { timeout: 30000, polling: 500 }).catch(() => undefined);
 const [exitGeos, exitTex] = await page.evaluate(() => [window.__rbGame.d.engine.renderer.info.memory.geometries, window.__rbGame.d.engine.renderer.info.memory.textures]);
 await page.locator('button', { hasText: 'Free Drive' }).click(); // a second visit: one-time caches are filled now, a leak would grow again
 await page.waitForFunction(() => window.__rbGame?.state === 'FREEROAM', null, { timeout: 60000 });
 await page.keyboard.down('KeyW'); await page.waitForTimeout(20000); await page.keyboard.press('KeyR'); await page.waitForTimeout(5000); await page.keyboard.up('KeyW');
 await page.locator('.rb-roam button[aria-label="Pause"]').click(); await page.locator('.rb-layer button', { hasText: /^Menu$/ }).click();
 await page.waitForTimeout(1500);
+await page.evaluate(() => { window.__settle = undefined; });
+await page.waitForFunction(() => { const n = window.__rbGame.d.engine.renderer.info.memory.geometries, w = (window.__settle ??= { n: -1, t: 0 }); if (n !== w.n) { w.n = n; w.t = performance.now(); return false; } return performance.now() - w.t > 2500; }, null, { timeout: 30000, polling: 500 }).catch(() => undefined);
 const [exit2, exitTex2] = await page.evaluate(() => [window.__rbGame.d.engine.renderer.info.memory.geometries, window.__rbGame.d.engine.renderer.info.memory.textures]);
 check('no texture leak per visit (2nd exit within 1 of the 1st)', exitTex2 - exitTex <= 1, `${exitTex} -> ${exitTex2}`);
 check('no geometry leak per visit (2nd exit within 5 of the 1st)', exit2 - exitGeos <= 5, `menu ${menuGeos}, after 1st visit ${exitGeos} (one-time caches), after 2nd ${exit2}`);

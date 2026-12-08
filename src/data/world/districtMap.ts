@@ -1,9 +1,15 @@
 import type { District, DistrictId } from '../../types/world';
 
-/** World square half size (m): the drivable area is 6144 m x 6144 m. */
-export const WORLD_HALF = 3072;
+/**
+ * Compact city (owner 2026-12-08: "too big and too empty"): the district grid, ring and set pieces are drawn at this scale
+ * while city blocks stay 128 m (buildings, traffic, collision unchanged). 0.5 = 3 km instead of 6 km, a quarter of the
+ * area, so the same activities sit four times closer. World coordinates elsewhere multiply by it (roads/spines, height).
+ */
+export const WORLD_SCALE = 0.5;
+/** World square half size (m): the drivable area is 3072 m x 3072 m. */
+export const WORLD_HALF = 3072 * WORLD_SCALE;
 /** District cell size (m): the map below is 12 x 12 cells. */
-export const CELL = 512;
+export const CELL = 512 * WORLD_SCALE;
 
 /**
  * Neon Harbor, north at the top, west on the left (docs/open-world.md). One letter per 512 m cell:

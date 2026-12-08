@@ -1,5 +1,6 @@
 import type { DistrictId, RoadKind } from '../../types/world';
 export { districtAt, isWater, WORLD_HALF } from '../../data/world/districtMap';
+import { WORLD_HALF, WORLD_SCALE } from '../../data/world/districtMap';
 
 /** Road widths (m), total lanes and traffic speed limits (m/s) per road kind. */
 export const ROADS: Readonly<Record<RoadKind, { width: number; lanes: number; limit: number }>> = {
@@ -15,9 +16,9 @@ export const ROADS: Readonly<Record<RoadKind, { width: number; lanes: number; li
 export const SIDEWALK = 3;
 /** Street lattice spacing (m): one block. The highway ring sits on lattice lines +-RING. */
 export const LAT = 128;
-export const RING = 2048;
+export const RING = 2048 * WORLD_SCALE; // on a lattice line (1024 = 8 blocks)
 /** Lattice index range: nodes at k * LAT for |k| <= LAT_N (inside the world square with a margin). */
-export const LAT_N = 23;
+export const LAT_N = Math.floor(WORLD_HALF / LAT) - 1; // 11 for the compact city (23 for 6 km)
 
 /**
  * District grammar: how the shared 128 m lattice is bent into each district's street pattern, and what gets built.

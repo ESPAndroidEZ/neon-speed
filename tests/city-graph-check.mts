@@ -29,15 +29,15 @@ check('terrain heights finite and in range', nan === 0 && lo > -1 && hi < 120, `
 const br = g.edges.filter((e) => e.kind === 'bridge');
 const b = br[0];
 const wet = b ? Array.from({ length: 21 }, (_, k) => { const i = Math.round((k / 20) * (b.cum.length - 1)); return isWater(b.pts[i * 2], b.pts[i * 2 + 1]); }).filter(Boolean).length : 0;
-check('Bay Bridge: one, > 1.3 km, mostly over water, deck above the sea', br.length === 1 && b.length > 1300 && wet >= 15 && !!b.ys && Math.min(...b.ys) > 0.5 && Math.max(...b.ys) > 20, b ? `${b.length.toFixed(0)} m, ${wet}/21 wet` : 'none');
+check('Bay Bridge: one, > 0.65 km (compact city), mostly over water, deck above the sea', br.length === 1 && b.length > 650 && wet >= 15 && !!b.ys && Math.min(...b.ys) > 0.5 && Math.max(...b.ys) > 20, b ? `${b.length.toFixed(0)} m, ${wet}/21 wet` : 'none');
 const ex = g.edges.filter((e) => e.exit);
 check('two exits (mountain, coast)', ex.length === 2 && ex.some((e) => e.exit === 'mountain') && ex.some((e) => e.exit === 'coast'));
 const hw = g.edges.filter((e) => e.kind === 'highway'), hwNodes = new Map<number, number>();
 for (const e of hw) for (const n of [e.a, e.b]) hwNodes.set(n, (hwNodes.get(n) ?? 0) + 1);
 const ringEnds = [...hwNodes.values()].filter((c) => c < 2).length; // the two bridge ends close the ring
-check('highway ring closed through the bridge', hw.length > 80 && ringEnds === 2, `${hw.length} links, ${ringEnds} open ends`);
+check('highway ring closed through the bridge', hw.length > 40 && ringEnds === 2, `${hw.length} links, ${ringEnds} open ends`);
 const rw = g.edges.filter((e) => e.kind === 'runway');
-check('runway: a 1.66 km straight with no crossings', rw.length > 0 && Math.abs(rw.reduce((a, e) => a + e.length, 0) - 1664) < 1, `${rw.reduce((a, e) => a + e.length, 0).toFixed(0)} m`);
+check('runway: a 0.9 km straight with no crossings (compact city)', rw.length > 0 && Math.abs(rw.reduce((a, e) => a + e.length, 0) - 896) < 1, `${rw.reduce((a, e) => a + e.length, 0).toFixed(0)} m`);
 check('downtown underpass and strip light tunnel', g.edges.filter((e) => e.tunnel).length >= 6);
 const dead = g.nodes.filter((n) => n.edges.length === 1 && !g.edges[n.edges[0]].exit);
 const deadCity = dead.filter((n) => n.district === 'downtown' || n.district === 'strip');

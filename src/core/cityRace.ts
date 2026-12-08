@@ -143,7 +143,31 @@ function toTrack(g: RoadGraph, id: string, district: DistrictId, nodes: number[]
   if (tr.samples.length < 10) return null; // degenerate polygon (a leg of zero length)
   if (kind === 'drift') def.driftTarget = Math.round((tr.length * LAPS * 1.2) / 100) * 100; // 1.2 pts per m: bots that do not try score 30-4600 with the drift multiplier, 2 of 36 runs pass (tests/lab/city-drift.mts)
   const f = tr.samples[sprint ? tr.raceSamples : 0].position;
-  return validateTrack(tr, { minLength: MIN_LEN, maxLength: MAX_LEN, sprint }).length ? null : { def, length: tr.length, ox, oz, fx: f.x + ox, fz: f.z + oz };
+  if (validateTrack(tr, { minLength: MIN_LEN, maxLength: MAX_LEN, sprint }).length) return null;
+  if (kind === 'circuit' && offStreet(g, tr.samples, ox, oz) > 0.04) return null; // the compact city's twisty districts: corners the fillet cannot follow cut through blocks
+  return { def, length: tr.length, ox, oz, fx: f.x + ox, fz: f.z + oz };
+}
+
+const STREET_PTS = new WeakMap<RoadGraph, Float32Array>();
+/** Share of a race map's samples (every 5th) more than 12 m from any street of the city (planning only, once per city). */
+function offStreet(g: RoadGraph, samples: readonly { position: { x: number; z: number } }[], ox: number, oz: number): number {
+  let pts = STREET_PTS.get(g);
+  if (!pts) {
+    const a: number[] = [];
+    for (const e of g.edges) for (let k = 0; k < e.pts.length / 2 - 1; k++) {
+      const x0 = e.pts[k * 2], z0 = e.pts[k * 2 + 1], x1 = e.pts[k * 2 + 2], z1 = e.pts[k * 2 + 3], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 8));
+      for (let i = 0; i < n; i++) a.push(x0 + ((x1 - x0) * i) / n, z0 + ((z1 - z0) * i) / n);
+    }
+    STREET_PTS.set(g, (pts = Float32Array.from(a)));
+  }
+  let off = 0, n = 0;
+  for (let i = 0; i < samples.length; i += 5, n++) {
+    const x = samples[i].position.x + ox, z = samples[i].position.z + oz;
+    let d = Infinity;
+    for (let j = 0; j < pts.length && d > 144; j += 2) d = Math.min(d, (pts[j] - x) ** 2 + (pts[j + 1] - z) ** 2);
+    if (d > 144) off++;
+  }
+  return off / Math.max(1, n);
 }
 
 /** A loop that starts and ends at node `s`, or null. */

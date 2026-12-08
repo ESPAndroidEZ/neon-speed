@@ -68,7 +68,7 @@ export function generateFootprints(g: RoadGraph, seed = g.seed, fill = true): Fo
         s += front + gr.gap;
         if (rnd() < gr.empty || mid + front / 2 > e.length - b.radius - SIDEWALK) continue;
         const head = idx.pointAt(e.id, mid, side * (e.width / 2 + SIDEWALK + SETBACK + depth / 2), p);
-        const towers = e.district === 'downtown' ? Math.max(0.25, 1 - Math.hypot(p.x, p.z) / 1400) : 1; // tallest near the centre
+        const towers = e.district === 'downtown' ? Math.max(0.25, 1 - Math.hypot(p.x, p.z) / 700) : 1; // tallest near the centre
         const f: Footprint = {
           x: p.x, z: p.z, hw: front / 2, hd: depth / 2, rot: head + (side > 0 ? -Math.PI / 2 : Math.PI / 2),
           height: Math.round(gr.height[0] + (gr.height[1] - gr.height[0]) * rnd() * towers), style: Math.floor(rnd() * 8), district: e.district,

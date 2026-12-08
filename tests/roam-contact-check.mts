@@ -105,8 +105,8 @@ check('no clipping into buildings (box contact, seam fallback)', sn.clipMax < 0.
 const st = streetRuns();
 check('a lamp post stops the car (along the kerb, never through it)', st.posts >= 10 && st.postStops === st.posts && st.postPassed === 0, `${st.postStops}/${st.posts} stopped, ${st.postPassed} through`);
 check('a bin is rolled through with a little speed lost (once)', st.bins >= 10 && st.binThrough === st.bins && st.binKeep > 0.85 && st.binKeep < 0.95, `${st.binThrough}/${st.bins} through, keeps ${(st.binKeep * 100).toFixed(0)} %`);
-check('car-wide slits between buildings: drivable before, closed now', st.slits >= 10 && st.slitInRaw > 0 && st.slitInNow === 0, `${st.slits} slits, entered ${st.slitInRaw} without fillers, ${st.slitInNow} with`);
+check('car-wide slits between buildings: drivable before, closed now', st.slits >= 5 && st.slitInRaw > 0 && st.slitInNow === 0, `${st.slits} slits, entered ${st.slitInRaw} without fillers, ${st.slitInNow} with`);
 const gs = gapStats();
-check('every car-wide slit gets a filler block', gs.slits > 100 && gs.open === 0, `${gs.slits} slits, ${gs.fillers} fillers, ${gs.open} open`);
+check('every car-wide slit gets a filler block', gs.slits > 50 && gs.open === 0, `${gs.slits} slits, ${gs.fillers} fillers, ${gs.open} open`);
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASS');
 process.exit(failed ? 1 : 0);

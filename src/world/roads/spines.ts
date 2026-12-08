@@ -4,9 +4,9 @@ import { heightAt } from './height';
 
 const CURVE_STEPS = 6;
 /** The runway: lattice line x = RUNWAY_X between these z (m); no street crosses it. */
-const RUNWAY_X = 2688, RUNWAY_Z0 = -640, RUNWAY_Z1 = 1024; // 1664 m, on lattice lines
+const RUNWAY_X = 1280, RUNWAY_Z0 = -384, RUNWAY_Z1 = 512; // 896 m in the compact city (was 1664 m at x 2688), on lattice lines
 /** Bay Bridge ends (m) and the deck's rise at mid-span above the straight line between its ends. */
-export const BRIDGE_A = { x: -2048, z: -1024 }, BRIDGE_B = { x: -1024, z: -2048 };
+export const BRIDGE_A = { x: -1024, z: -512 }, BRIDGE_B = { x: -512, z: -1024 }; // compact city (x0.5)
 const BRIDGE_RISE = 26, BRIDGE_STEPS = 32;
 
 /** A runway node strictly inside the strip (crossings there are removed). */
@@ -63,14 +63,14 @@ export function addSpines(g: RoadGraph, rnd: () => number, nearest: (x: number, 
   const ya = heightAt(a.x, a.z), yb = heightAt(b.x, b.z), n = bridge.cum.length;
   bridge.ys = new Float32Array(n);
   for (let k = 0; k < n; k++) { const t = k / (n - 1); bridge.ys[k] = ya + (yb - ya) * t + BRIDGE_RISE * Math.sin(Math.PI * t) ** 0.7; }
-  const hillTop = g.nodes[nearest(0, 2944)], coastEnd = g.nodes[nearest(2944, -2560)];
-  const mx = addNode(g, hillTop.x + (rnd() - 0.5) * 40, 3060, hillTop.district), cx = addNode(g, 3060, coastEnd.z - 60, coastEnd.district);
+  const hillTop = g.nodes[nearest(0, 1472)], coastEnd = g.nodes[nearest(1472, -1280)]; // compact city (x0.5)
+  const mx = addNode(g, hillTop.x + (rnd() - 0.5) * 40, 1530, hillTop.district), cx = addNode(g, 1530, coastEnd.z - 60, coastEnd.district);
   attach(g, makeEdge(g.edges.length, hillTop, mx, 'hills', hillTop.district, 22, 8)).exit = 'mountain';
   attach(g, makeEdge(g.edges.length, coastEnd, cx, 'coast', coastEnd.district, -18, 8)).exit = 'coast';
-  for (const e of g.edges) { // downtown underpass on the z = 0 avenue, light tunnel on the strip's z = 768 avenue
+  for (const e of g.edges) { // downtown underpass on the z = 0 avenue, light tunnel on a strip avenue (compact city: z = 256, the strip has an avenue every 2nd line)
     const na = g.nodes[e.a], nb = g.nodes[e.b], mx2 = (na.x + nb.x) / 2;
     if (e.kind !== 'avenue' || na.z !== nb.z) continue;
-    if ((na.z === 0 && Math.abs(mx2) < 640) || (na.z === 768 && mx2 > 1024 && mx2 < 1536)) e.tunnel = true;
+    if ((na.z === 0 && Math.abs(mx2) < 320) || (na.z === 256 && mx2 > 256 && mx2 < 768)) e.tunnel = true;
   }
 }
 

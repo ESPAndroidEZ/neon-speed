@@ -52,7 +52,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - career.ts (110) Story progress, stored inside the save. Pure functions over SaveData so they can be tes... | fn nextEvent, nextEvent3, nextEvent4, nextEvent5, applyChoice, evaluate, completeEvent; const defaultCareer, isDone, storyComplete, chapter4Open, chapter4Complete, chapter5Open, chapter5Complete, chapter3Open, chapter3Complete, playable, clampRel, isUnlocked, driftCash; iface CareerState, EventOutcome
 - cityDrag.ts (33) The drag strip (m): a straight this long, a return road this far to the side. The race ... | fn planDrag
 - cityEvents.ts (55) Every city event (Underground round): the W5.5 circuits plus a sprint and a drift run p... | fn placeCityEvents, planOutrun, planCityEvent; const kindOf
-- cityRace.ts (194) City races in Free Drive (W5.5, docs/open-world.md): a GPS loop over Neon Harbor's road... | fn planLoop, placeCityRaces; const cityId, CITY_PREFIX, isCityTrack, CITY_TEXT; iface CityRace; type CityKind, LoopKind
+- cityRace.ts (218) City races in Free Drive (W5.5, docs/open-world.md): a GPS loop over Neon Harbor's road... | fn planLoop, placeCityRaces; const cityId, CITY_PREFIX, isCityTrack, CITY_TEXT; iface CityRace; type CityKind, LoopKind
 - cityStyle.ts (54) City style rules (Free Drive): a close pass of a traffic car at speed pays a little nit... | class CityStyle; const CITY_STYLE; type CityStyleEvent
 - cutsceneTimeline.ts (99) Cutscene data types and the pure timeline maths (no three.js: unit tested). Coordinates... | fn sampleCut, activeLine, clipAt; const cutDuration, yawToward; iface CutShot, CutActor, CutLine, Cutscene, CutSample; type V3, CutEase, CutClip
 - driftZones.ts (54) A drift zone: a circle around a big junction (x, z, radius m). | fn placeDriftZones; class DriftRun; iface DriftZone
@@ -166,7 +166,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - upgradeAdvice.ts (52) When each upgrade actually helps (shown in the tuning menu next to the measured numbers). | fn buildKey, bestLapFor, recordLap, affordableTip; const ADVICE
 - upgrades.ts (82) Performance upgrades. POWER STAGE 0-4 (owner, 2026-11-15) replaces engine/turbo/ECU/exh... | fn applyUpgrades, sanitizeUpgrades; const UPGRADES, UPGRADE_IDS, findUpgrade; iface UpgradeLevel, UpgradeCategory; type UpgradeId, Upgrades
 ## src/data/world
-- districtMap.ts (47) World square half size (m): the drivable area is 6144 m x 6144 m. | fn districtAt; const WORLD_HALF, CELL, isWater, DISTRICT_LOOK
+- districtMap.ts (53) Compact city (owner 2026-12-08: "too big and too empty"): the district grid, ring and s... | fn districtAt; const WORLD_SCALE, WORLD_HALF, CELL, isWater, DISTRICT_LOOK
 - districtText.ts (29) Neon Harbor place names (task 066, built by Claude). Street names are proper nouns and ... | const STREET_NAMES, ROAD_NAMES, DISTRICT_BLURB
 - missions.ts (16) Free Drive missions as data (docs/open-world.md): add one here and it runs, no engine c... | const MISSIONS
 - storyPlaces.ts (40) Where each story event waits in Neon Harbor (docs/nfs-vision.md, item 1): drive into it... | const STORY_PLACES, STORY_PLACE_TEXT, placeOf; iface StoryPlace
@@ -434,7 +434,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource
 - photoMode.ts (92) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
 - playerCode.ts (30) Settings rows for server saving: the player code (copy it, or type another to load that... | fn playerCodeRows
-- polishCss.ts (42) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
+- polishCss.ts (44) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - replayBar.ts (120) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
@@ -511,12 +511,12 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - dock.ts (99) Dock strip: water and a chain rail on the left, container stacks flush with the right w... | fn crane, buildDock; iface Dock
 - envMap.ts (64) Procedural night-city environment baked once into a PMREM: a dusk gradient dome (deep b... | fn buildNeonEnvMap
 - facades.ts (141) Facade height per sample for the left (index 0) and right (index 1) side; 0 = no buildi... | fn buildFacades; iface Plaza, Facades
-- furniture.ts (168) Race maps use the shop designs before the Neon Harbor ones (one instanced mesh per desi... | fn buildFurniture; iface Furniture
+- furniture.ts (179) Race maps use the shop designs before the Neon Harbor ones (one instanced mesh per desi... | fn buildFurniture; iface Furniture
 - kestrelBay.ts (31) "Kestrel Bay Streets": about 1.4 km of city street, 8.5 to 11 m wide. Clockwise from th... | const KESTREL_VERTICES, createKestrelBay, PLAZA
 - landmarks.ts (108) Per-track landmarks on top of a theme (instanced: one draw call per kind). Mountain Pas... | fn buildLandmarks
 - layers.ts (12) Render layer for things the rain mirror (world/roadMirror) skips: people and wheels. Th... | fn noReflect; const NO_REFLECT
 - loadoutStore.ts (6) The saved appearance of each car, read by the car factory when a visual is built (playe... | const getLoadout, setLoadout
-- materialUpgrade.ts (89) Classify a material by its name (Tripo usually gives generic names, so unknown means bo... | fn classifyMaterialName, upgradeCarMaterials; iface UpgradeOptions; type MaterialKind
+- materialUpgrade.ts (92) Classify a material by its name (Tripo usually gives generic names, so unknown means bo... | fn classifyMaterialName, upgradeCarMaterials; iface UpgradeOptions; type MaterialKind
 - mergeMeshes.ts (87) Draw-call saver: merges a group's direct Mesh children that share one material into a s... | fn mergeByMaterial, mergeTreeByMaterial
 - modelCar.ts (116) CarVisual for a baked GLB car (Tripo): wheels are part of the mesh so they do not spin ... | fn buildModelCar
 - modelPrefs.ts (21) Per-car yaw corrections set in the garage (radians), kept in localStorage so a fix work... | fn getYawOverride, setYawOverride
@@ -569,7 +569,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - roadMirror.ts (38) Planar mirror under the road for real wet-street reflections. Expensive (renders the sc... | class RoadMirror
 ## src/world/roads
 - generate.ts (102) District of a lattice node: the first land quadrant around it (nodes sit on district ce... | fn generateRoads, reachable
-- grammar.ts (49) Road widths (m), total lanes and traffic speed limits (m/s) per road kind. | const ROADS, SIDEWALK, LAT, RING, LAT_N, GRAMMAR; iface Grammar
+- grammar.ts (50) Road widths (m), total lanes and traffic speed limits (m/s) per road kind. | const ROADS, SIDEWALK, LAT, RING, LAT_N, GRAMMAR; iface Grammar
 - height.ts (27) Sea level and the flat harbour quay (m). | fn heightAt, slopeAlong; const SEA_Y, QUAY_Y
 - roadIndex.ts (104) Distance along the edge from node a, metres from the centre line (+ = left of a -> b) a... | class RoadIndex; const createRoadHit; iface RoadHit
 - spatial.ts (29) Uniform grid hash over the world square: ids are filed under every cell their box touch... | class GridHash

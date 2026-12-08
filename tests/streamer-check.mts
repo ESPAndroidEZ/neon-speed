@@ -32,7 +32,7 @@ s.clear();
 check('clear disposes everything', s.live.size === 0 && s.pending === 0);
 
 const g = generateRoads(7), fs = generateFootprints(g), ci = chunkIndex(g, fs), n = chunkCount(g);
-check('48 x 48 chunks of 128 m', n === 48 && ci.length === 48 * 48 && CHUNK === 128);
+check('24 x 24 chunks of 128 m (compact city, 3 km)', n === 24 && ci.length === 24 * 24 && CHUNK === 128);
 check('every building is in exactly one chunk', ci.reduce((a, c) => a + c.buildings.length, 0) === fs.length);
 check('every road edge is in some chunk', g.edges.every((e) => ci.some((c) => c.edges.includes(e.id))));
 const busiest = Math.max(...ci.map((c) => c.buildings.length));

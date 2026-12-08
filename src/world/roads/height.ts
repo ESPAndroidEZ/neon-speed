@@ -12,11 +12,11 @@ const wave = (x: number, z: number): number => Math.sin(x * 0.0021 + 1.3) * Math
  * coarse ground grid follow it closely. Pure and allocation free: physics, meshes and traffic all call it.
  */
 export function heightAt(x: number, z: number): number {
-  const inland = smoothstep(-1500, -1100, z); // 0 on the quay (harbour), 1 in the city
-  const hills = smoothstep(1000, 2900, z);
-  const east = smoothstep(1800, 2600, x); // the airfield stays flat
+  const inland = smoothstep(-750, -550, z); // 0 on the quay (harbour), 1 in the city (compact city: x0.5)
+  const hills = smoothstep(500, 1450, z);
+  const east = smoothstep(900, 1300, x); // the airfield stays flat
   const roll = 3 * wave(x, z) * inland * (1 - 0.5 * east);
-  return QUAY_Y + inland * 2.4 + roll + 68 * hills * hills * (3 - 2 * hills) * (1 - east * 0.85) + 18 * hills * wave(x * 2.3, z * 2.1) * (1 - east);
+  return QUAY_Y + inland * 2.4 + roll + 45 * hills * hills * (3 - 2 * hills) * (1 - east * 0.85) + 12 * hills * wave(x * 2.3, z * 2.1) * (1 - east); // 45 m (was 68): same shape in half the distance, drivable gradients
 }
 
 /** Slope along a heading (rise over run), for the car's pitch. */
