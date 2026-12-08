@@ -32,7 +32,7 @@ export function buildNeonEnvMap(renderer: WebGLRenderer): Texture {
     block.position.set(Math.sin(a) * 55, h / 2 - 4, Math.cos(a) * 55);
     s.add(block);
     for (let k = 0; k < 3; k++) { // lit window bands and neon signs on the block face
-      const lit = new Mesh(new BoxGeometry(5, 0.6 + rnd(), 0.4), new MeshBasicMaterial({ color: new Color(neon[Math.floor(rnd() * neon.length)]).multiplyScalar(2 + rnd() * 3) }));
+      const lit = new Mesh(new BoxGeometry(5, 0.6 + rnd(), 0.4), new MeshBasicMaterial({ color: new Color(neon[Math.floor(rnd() * neon.length)]).multiplyScalar(1.5 + rnd() * 1.5) })); // HDR kept low: reflections of these are bloomed (graphics block 2026-12-08)
       lit.position.set(Math.sin(a) * 51.8, 2 + rnd() * (h - 6), Math.cos(a) * 51.8);
       lit.lookAt(0, lit.position.y, 0);
       s.add(lit);
@@ -40,7 +40,7 @@ export function buildNeonEnvMap(renderer: WebGLRenderer): Texture {
   }
   for (let i = 0; i < 10; i++) { // overhead lamps
     const a = rnd() * Math.PI * 2;
-    const lamp = new Mesh(new BoxGeometry(3, 0.4, 1), new MeshBasicMaterial({ color: new Color(0xffd9a0).multiplyScalar(6) }));
+    const lamp = new Mesh(new BoxGeometry(3, 0.4, 1), new MeshBasicMaterial({ color: new Color(0xffd9a0).multiplyScalar(3) }));
     lamp.position.set(Math.sin(a) * 25, 14 + rnd() * 6, Math.cos(a) * 25);
     s.add(lamp);
   }
@@ -48,12 +48,12 @@ export function buildNeonEnvMap(renderer: WebGLRenderer): Texture {
   const tubeCols = [0xff2a9d, 0x18d8ff, 0xffb347, 0x7a5cff, 0xffffff];
   for (let i = 0; i < 14; i++) {
     const a = (i / 14) * Math.PI * 2 + 0.2;
-    const tube = new Mesh(new BoxGeometry(0.9, 26 + rnd() * 10, 0.9), new MeshBasicMaterial({ color: new Color(tubeCols[i % tubeCols.length]).multiplyScalar(8) }));
+    const tube = new Mesh(new BoxGeometry(0.9, 26 + rnd() * 10, 0.9), new MeshBasicMaterial({ color: new Color(tubeCols[i % tubeCols.length]).multiplyScalar(3.5) }));
     tube.position.set(Math.sin(a) * 34, 12, Math.cos(a) * 34);
     s.add(tube);
   }
   for (const [x, z, w] of [[0, -10, 40], [-18, 12, 30], [16, 18, 30]] as const) {
-    const strip = new Mesh(new BoxGeometry(w, 0.8, 2.4), new MeshBasicMaterial({ color: new Color(0xdfe8ff).multiplyScalar(4.5) }));
+    const strip = new Mesh(new BoxGeometry(w, 0.8, 2.4), new MeshBasicMaterial({ color: new Color(0xdfe8ff).multiplyScalar(2.5) }));
     strip.position.set(x, 28, z);
     s.add(strip);
   }

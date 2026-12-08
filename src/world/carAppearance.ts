@@ -30,7 +30,7 @@ export function applyAppearance(t: AppearanceTargets, l: Loadout, paintHex: numb
   p.iridescenceThicknessRange = [200, 520];
   p.sheen = l.finish === 'pearl' ? 1 : 0;
   p.sheenColor.set(0xffffff);
-  p.envMapIntensity = l.finish === 'shift' ? 0.7 : l.finish === 'chrome' ? 1.1 : l.finish === 'matte' ? 0.5 : 1.4;
+  p.envMapIntensity = l.finish === 'shift' ? 1.2 : l.finish === 'chrome' ? 1.8 : l.finish === 'matte' ? 0.8 : 2.4; // the env map's lights are dimmer since 2026-12-08 (no bloom blobs), so the paint reflects more of it
   p.bumpScale = l.finish === 'chrome' || l.finish === 'matte' ? 0 : 0.35;
   const vinyl = l.vinyl.kind || l.vinyl.number;
   p.map?.dispose();

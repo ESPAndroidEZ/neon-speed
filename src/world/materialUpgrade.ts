@@ -66,7 +66,7 @@ export function upgradeCarMaterials(root: Object3D, opt: UpgradeOptions): MeshPh
     } else if (kind === 'trim') m = physicalFrom(old, { roughness: 0.4, metalness: 0.8, clearcoat: 0.3, ccRough: 0.3 });
     else {
       const p = physicalFrom(old, { roughness: 0.32, metalness: 0.45, clearcoat: 1, ccRough: 0.04 });
-      p.envMapIntensity = opt.envIntensity ?? 1.5;
+      p.envMapIntensity = opt.envIntensity ?? 2.5;
       bodies.push(p);
       m = p;
     }

@@ -6,7 +6,7 @@
 // (straight = calmest stretch, corner = sharpest bend, both from track data) with the rivals placed ahead and the
 // simulation paused; Free Drive is paused on arrival, then advanced by a fixed number of physics steps.
 // Needs a dev server and LD_LIBRARY_PATH as in docs/skills.md section 5.
-// Usage: node scripts/gfx-shots.mjs --tag before [--tier HIGH|LOW|both] [--only <case substring>] [--base http://localhost:5173/]
+// Usage: node scripts/gfx-shots.mjs --tag before [--tier HIGH|LOW|both] [--only <case substring>] [--eval <page js>] [--base http://localhost:5173/]
 //   -> logs/gfx/<tag>/<tier>/<case>.png (1280x720), logs/gfx/<tag>/<tier>-sheet.png, logs/gfx/<tag>/metrics.json
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.inde
 const TAG = arg('--tag', 'before');
 const TIER = arg('--tier', 'both').toLowerCase();
 const ONLY = arg('--only', null);
+const EVAL = arg('--eval', null); // experiment: JS run in the page right before capture, e.g. "__rbGame.d.engine.bloom.enabled=false"
 const BASE = arg('--base', process.env.BASE ?? 'http://localhost:5173/').replace(/\/?$/, '/');
 const TIERS = TIER === 'both' ? ['low', 'high'] : [TIER];
 const OUT = `logs/gfx/${TAG}`;
@@ -113,6 +114,7 @@ async function shoot(browser, tier, c) {
       if (c.kind === 'close') await closeCam(page);
       await frames(page, 10); await page.waitForTimeout(3000); // camera settles, rain/snow particles fill in
     }
+    if (EVAL) { await page.evaluate(EVAL); await frames(page, 5); }
     await hookRender(page);
     await frames(page, 5);
     await page.evaluate(() => { window.__gfx.rec = true; });

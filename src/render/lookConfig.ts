@@ -15,7 +15,7 @@ export const LOOK_CONFIG = {
     /** Multiplies the bloom strength of every quality tier and weather (1 = approved look). */
     strength: 1,
     /** Bloom spread (0 tight .. 1 wide). */
-    radius: 0.55,
+    radius: 0.42,
   },
   brakeLight: {
     /** Tail lamp colour multiplier with the lights on and not braking (HDR: above ~1 starts to bloom). */
