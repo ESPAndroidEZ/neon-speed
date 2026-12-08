@@ -8,7 +8,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - crowd.ts (113) Spectators: a pool of rigs (shared geometry and materials come from the people factory)... | fn crowdSpec; class Crowd; iface Spot
 - personBake.ts (41) One material for every baked person: the part colours live in the vertices. | fn bakePerson
 ## src/audio
-- audioBus.ts (135) Web Audio plumbing: context, master volume/mute, buses for sfx and music, shared noise. | class AudioBus
+- audioBus.ts (139) The game's live audio bus, for features that need its output (replay clips record the m... | class AudioBus; const AUDIO_OUT
 - audioManager.ts (201) Things the K panel can trigger without driving. | class AudioManager; type AudioTest
 - audioParams.ts (46) Live-tunable audio values (K panel). Defaults are deliberately strong so the turbo and ... | const AUDIO, MUSIC_CUE, ENGINE_SOURCE, MUSIC_SOURCE, MIX_PRESETS; type AudioParams, MusicStyle, SoundMix
 - bed.ts (56) Always-on ambience bed: a low city hum (mains and traffic rumble) and distant sea washi... | class AmbienceBed
@@ -377,6 +377,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - calm.ts (25) Calm HUD (accessibility): stops flashing, pulsing and flickering UI. A root attribute p... | fn applyCalm; const calmEffective
 - carNav.ts (49) Car-picker navigation: Left/Right (and A/D) keys and a horizontal swipe on `root` call | fn carNav, navButton
 - cityRaceOffer.ts (32) The race offer in Free Drive (W5.5): a small card under the top bar when the car stops ... | fn cityRaceOffer; iface CityRaceOffer
+- clipExport.ts (54) Best container the browser can record, MP4 first (shares everywhere), then WebM. Null: ... | fn clipMime, recordClip, deliverClip
 - coach.ts (78) private mode or bad data: start fresh | fn attachCoach
 - colorSafe.ts (17) Colour-blind safe HUD: the good/bad pair (green/red) becomes blue/orange through the th... | fn applyColorSafe; const SAFE_GOOD, SAFE_BAD
 - comboHud.ts (47) Style combo on the HUD: "x3 STYLE 1,240" with a draining timer bar while a chain runs, ... | fn installComboHud
@@ -430,7 +431,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - polishCss.ts (31) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
-- replayBar.ts (98) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- replayBar.ts (115) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
 - results.ts (112) Story events add an objective verdict and their own buttons. | fn reopenResults; class ResultsScreen; const RESULT_ACTIONS; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
 - roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap

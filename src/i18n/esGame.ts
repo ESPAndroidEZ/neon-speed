@@ -15,7 +15,7 @@ export const ES_GAME: Record<keyof typeof EN_GAME, string> = {
   'res.photo': 'FOTO FINISH', 'res.split': 'Premio {prize} $ · Derrapes {drift} $',
   'res.top': 'Vel. máxima', 'res.near': 'Roces', 'res.slip': 'Estelas', 'res.clean': 'Curvas limpias',
   'res.tip': 'Consejo: {name} ({price} $). {why}',
-  'rp.watch': 'Ver repetición', 'rp.title': 'REPETICIÓN', 'rp.scrub': 'Posición de la repetición', 'rp.play': 'Reproducir', 'rp.pause': 'Pausa', 'rp.back': 'Volver a los resultados', 'rp.cam.chase': 'Cámara trasera', 'rp.cam.tv': 'Cámara TV', 'rp.cam.heli': 'Cámara helicóptero', 'rp.cam.bumper': 'Cámara parachoques', 'rp.reel': 'Lo mejor', 'rp.reelHint': 'Los mejores 15 s ({o} adelantamientos, {n} roces, {c} choques) · H',
+  'rp.watch': 'Ver repetición', 'rp.title': 'REPETICIÓN', 'rp.scrub': 'Posición de la repetición', 'rp.play': 'Reproducir', 'rp.pause': 'Pausa', 'rp.back': 'Volver a los resultados', 'rp.cam.chase': 'Cámara trasera', 'rp.cam.tv': 'Cámara TV', 'rp.cam.heli': 'Cámara helicóptero', 'rp.cam.bumper': 'Cámara parachoques', 'rp.reel': 'Lo mejor', 'rp.clip': 'Guardar clip', 'rp.recording': '● REC · grabando lo mejor', 'rp.saved': 'Clip guardado en tus descargas', 'rp.shared': 'Clip compartido', 'rp.clipFail': 'Este navegador no puede grabar clips', 'rp.reelHint': 'Los mejores 15 s ({o} adelantamientos, {n} roces, {c} choques) · H',
   'res.again': 'Correr otra vez', 'res.againKey': 'Correr otra vez (Intro)', 'res.menuKey': 'Menú (Esc)',
   'vs.accel': 'Acel.', 'vs.top': 'Máx.', 'vs.slide': 'Derrape', 'vs.grip': 'Agarre', 'vs.you': 'Tú', 'vs.driver': 'Piloto',
   'vs.target': 'Objetivo', 'vs.against': 'Contra', 'vs.points': '{n} puntos', 'vs.clock': 'El cronómetro',

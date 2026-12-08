@@ -4,6 +4,7 @@ import { lastReplay } from '../game/replayRec';
 import { t } from '../i18n';
 import { h } from './uiKit';
 import { RESULT_ACTIONS, reopenResults } from './results';
+import { clipMime, deliverClip, recordClip } from './clipExport';
 
 const SPEEDS = [0.25, 0.5, 1, 2] as const;
 const CAM_KEY = { chase: 'rp.cam.chase', tv: 'rp.cam.tv', heli: 'rp.cam.heli', bumper: 'rp.cam.bumper' } as const;
@@ -11,7 +12,7 @@ const CSS = `body.rb-replay #hud,body.rb-replay .rb-tc,body.rb-replay .rb-combo,
 .rb-rp{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(960px,calc(100vw - 20px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;box-shadow:0 0 30px #18d8ff22;color:#e8f6ff;font:600 14px system-ui,sans-serif}
 .rb-rp input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#ff2a9d;height:32px}
 .rb-rp .rb-btn{min-width:0;min-height:44px;padding:0 14px;letter-spacing:1px}.rb-rp .spd .rb-btn{padding:0 10px}.rb-rp .grow{flex:1 1 auto}.rb-rp .on{outline:2px solid #ff2a9d}.rb-rp .tm{min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
-.rb-rp .spd{display:flex;gap:4px}.rb-rp .tag{position:absolute;left:12px;top:-30px;font-size:12px;letter-spacing:.2em;color:#ff2a9d;text-shadow:0 0 8px #ff2a9d}`;
+.rb-rp .spd{display:flex;gap:4px}.rb-rp.rec>*:not(.tag){opacity:.35;pointer-events:none}.rb-rp.rec .tag{color:#ff3b3b}.rb-rp .tag{position:absolute;left:12px;top:-30px;font-size:12px;letter-spacing:.2em;color:#ff2a9d;text-shadow:0 0 8px #ff2a9d}`;
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /**
@@ -49,8 +50,24 @@ function open(game: Game): void {
   const reel = h('button', 'rb-btn', t('rp.reel'));
   reel.title = t('rp.reelHint', { o: p.scan.counts.overtake, n: p.scan.counts.nearMiss, c: p.scan.counts.crash });
   reel.addEventListener('click', () => { p.playReel(); sync(); });
+  const clip = h('button', 'rb-btn', t('rp.clip'));
+  if (!clipMime()) clip.hidden = true; // no MediaRecorder (old Safari): no button
+  let recording = false;
+  clip.addEventListener('click', async () => {
+    const cv = document.querySelector('#app canvas') as HTMLCanvasElement | null;
+    if (!cv || recording) return;
+    recording = true;
+    bar.classList.add('rec');
+    tag.textContent = t('rp.recording');
+    const blob = await recordClip(cv, () => p.playReel(), () => p.reelEnd < 0);
+    recording = false;
+    bar.classList.remove('rec');
+    tag.textContent = blob ? t(await deliverClip(blob) === 'shared' ? 'rp.shared' : 'rp.saved') : t('rp.clipFail');
+    window.setTimeout(() => { tag.textContent = t('rp.title'); }, 4000);
+    sync();
+  });
   const gap = h('span', 'grow');
-  bar.append(tag, play, range, tm, spd, cam, car, reel, gap, back);
+  bar.append(tag, play, range, tm, spd, cam, car, reel, clip, gap, back);
   document.body.appendChild(bar);
   let dragging = false;
   const sync = (): void => {

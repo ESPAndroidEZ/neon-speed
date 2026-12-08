@@ -1,3 +1,6 @@
+/** The game's live audio bus, for features that need its output (replay clips record the mix from `meter`). */
+export const AUDIO_OUT: { bus: AudioBus | null } = { bus: null };
+
 /** Web Audio plumbing: context, master volume/mute, buses for sfx and music, shared noise. */
 export class AudioBus {
   readonly ctx: AudioContext;
@@ -36,6 +39,7 @@ export class AudioBus {
     this.meter.fftSize = 2048;
     this.master.connect(comp).connect(limit).connect(this.ctx.destination);
     limit.connect(this.meter);
+    AUDIO_OUT.bus = this; // eslint-friendly singleton: one game, one bus
     this.sfx = this.ctx.createGain();
     this.engine = this.ctx.createGain();
     this.engine.gain.value = this.engineVol;

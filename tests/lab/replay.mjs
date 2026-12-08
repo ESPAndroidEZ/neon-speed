@@ -54,6 +54,12 @@ const name = await page.evaluate(() => window.__rbGame.replay.followName);
 check('follow another car', name && name !== 'You', name);
 const reel = await page.evaluate(async () => { const p = window.__rbGame.replay; const r = { ...p.reel, counts: { ...p.scan.counts } }; document.querySelector('.rb-rp button:nth-of-type(1)'); [...document.querySelectorAll('.rb-rp button')].find((b) => b.textContent === 'Highlights').click(); const cams = new Set(); const t0 = performance.now(); while (p.reelEnd >= 0 && performance.now() - t0 < 120000) { cams.add(p.cam.mode); await new Promise((x) => setTimeout(x, 250)); } return { ...r, cams: [...cams], stopped: p.paused && p.reelEnd === -1, at: p.k }; });
 check('Highlights plays the best 15 s, cuts cameras and stops by itself', reel.stopped && reel.cams.length >= 2 && reel.at - reel.start >= 15 * 60 - 2, `starts ${(reel.start / 60).toFixed(1)} s, score ${reel.score}, cams ${reel.cams.join('/')}, moments ${JSON.stringify(reel.counts)}`);
+const dl = page.waitForEvent('download', { timeout: 300000 }).catch(() => null);
+await page.locator('.rb-rp button', { hasText: 'Save clip' }).click();
+const file = await dl;
+let clipInfo = 'no download';
+if (file) { const to = `logs/replay/sample-clip-${tier}.${file.suggestedFilename().split('.').pop()}`; await file.saveAs(to); const { statSync } = await import('node:fs'); clipInfo = `${to}, ${(statSync(to).size / 1024).toFixed(0)} KB`; }
+check('Save clip records the highlights to a video file', !!file && !clipInfo.includes(' 0 KB'), clipInfo);
 await page.locator('.rb-rp button', { hasText: 'Back to results' }).click();
 const closed = await page.evaluate(() => ({ off: !document.body.classList.contains('rb-replay') && !document.querySelector('.rb-rp'), replay: window.__rbGame.replay }));
 check('Back closes the replay', closed.off && closed.replay === null);
