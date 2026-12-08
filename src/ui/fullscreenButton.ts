@@ -10,7 +10,7 @@ const CSS = `
 letter-spacing:.08em;text-transform:uppercase;color:#e8f6ff;background:#0a0d1ccc;border:1px solid #18d8ff88;border-radius:10px;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .rb-fs svg{font-size:20px;flex:none}.rb-fs.icon{padding:0;width:44px}.rb-fs.icon span{display:none}
 .rb-fs:hover,.rb-fs:focus-visible{background:#18d8ff33;outline:none}
-.rb-a2hs{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:min(92vw,420px);display:flex;gap:12px;align-items:center;
+.rb-a2hs{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:min(92cqw,420px);display:flex;gap:12px;align-items:center;
 padding:12px 14px;background:#0a0d1cf2;border:1px solid #18d8ff88;border-radius:12px;color:#e8f6ff;font:600 14px/1.35 system-ui,sans-serif}
 .rb-a2hs svg{font-size:28px;flex:none;color:#18d8ff}.rb-a2hs button{margin-left:auto;min-width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
 `;

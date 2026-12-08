@@ -17,7 +17,7 @@ const label = (id: SlotId): string => (id === 'auto' ? t('save.auto') : t('save.
 /** A column of slot buttons. `onPick` fires for the chosen slot; with `saving` empty slots are allowed (and autosave is hidden). */
 export function slotList(slots: SaveSlots, saving: boolean, onPick: (id: SlotId) => void): HTMLElement {
   const col = h('div');
-  col.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:min(720px,92vw)';
+  col.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:min(720px,92cqw)';
   const ids: SlotId[] = saving ? SLOTS : ['auto', ...SLOTS];
   for (const id of ids) {
     const snap = slots.get(id);

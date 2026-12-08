@@ -60,7 +60,7 @@ export function lookRows(store: SaveStore, carId: string, owned: boolean, live: 
     root.append(row);
   };
   const slider = (name: string, min: number, max: number, step: number, cur: number, set: (v: number) => void, heavy = false): void => {
-    const row = h('div', 'rb-row', `<span class="rb-lbl" style="font-size:12px">${name}</span>`);
+    const row = h('div', 'rb-row rb-set', `<span class="rb-lbl">${name}</span>`); // label left, slider right (same row style as tuning)
     const i = h('input') as HTMLInputElement;
     i.type = 'range';
     i.min = String(min);
@@ -117,7 +117,8 @@ export function lookRows(store: SaveStore, carId: string, owned: boolean, live: 
   const plate = h('input') as HTMLInputElement;
   plate.value = l.plate;
   plate.maxLength = 8;
-  plate.style.cssText = 'width:110px;text-transform:uppercase;font:700 14px monospace;text-align:center';
+  plate.className = 'rb-input';
+  plate.style.cssText = 'width:150px;text-transform:uppercase;font:800 16px ui-monospace,monospace;letter-spacing:3px;text-align:center;align-self:center'; // dark field like every input (ui-style: no white fills)
   plate.addEventListener('change', () => { l.plate = plate.value.toUpperCase(); commit(); });
   root.append(h('div', 'rb-sub', t('look.plate')), plate);
   return root;

@@ -4,16 +4,16 @@ import { buzz } from './haptics';
 export const TOUCH_CSS = `
 .rb-tc{position:fixed;inset:0;z-index:100;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 --sl:max(14px,env(safe-area-inset-left));--sr:max(14px,env(safe-area-inset-right));--sb:max(14px,env(safe-area-inset-bottom));--st:max(10px,env(safe-area-inset-top));
---u:clamp(64px,min(15vmin,19vw),118px);--hit:18px}
+--u:clamp(64px,min(15cqmin,19cqw),118px);--hit:18px}
 .rb-tc .zone{position:absolute;left:0;bottom:0;width:48%;height:72%;pointer-events:auto;touch-action:none}
 .rb-tc .knob{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:2px solid #18d8ff66;background:radial-gradient(#18d8ff22,#0000 70%);opacity:0;transition:opacity .15s}
 .rb-tc .knob i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#18d8ffcc;box-shadow:0 0 18px #18d8ff}
 .rb-tc .hint{position:absolute;left:calc(var(--sl) + 24px);bottom:calc(var(--sb) + 30px);font:800 12px system-ui;letter-spacing:.12em;color:#ffffff66}
 .rb-tc .b{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:auto;touch-action:none;
-font:900 clamp(11px,1.6vmin + 4px,15px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#0b1024a6;border:2px solid var(--c);opacity:.86;
+font:900 clamp(11px,1.6cqmin + 4px,15px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#0b1024a6;border:2px solid var(--c);opacity:.86;
 box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 18px color-mix(in srgb,var(--c) 22%,transparent);transition:transform .06s,background .06s}
 .rb-tc .b::before{content:'';position:absolute;inset:calc(var(--hit) * -1);border-radius:inherit}
-.rb-tc .b svg{font-size:22px}.rb-tc .b small{font-size:9px;opacity:.7;margin-top:4px;letter-spacing:.14em}
+.rb-tc .b svg{font-size:22px}.rb-tc .b small{font-size:10.5px;opacity:.8;margin-top:4px;letter-spacing:.12em}
 .rb-tc .b.on{transform:scale(.93);background:color-mix(in srgb,var(--c) 55%,#0b1024);box-shadow:0 0 28px var(--c);opacity:1}
 .rb-tc .sm{width:44px;height:44px;border-radius:12px;--c:#ffffff88;--hit:8px;top:calc(var(--st) + 34px)}
 .rb-tc .round{width:var(--u);height:var(--u);border-radius:50%}

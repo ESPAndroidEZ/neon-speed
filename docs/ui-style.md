@@ -43,3 +43,9 @@ body `--fs-md`/`--fs-sm`; numbers (speed, times) tabular, italic 900.
 
 ## Rules
 Max two accent colours per screen; text never below `--text-dim` on `--panel`; no pure white fills; hit targets >= 44px on touch; titles never wrap below 2 lines.
+
+## Responsive rules (UI round 2026-12-09)
+- `<body>` is the size container `rb` (theme.ts). Screen-size rules are `@container rb (max-height:480px)` etc. and sizes use `cqw`/`cqh`/`cqmin`, never `@media (max-width…)` or `vw`/`vh`: on a phone held upright the page is drawn turned (core/viewRotation) and only the container knows it is landscape. `@media` stays for input and preferences (`pointer:coarse`, `prefers-reduced-motion`). JS layout decisions use `viewW()`/`viewH()`, not `innerWidth`.
+- Labels are uppercase with tracking; sentences are not: `h()` adds `.rb-prose` (sentence case, 13 px, `--text-dim`) to any `.rb-sub`/`.rb-hint` longer than 44 characters. Screen titles (`h2.rb-title`) are always uppercase.
+- A chosen option is cyan; magenta is the one main action. Key hints such as "(Esc)" or "(M)" are dropped on touch screens (`keyless()` in uiKit).
+- New shared rules for this round live in `ui/fitCss.ts` (loaded last).

@@ -5,8 +5,8 @@ import { t } from '../i18n';
 import type { Hud } from './hud';
 import { COMBO } from '../core/styleCombo';
 
-const CSS = `.rb-combo{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 15vh);transform:translateX(-50%);z-index:6;pointer-events:none;
-font:900 clamp(13px,2.4vmin,20px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 0 10px #ff2a9d,0 0 2px #000;opacity:0;transition:opacity .25s}
+const CSS = `.rb-combo{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 15cqh);transform:translateX(-50%);z-index:6;pointer-events:none;
+font:900 clamp(13px,2.4cqmin,20px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 0 10px #ff2a9d,0 0 2px #000;opacity:0;transition:opacity .25s}
 .rb-combo b{font-size:1.5em;color:#ffc23d;margin-right:.35em}.rb-combo i{display:block;height:3px;margin-top:5px;background:#ff2a9d;box-shadow:0 0 8px #ff2a9d;transform-origin:left;border-radius:2px}`;
 
 /**

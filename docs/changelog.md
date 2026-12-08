@@ -2,6 +2,14 @@
 
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
+## 2026-12-09
+- **Free Drive is marked "(beta)"** in the main menu (Spanish "Conducción libre (beta)").
+- **Phones held upright now get the real landscape layout:** the turned page used to keep phone-portrait rules (main menu cut off, garage panel half off-screen, smaller text); every menu and HUD rule now asks the game's own landscape box instead of the portrait screen.
+- **Menus:** long help sentences are no longer shouting capitals; all screen titles are capitals; the Street events tabs fit on small phones; the garage on an upright phone shows the car above the panel; nothing peeks out under the garage action row; settings use two columns on landscape phones; online lobby fits on one card with the help inside it; the Red Hand Wall names are readable on phones (two rows) and translated; the plate field is dark like every other field; the touch-button editor is one compact card and the buttons stay bright; the photo-mode panel fits short screens.
+- **Phones:** no keyboard hints on touch screens ("Tap to start", "Resume", "Mute", "Map"); compact EN / ES language switch so it no longer touches the level chip; the rival gap tags sit beside the minimap instead of on it; the song name shows at the top in races and Free Drive instead of over the pedals.
+- **Short screens:** room under the last item so it scrolls clear of the Back button (online help, load slots, settings); no label under 12 px (settings sub-headers, crew stats, garage look chips); tuning stats and dyno heading in normal case.
+- **Big screens:** menus grow on 1600-1800 px wide screens again (a stray brace had switched that step off) and on 4K; at 1080p they grow 1.35x so the whole main menu fits (Settings used to be cut off at the bottom); the race HUD and minimap grow on 1080p and 4K.
+
 ## 2026-12-08
 - **DEPLOYED as 1eeadce** (compact city, road surface, lamp cones, rims, neon key light, menu batch 2, full-screen landscape lock, stutter fixes round 2).
 - **Free Drive city is compact now:** Neon Harbor is 3 km across instead of 6 km (a quarter of the area). All districts, story places, shops, races, cameras and tokens are still there, just four times closer together, so there is always something in sight. The Bay Bridge (~0.7 km) and the airport runway (~0.9 km, the drag strip) are shorter; the hills are a bit lower. Your Free Drive finds are kept.

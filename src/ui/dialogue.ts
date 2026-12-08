@@ -67,7 +67,7 @@ export class DialogueBox {
     this.done = done;
     this.layer = h('div', 'rb-layer');
     this.layer.style.justifyContent = 'flex-end';
-    this.layer.style.paddingBottom = 'max(24px,4vh)';
+    this.layer.style.paddingBottom = 'max(24px,4cqh)';
     this.layer.style.background = 'linear-gradient(transparent 55%,#05060dcc)';
     this.layer.addEventListener('click', () => this.advance());
     document.body.appendChild(this.layer);
@@ -81,7 +81,7 @@ export class DialogueBox {
     this.asking = false;
     const who = l.who === 'rookie' ? t('vs.you') : sp.name;
     const card = h('div', 'rb-card');
-    card.style.cssText += `;cursor:pointer;display:flex;gap:16px;align-items:center;text-align:left;width:min(720px,92vw);box-sizing:border-box;border-color:${hex(sp.color)}88`;
+    card.style.cssText += `;cursor:pointer;display:flex;gap:16px;align-items:center;text-align:left;width:min(720px,92cqw);box-sizing:border-box;border-color:${hex(sp.color)}88`;
     const body = h('div');
     const head = h('div', 'rb-sub', l.phone ? `\u{1F4DE} ${who} (${t('dlg.phone')})` : who);
     head.style.color = hex(sp.color);

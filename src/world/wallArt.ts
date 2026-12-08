@@ -21,8 +21,11 @@ export function drawHandprint(g: CanvasRenderingContext2D, x: number, y: number,
   g.restore();
 }
 
-/** Draw the Red Hand Wall: one red handprint per passed event, faint outlines for the rest. */
-export function drawWall(canvas: HTMLCanvasElement, passed: number): void {
+/**
+ * Draw the Red Hand Wall: one red handprint per passed event, faint outlines for the rest. A canvas narrower than 2:1
+ * puts the prints in two rows with bigger names (the Crew screen on phones); `head` / `name` let the menu translate.
+ */
+export function drawWall(canvas: HTMLCanvasElement, passed: number, head = 'EVERY STREET REMEMBERS WHO BLED FOR IT', name = (s: string): string => s): void {
   const g = canvas.getContext('2d');
   if (!g) return;
   const w = canvas.width;
@@ -33,21 +36,23 @@ export function drawWall(canvas: HTMLCanvasElement, passed: number): void {
     g.fillStyle = y % 48 === 0 ? '#241a1c' : '#20171a';
     for (let x = (y % 48 === 0 ? 0 : -30); x < w; x += 60) g.fillRect(x + 1, y + 1, 58, 22);
   }
+  const n = EVENTS.length, cols = w / hgt >= 2 ? n : Math.ceil(n / 2), rows = Math.ceil(n / cols);
+  const top = hgt * (rows > 1 ? 0.14 : 0.2), cellH = (hgt - top) / rows;
   g.fillStyle = '#e8dcd8';
-  g.font = `900 ${Math.round(hgt * 0.1)}px system-ui,sans-serif`;
   g.textAlign = 'center';
-  g.fillText('EVERY STREET REMEMBERS WHO BLED FOR IT', w / 2, hgt * 0.14);
-  const n = EVENTS.length;
+  let fs = Math.round(hgt * (rows > 1 ? 0.07 : 0.1));
+  g.font = `900 ${fs}px system-ui,sans-serif`;
+  while (fs > 10 && g.measureText(head).width > w * 0.94) g.font = `900 ${--fs}px system-ui,sans-serif`; // the headline always fits
+  g.fillText(head, w / 2, top * 0.7);
   EVENTS.forEach((ev, i) => {
-    const x = (w / n) * (i + 0.5);
-    const y = hgt * 0.56;
+    const x = (w / cols) * ((i % cols) + 0.5);
+    const y = top + cellH * Math.floor(i / cols);
     if (i < passed) {
-      drawHandprint(g, x, y, hgt * 0.5, (i - 1.5) * 0.12, '#d4141c');
-      drawHandprint(g, x + 3, y + 2, hgt * 0.5, (i - 1.5) * 0.12, '#ff3b3b', 0.35);
-    } else drawHandprint(g, x, y, hgt * 0.5, 0, '#ffffff', 0.07);
-    g.fillStyle = i < passed ? '#ffd0d0' : '#6a5a5c';
-    g.font = `700 ${Math.round(hgt * 0.055)}px system-ui,sans-serif`;
-    g.fillText(ev.title, x, hgt * 0.94);
+      drawHandprint(g, x, y + cellH * 0.45, cellH * 0.62, (i - 1.5) * 0.12, '#d4141c');
+      drawHandprint(g, x + 3, y + cellH * 0.45 + 2, cellH * 0.62, (i - 1.5) * 0.12, '#ff3b3b', 0.35);
+    } else drawHandprint(g, x, y + cellH * 0.45, cellH * 0.62, 0, '#ffffff', 0.07);
+    g.fillStyle = i < passed ? '#ffd0d0' : '#8a7a7c';
+    g.font = `700 ${Math.round(cellH * (rows > 1 ? 0.1 : 0.07))}px system-ui,sans-serif`;
+    g.fillText(name(ev.title), x, y + cellH * 0.93);
   });
 }
-

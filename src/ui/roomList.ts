@@ -20,7 +20,7 @@ export const pickRoom = (rooms: readonly RoomInfo[]): RoomInfo | null => rooms.f
  */
 export function roomList(L: Lobby, player: () => NetPlayer): HTMLElement {
   const box = h('section', 'rb-panel');
-  box.style.cssText += ';width:min(460px,94vw);display:none';
+  box.style.cssText += ';width:min(520px,94cqw);display:none';
   const fill = (rooms: RoomInfo[]): void => {
     box.replaceChildren(h('h3', '', t('on.open')));
     const quick = button(t('on.quick'), () => {

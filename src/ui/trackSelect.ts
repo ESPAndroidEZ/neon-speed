@@ -72,7 +72,7 @@ export interface TrackSelectDeps {
 /** Choose a map: outline, event type, length, best times and the weather it suits. */
 export function buildTrackSelect(d: TrackSelectDeps): HTMLElement {
   const root = h('div', 'rb-layer dim');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3vh) 16px';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3cqh) 16px';
   root.append(h('h2', 'rb-title', t('maps.title')));
   const row = h('div', 'rb-row');
   const makeCard = (def: TrackDef): HTMLElement => {
@@ -86,7 +86,7 @@ export function buildTrackSelect(d: TrackSelectDeps): HTMLElement {
     const mt = def.type === 'drift' ? driftTimes(def.driftTarget ?? 0) : medalTimes(def.id, 'CLEAR');
     const medals = mt ? t(def.type === 'drift' ? 'maps.medalsDrift' : 'maps.medals', def.type === 'drift' ? { g: `<span style="color:${MEDAL_COLOR.gold}">${mt.gold.toLocaleString()}</span>`, s: `<span style="color:${MEDAL_COLOR.silver}">${mt.silver.toLocaleString()}</span>`, b: `<span style="color:${MEDAL_COLOR.bronze}">${mt.bronze.toLocaleString()}</span>` } : { g: `<span style="color:${MEDAL_COLOR.gold}">${mmss(mt.gold)}</span>`, s: `<span style="color:${MEDAL_COLOR.silver}">${mmss(mt.silver)}</span>`, b: `<span style="color:${MEDAL_COLOR.bronze}">${mmss(mt.bronze)}</span>` }) : '';
     const card = h('div', 'rb-card rb-pick');
-    card.style.cssText += ';width:min(300px,86vw);text-align:left';
+    card.style.cssText += ';width:min(300px,86cqw);text-align:left';
     card.tabIndex = 0;
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') d.onPick(def); });
     const cv = document.createElement('canvas');

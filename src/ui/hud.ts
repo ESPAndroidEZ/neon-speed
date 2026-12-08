@@ -5,30 +5,31 @@ import { DriftHud } from './driftHud';
 import type { DriftScorer } from '../physics/driftScorer';
 
 const CSS = `
-#hud{position:fixed;inset:0;pointer-events:none;font:700 14px/1.1 system-ui,sans-serif;color:#e8f6ff;text-shadow:0 0 8px #18d8ff;--mr:max(18px,env(safe-area-inset-right),2.5vw);--ml:max(18px,env(safe-area-inset-left),2.5vw);--mt:max(14px,env(safe-area-inset-top),2vh);--mb:max(16px,env(safe-area-inset-bottom),2.5vh)}
+#hud{position:fixed;inset:0;pointer-events:none;font:700 14px/1.1 system-ui,sans-serif;color:#e8f6ff;text-shadow:0 0 8px #18d8ff;--mr:max(18px,env(safe-area-inset-right),2.5cqw);--ml:max(18px,env(safe-area-inset-left),2.5cqw);--mt:max(14px,env(safe-area-inset-top),2cqh);--mb:max(16px,env(safe-area-inset-bottom),2.5cqh)}
 #hud .br{position:absolute;right:var(--mr);bottom:var(--mb);text-align:right}
-#hud .spd{font-size:clamp(44px,7vw,64px);font-style:italic;letter-spacing:-2px}
-#hud .bar{height:8px;width:clamp(140px,18vw,220px);margin:6px 0 0 auto;background:#ffffff1f;border-radius:4px;overflow:hidden}
+#hud .spd{font-size:clamp(44px,7cqw,64px);font-style:italic;letter-spacing:-2px}
+#hud .bar{height:8px;width:clamp(140px,18cqw,220px);margin:6px 0 0 auto;background:#ffffff1f;border-radius:4px;overflow:hidden}
 #hud .bar i{display:block;height:100%;width:0;background:#18d8ff}
 #hud .nit i{background:#ff2a9d}
-#hud .tl{position:absolute;left:var(--ml);top:var(--mt);font-size:13px;opacity:.85;max-width:48vw}
+#hud .tl{position:absolute;left:var(--ml);top:var(--mt);font-size:13px;opacity:.85;max-width:48cqw}
 #hud .tl small{display:block;opacity:.7;font-size:11px;margin-top:3px}
-#hud .info{position:absolute;right:var(--mr);top:var(--mt);text-align:right;font-size:clamp(14px,2vw,20px);line-height:1.5;white-space:nowrap}
-#hud .ban{position:absolute;left:50%;width:max-content;translate:-50% 0;top:28%;text-align:center;font-size:clamp(70px,12vw,120px);font-style:italic;color:#fff;text-shadow:0 0 24px #ff2a9d,0 0 60px #18d8ff}
+#hud .info{position:absolute;right:var(--mr);top:var(--mt);text-align:right;font-size:clamp(14px,2cqw,20px);line-height:1.5;white-space:nowrap}
+#hud .ban{position:absolute;left:50%;width:max-content;translate:-50% 0;top:28%;text-align:center;font-size:clamp(70px,12cqw,120px);font-style:italic;color:#fff;text-shadow:0 0 24px #ff2a9d,0 0 60px #18d8ff}
 #hud .ban.go{animation:rb-ban .55s var(--ease,ease-out) both}
 #hud .info.pu{animation:rb-pu 1.1s ease-out}#hud .info.pd{animation:rb-pd 1.1s ease-out}
 @keyframes rb-pu{0%,35%{color:var(--green);text-shadow:0 0 14px var(--green);scale:1.12}100%{scale:1}}@keyframes rb-pd{0%,35%{color:var(--red);text-shadow:0 0 14px var(--red);scale:1.12}100%{scale:1}}
 @keyframes rb-ban{0%{opacity:0;scale:1.7}25%{opacity:1}100%{opacity:1;scale:1}}
-#hud .lights{position:absolute;left:0;right:0;top:calc(28% + clamp(84px,14vw,140px));display:flex;gap:clamp(10px,2vw,22px);justify-content:center}
-#hud .lights i{width:clamp(16px,3vw,30px);aspect-ratio:1;border-radius:50%;background:#ffffff22;border:2px solid #ffffff44}
+#hud .lights{position:absolute;left:0;right:0;top:calc(28% + clamp(84px,14cqw,140px));display:flex;gap:clamp(10px,2cqw,22px);justify-content:center}
+#hud .lights i{width:clamp(16px,3cqw,30px);aspect-ratio:1;border-radius:50%;background:#ffffff22;border:2px solid #ffffff44}
 #hud .lights i.r{background:var(--red);border-color:#ff9aa8;box-shadow:0 0 18px var(--red)}#hud .lights i.g{background:var(--green);border-color:#d8ffe0;box-shadow:0 0 22px var(--green)}
 @media (prefers-reduced-motion:reduce){#hud .ban.go{animation:none}}
-#hud .ds{position:absolute;left:50%;top:var(--mt);transform:translateX(-50%);font-size:clamp(20px,3vw,34px);white-space:nowrap;font-style:italic;color:#ff2a9d;text-shadow:0 0 12px #ff2a9d;opacity:0;transition:opacity .2s}
+#hud .ds{position:absolute;left:50%;top:var(--mt);transform:translateX(-50%);font-size:clamp(20px,3cqw,34px);white-space:nowrap;font-style:italic;color:#ff2a9d;text-shadow:0 0 12px #ff2a9d;opacity:0;transition:opacity .2s}
 #hud .hb-fs{position:absolute;left:var(--ml);top:calc(var(--mt) + 40px)}
 @media (pointer:coarse){#hud .hb-fs{left:calc(max(14px,env(safe-area-inset-left)) + 112px);top:calc(max(10px,env(safe-area-inset-top)) + 34px)}}
-@media (max-width:760px){#hud .tl small{display:none}}
-@media (pointer:coarse){#hud{--u:clamp(64px,min(15vmin,19vw),118px)}#hud .br{right:calc(max(14px,env(safe-area-inset-right)) + var(--u) * 2.1 + 34px);bottom:calc(var(--mb) - 6px);transform:scale(.7);transform-origin:right bottom}#hud .tl small{display:none}}
-@media (pointer:coarse) and (orientation:portrait){html:not(.rb-rot90):not(.rb-rot-90) #hud .br{right:auto;left:var(--ml);bottom:auto;top:calc(var(--mt) + 84px);transform:scale(.55);transform-origin:left top;text-align:left}}
+@container rb (max-width:760px){#hud .tl small{display:none}}
+#hud{zoom:var(--hud-k,1)}@container rb (min-width:1900px) and (min-height:1000px){#hud{zoom:calc(var(--hud-k,1) * 1.3)}}@container rb (min-width:2800px) and (min-height:1500px){#hud{zoom:calc(var(--hud-k,1) * 1.9)}}
+@media (pointer:coarse){#hud{--u:clamp(64px,min(15cqmin,19cqw),118px)}#hud .br{right:calc(max(14px,env(safe-area-inset-right)) + var(--u) * 2.1 + 34px);bottom:calc(var(--mb) - 6px);transform:scale(.7);transform-origin:right bottom}#hud .tl small{display:none}}
+@media (pointer:coarse){@container rb (orientation:portrait){#hud .br{right:auto;left:var(--ml);bottom:auto;top:calc(var(--mt) + 84px);transform:scale(.55);transform-origin:left top;text-align:left}}}
 `;
 
 /** Plain-DOM HUD. Only touches the DOM when a value actually changes. */
@@ -59,7 +60,7 @@ export class Hud {
 
   /** HUD size 0.8 .. 1.3 (graphics settings). */
   setScale(s: number): void {
-    (this.root.style as unknown as { zoom: string }).zoom = String(s);
+    this.root.style.setProperty('--hud-k', String(s)); // zoom = this x the big-screen factor (CSS below)
   }
 
   constructor(parent: HTMLElement) {

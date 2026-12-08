@@ -33,7 +33,7 @@ export const ES_MENU: Record<keyof typeof EN_MENU, string> = {
   'opt.auto': 'auto', 'set.tabBasic': 'Básico', 'set.tabAdvanced': 'Avanzado', 'gfx.autoNow': 'Se adapta a tu dispositivo (ahora {tier})',
   'opt.low': 'bajo', 'opt.medium': 'medio', 'opt.high': 'alto', 'opt.ultra': 'ultra',
   'menu.chapter': 'Capítulo 1 · Harbor Loop',
-  'menu.press': 'Pulsa Intro / Toca',
+  'menu.press': 'Pulsa Intro / Toca', 'menu.tap': 'Toca para empezar',
   'menu.keys': 'W/S acelerar y frenar · A/D girar · Espacio freno de mano · Mayús nitro · M silenciar · R reiniciar',
   'menu.continue': 'Continuar', 'menu.story': 'Historia', 'menu.freeRace': 'Carrera libre', 'menu.daily': 'Reto diario', 'menu.garage': 'Garaje',
   'menu.tuning': 'Tuning', 'menu.crew': 'Equipo', 'menu.load': 'Cargar', 'menu.settings': 'Ajustes',

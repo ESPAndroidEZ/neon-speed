@@ -71,9 +71,9 @@ export class Subtitles {
     el.dataset.kind = kind;
     for (const old of Array.from(this.layer.children) as HTMLElement[]) if (old.dataset.kind === kind) old.remove(); // a new line replaces the one in its slot, never stacks on it
     const styles: Record<Caption['kind'], string> = {
-      switch: 'position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:clamp(18px,3vw,28px);font-style:italic;color:#9fe8ff',
-      lower: 'position:absolute;left:max(24px,4vw);bottom:22%;font-size:clamp(16px,2.4vw,22px);letter-spacing:2px;padding:8px 14px;background:#05060d99;border-left:3px solid #ff2a9d',
-      title: 'position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(40px,9vw,96px);font-style:italic;font-weight:900;text-shadow:0 0 18px #ff2a9d,0 0 50px #18d8ff',
+      switch: 'position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:clamp(18px,3cqw,28px);font-style:italic;color:#9fe8ff',
+      lower: 'position:absolute;left:max(24px,4cqw);bottom:22%;font-size:clamp(16px,2.4cqw,22px);letter-spacing:2px;padding:8px 14px;background:#05060d99;border-left:3px solid #ff2a9d',
+      title: 'position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(40px,9cqw,96px);font-style:italic;font-weight:900;text-shadow:0 0 18px #ff2a9d,0 0 50px #18d8ff',
     };
     el.style.cssText = `${styles[kind]};opacity:0;transition:opacity .25s`;
     this.layer.appendChild(el);

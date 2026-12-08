@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { h } from './uiKit';
+import { h, keyless } from './uiKit';
 import { injectRoamCss, ICON_MAP, ICON_PAUSE, ICON_RESPAWN } from './roamCss';
 
 export interface RoamHud { show(): void; hide(): void; update(live: number, pending: number): void; tokens(n: number, all: number): void }
@@ -23,7 +23,7 @@ export function roamHud(a: { respawn: () => void; pause: () => void; map: () => 
   const num = document.createElement('span');
   tok.append(dia, num);
   const status = h('span', 'rb-st');
-  root.append(icon(ICON_RESPAWN, t('roam.respawn'), a.respawn), icon(ICON_MAP, t('roam.mapBtn'), a.map), icon(ICON_PAUSE, t('roam.pause'), a.pause), tok, status);
+  root.append(icon(ICON_RESPAWN, t('roam.respawn'), a.respawn), icon(ICON_MAP, keyless(t('roam.mapBtn')), a.map), icon(ICON_PAUSE, t('roam.pause'), a.pause), tok, status);
   document.body.appendChild(root);
   let on = false;
   window.addEventListener('keydown', (e) => {

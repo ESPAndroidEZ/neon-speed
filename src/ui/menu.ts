@@ -29,6 +29,7 @@ import { onLangChange, t } from '../i18n';
 import { installButton } from './installButton';
 import { langCorner, langRow } from './langRow';
 import { garageLayout, type GarageLayout } from './garageConfig';
+import { viewH, viewW } from '../core/viewRotation';
 
 export interface MenuDeps {
   /** Screen and phone-control rows for Settings (ui/controlSettings). */
@@ -121,8 +122,8 @@ export class Menu {
     this.backdrop();
     const el = h('div', 'rb-layer rb-hero');
     el.style.justifyContent = 'flex-end';
-    el.style.paddingBottom = 'max(6vh,env(safe-area-inset-bottom))';
-    el.append(wordmark(), h('div', 'rb-sub', t('menu.chapter')), button(t('menu.press'), () => this.main(), 'hot'));
+    el.style.paddingBottom = 'max(6cqh,env(safe-area-inset-bottom))';
+    el.append(wordmark(), h('div', 'rb-sub', t('menu.chapter')), button(t(isPhone() ? 'menu.tap' : 'menu.press'), () => this.main(), 'hot'));
     if (!isPhone()) el.append(h('div', 'rb-hint', t('menu.keys')));
     el.append(langRow(undefined, false)); // first-run language choice (also in Settings)
     this.mount(el, 'title', 'main', () => this.title());
@@ -184,7 +185,7 @@ export class Menu {
 
   garage(back = (): void => this.main(), openLook = false): void {
     const el = buildGarage({ store: this.d.store, preview: this.d.showroom, visual: this.d.visual, onSwap: this.d.onSwap, onBack: back, openLook });
-    this.mount(el, 'other', garageLayout(window.innerWidth), () => this.garage(back, openLook));
+    this.mount(el, 'other', garageLayout(viewW(), viewH()), () => this.garage(back, openLook));
   }
 
   /** The settings screen as an element; `back` is what its Back button does (main menu, or closing the overlay in the pause menu). */

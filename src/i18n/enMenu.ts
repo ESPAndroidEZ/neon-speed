@@ -31,7 +31,7 @@ export const EN_MENU = {
   'opt.auto': 'auto', 'set.tabBasic': 'Basic', 'set.tabAdvanced': 'Advanced', 'gfx.autoNow': 'Auto adjusts to your device (now {tier})',
   'opt.low': 'low', 'opt.medium': 'medium', 'opt.high': 'high', 'opt.ultra': 'ultra',
   'menu.chapter': 'Chapter 1 · Harbor Loop',
-  'menu.press': 'Press Enter / Tap',
+  'menu.press': 'Press Enter / Tap', 'menu.tap': 'Tap to start',
   'menu.keys': 'W/S gas+brake · A/D steer · Space handbrake · Shift nitro · M mute · R reset',
   'menu.continue': 'Continue', 'menu.story': 'Story', 'menu.freeRace': 'Free Race', 'menu.daily': 'Daily challenge', 'menu.garage': 'Garage',
   'menu.tuning': 'Tuning', 'menu.crew': 'Crew', 'menu.load': 'Load', 'menu.settings': 'Settings',

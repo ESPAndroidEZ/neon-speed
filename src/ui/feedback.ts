@@ -12,7 +12,7 @@ const KINDS = [['idea', 'fb.idea'], ['bug', 'fb.bug'], ['other', 'fb.other']] as
 let lastSent = 0;
 
 const field = (el: HTMLElement): HTMLElement => {
-  el.style.cssText += ';width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #18d8ff55;background:#0b1024;color:#e8f6ff;font:600 15px system-ui,sans-serif;user-select:text;-webkit-user-select:text';
+  el.style.cssText += ';width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #18d8ff55;background:#0b1024;color:#e8f6ff;font:600 15px system-ui,sans-serif;user-select:text;-webkit-user-select:text';
   return el;
 };
 
@@ -94,7 +94,7 @@ function supportPane(close: () => void): HTMLElement {
   const pane = h('div');
   pane.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center';
   const iban = h('b', '', groupIban(SUPPORT.iban));
-  iban.style.cssText = 'font-family:ui-monospace,monospace;font-size:clamp(16px,4.6vw,22px);letter-spacing:1px;user-select:text;-webkit-user-select:text;padding:10px 14px;border:1px dashed #18d8ff88;border-radius:10px';
+  iban.style.cssText = 'font-family:ui-monospace,monospace;font-size:clamp(16px,4.6cqw,22px);letter-spacing:1px;user-select:text;-webkit-user-select:text;padding:10px 14px;border:1px dashed #18d8ff88;border-radius:10px';
   const row = h('div', 'rb-row');
   row.style.justifyContent = 'center';
   row.append(button(t('sup.copy'), () => { void navigator.clipboard?.writeText(SUPPORT.iban).then(() => toast(t('sup.copied')), () => undefined); }, 'hot'), button(t('fb.close'), close));
@@ -106,10 +106,10 @@ function supportPane(close: () => void): HTMLElement {
 export function openSupport(tab: 'feedback' | 'support' = 'feedback'): void {
   if (document.querySelector('.rb-feedback')) return;
   const root = h('div', 'rb-layer dim rb-feedback');
-  root.style.cssText += ';z-index:4000;overflow:auto;justify-content:flex-start;padding-top:max(16px,3vh)';
+  root.style.cssText += ';z-index:4000;overflow:auto;justify-content:flex-start;padding-top:max(16px,3cqh)';
   const close = (): void => root.remove();
   const card = h('div', 'rb-panel rb-tabs');
-  card.style.cssText += ';width:min(560px,94vw);gap:12px';
+  card.style.cssText += ';width:min(560px,94cqw);gap:12px';
   const fb = feedbackPane(close), sp = supportPane(close);
   const bar = h('div', 'rb-tabbar');
   const tabs = { feedback: button(t('fb.tabFeedback'), () => show('feedback')), support: button(t('fb.tabSupport'), () => show('support')) };

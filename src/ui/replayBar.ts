@@ -12,9 +12,9 @@ import { replayFileOf } from './replayUpload';
 const SPEEDS = [0.25, 0.5, 1, 2] as const;
 const CAM_KEY = { chase: 'rp.cam.chase', tv: 'rp.cam.tv', heli: 'rp.cam.heli', bumper: 'rp.cam.bumper', photo: 'rp.photo' } as const;
 const CSS = `body.rb-replay #hud,body.rb-replay .rb-tc,body.rb-replay .rb-combo,body.rb-replay .rb-cg,body.rb-replay .rb-results{display:none!important}
-.rb-rp{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(960px,calc(100vw - 20px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;box-shadow:0 0 30px #18d8ff22;color:#e8f6ff;font:600 14px system-ui,sans-serif}
+.rb-rp{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(960px,calc(100cqw - 20px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;box-shadow:0 0 30px #18d8ff22;color:#e8f6ff;font:600 14px system-ui,sans-serif}
 .rb-rp input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#ff2a9d;height:32px}
-.rb-rp .rb-btn{min-width:0;min-height:44px;padding:0 14px;letter-spacing:1px}.rb-rp .spd .rb-btn{padding:0 10px}.rb-rp .grow{flex:1 1 auto}.rb-rp .on{outline:2px solid #ff2a9d}.rb-rp .tm{min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.rb-rp .rb-btn{min-width:44px;min-height:44px;padding:0 14px;letter-spacing:1px}.rb-rp .spd .rb-btn{padding:0 10px}.rb-rp .grow{flex:1 1 auto}.rb-rp .on{outline:2px solid var(--cyan);border-color:var(--cyan);box-shadow:var(--glow-cyan)}.rb-rp .tm{min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
 .rb-rp .spd{display:flex;gap:4px}.rb-rp.rec>*:not(.tag){opacity:.35;pointer-events:none}.rb-rp.rec .tag{color:#ff3b3b}.rb-rp .tag{position:absolute;left:12px;top:-30px;font-size:12px;letter-spacing:.2em;color:#ff2a9d;text-shadow:0 0 8px #ff2a9d}`;
 const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 

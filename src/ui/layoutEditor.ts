@@ -11,9 +11,8 @@ import { t } from '../i18n';
 export function openLayoutEditor(touch: TouchControls, prefs: ControlStore): void {
   const c = prefs.data;
   const root = h('div', 'rb-layer');
-  root.style.cssText += ';z-index:2700;background:#05060dd9;pointer-events:none;justify-content:flex-start;padding-top:max(10px,env(safe-area-inset-top));gap:8px';
-  const bar = h('div', 'rb-row');
-  bar.style.cssText += ';pointer-events:auto;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(560px,60vw)';
+  root.style.cssText += ';z-index:2500;background:#05060df0;pointer-events:none'; // under the touch buttons (2600 while editing): they stay bright above the dark backdrop
+  const bar = h('section', 'rb-panel rb-led'); // one compact card in the middle, clear of the buttons at the screen edges (fitCss)
   const set = (next: typeof c.layout): void => {
     for (const k of Object.keys(c.layout)) delete c.layout[k]; // same object: the drag handler keeps writing to it
     Object.assign(c.layout, next);
@@ -35,17 +34,15 @@ export function openLayoutEditor(touch: TouchControls, prefs: ControlStore): voi
     root.remove();
     prefs.commit();
   }, 'hot');
-  bar.append(
-    preset(t('ctl.presetHb'), 'hb-right'),
-    preset(t('ctl.presetBoth'), 'both-right'),
-    button(t('ctl.presetReset'), () => {
-      size.value = '1';
-      c.btnScale = 1;
-      set({});
-    }),
-    h('span', 'rb-sub', t('ctl.btnSize')), size, done,
-  );
-  root.append(h('h3', '', t('ctl.editTitle')), h('div', 'rb-sub', t('ctl.editHelp')), bar);
+  const presets = h('div', 'rb-row'), sizeRow = h('div', 'rb-row');
+  presets.append(preset(t('ctl.presetHb'), 'hb-right'), preset(t('ctl.presetBoth'), 'both-right'));
+  sizeRow.append(h('span', 'rb-lbl', t('ctl.btnSize')), size, button(t('ctl.presetReset'), () => {
+    size.value = '1';
+    c.btnScale = 1;
+    set({});
+  }));
+  bar.append(h('h3', '', t('ctl.editTitle')), h('div', 'rb-sub', t('ctl.editHelp')), presets, sizeRow, done);
+  root.append(bar);
   document.body.append(root);
   touch.setEditing(true, c.layout, () => prefs.commit());
 }

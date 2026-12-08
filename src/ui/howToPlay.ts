@@ -25,7 +25,7 @@ export function showHowTo(force: boolean): void {
   const root = h('div', 'rb-layer dim rb-howto');
   root.style.zIndex = '5000';
   const card = h('div', 'rb-panel');
-  card.style.cssText += ';width:min(560px,92vw);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center';
+  card.style.cssText += ';width:min(560px,92cqw);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center';
   let i = 0;
   const close = (): void => {
     try {

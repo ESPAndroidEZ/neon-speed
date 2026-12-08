@@ -4,10 +4,10 @@ import { t } from '../i18n';
 
 const KINDS = ['cg.fast', 'cg.sharp', 'cg.hairpin'] as const;
 const CSS = `
-.rb-cg{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top),2vh) + clamp(40px,6vh,56px));transform:translateX(-50%);
+.rb-cg{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top),2cqh) + clamp(40px,6cqh,56px));transform:translateX(-50%);
 display:flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:12px;background:#05081299;pointer-events:none;
-font:800 clamp(13px,1.8vw,17px)/1 system-ui,sans-serif;letter-spacing:.04em;color:#e8f6ff;opacity:0;transition:opacity .25s,color .15s,border-color .15s;border:2px solid #ffffff33}
-.rb-cg svg{width:clamp(26px,3.4vw,36px);height:clamp(26px,3.4vw,36px);fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+font:800 clamp(13px,1.8cqw,17px)/1 system-ui,sans-serif;letter-spacing:.04em;color:#e8f6ff;opacity:0;transition:opacity .25s,color .15s,border-color .15s;border:2px solid #ffffff33}
+.rb-cg svg{width:clamp(26px,3.4cqw,36px);height:clamp(26px,3.4cqw,36px);fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .rb-cg small{display:block;font-size:.72em;opacity:.75;margin-top:3px;font-weight:700}
 .rb-cg.warn{color:#ffc23d;border-color:#ffc23d}
 .rb-cg.brake{color:#ff3b4e;border-color:#ff3b4e;animation:rb-cg-pulse .35s ease-in-out infinite alternate}

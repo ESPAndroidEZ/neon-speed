@@ -43,7 +43,7 @@ async function session(vp, opts = {}) {
 
 async function raceStart(page) {
   await page.waitForTimeout(1500);
-  await clickText(page, /Press Enter|Pulsa Intro/);
+  await clickText(page, /Press Enter|Pulsa Intro|Tap to start|Toca para empezar/);
   await clickText(page, /Free Race|Carrera libre/);
   await page.locator('.rb-layer .rb-card, .rb-layer canvas').first().click({ timeout: 10000 });
   await page.waitForTimeout(400);
@@ -85,13 +85,13 @@ for (const vp of VIEWS) {
 { // language: a Spanish save shows the Spanish menu; the ES button switches an English one
   const es = await session('844x390', { lang: 'es' });
   await es.page.waitForTimeout(1500);
-  report(await es.page.locator('button', { hasText: 'Pulsa Intro' }).first().isVisible().catch(() => false), 'Spanish menu from the save');
+  report(await es.page.locator('button', { hasText: /Pulsa Intro|Toca para empezar/ }).first().isVisible().catch(() => false), 'Spanish menu from the save');
   await es.ctx.close();
   const en = await session('844x390');
   await en.page.waitForTimeout(1500);
   await en.page.locator('button[lang="es"]').first().click({ timeout: 8000 }).catch(() => undefined);
   await en.page.waitForTimeout(600);
-  report(await en.page.locator('button', { hasText: 'Pulsa Intro' }).first().isVisible().catch(() => false), 'language switch EN -> ES');
+  report(await en.page.locator('button', { hasText: /Pulsa Intro|Toca para empezar/ }).first().isVisible().catch(() => false), 'language switch EN -> ES');
   await en.ctx.close();
 }
 
@@ -110,7 +110,7 @@ for (const vp of VIEWS) {
   await s.page.waitForTimeout(4000); // precache finishes
   await s.ctx.setOffline(true);
   let offline = false;
-  try { await s.page.reload({ waitUntil: 'load', timeout: 20000 }); await s.page.waitForTimeout(2500); offline = await s.page.locator('button', { hasText: /Press Enter|Pulsa Intro/ }).first().isVisible(); } catch (e) { s.errors.push(String(e).slice(0, 100)); }
+  try { await s.page.reload({ waitUntil: 'load', timeout: 20000 }); await s.page.waitForTimeout(2500); offline = await s.page.locator('button', { hasText: /Press Enter|Pulsa Intro|Tap to start|Toca para empezar/ }).first().isVisible(); } catch (e) { s.errors.push(String(e).slice(0, 100)); }
   report(offline, 'offline reload shows the title screen');
   await s.ctx.close();
 }

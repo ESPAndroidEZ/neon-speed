@@ -23,7 +23,7 @@ const CLASS_COLOR = { D: '#8a8f99', C: '#7dff9a', B: '#18d8ff', A: '#ffb347', S:
 /** Tuning screen: PR and class, the 11 upgrade categories (buy the next level), setup sliders with safe ranges, and the dyno graph. */
 export function buildTuneMenu(store: SaveStore, onBack: () => void): HTMLElement {
   const root = h('div', 'rb-layer dim rb-tune');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(14px,2.5vh) 14px max(20px,4vh)';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(14px,2.5cqh) 14px max(20px,4cqh)';
   let idx = Math.max(0, CARS.findIndex((c) => c.id === store.data.selected));
   const goPrev = (): void => { idx = (idx + CARS.length - 1) % CARS.length; render(); };
   const goNext = (): void => { idx = (idx + 1) % CARS.length; render(); };
@@ -58,7 +58,7 @@ export function buildTuneMenu(store: SaveStore, onBack: () => void): HTMLElement
     const cols = h('div', 'rb-row');
     cols.style.alignItems = 'flex-start';
     const ups = h('section', 'rb-panel');
-    ups.style.width = 'min(460px,94vw)';
+    ups.style.width = 'min(460px,94cqw)';
     ups.append(h('h3', '', t('tune.upgrades', { cash: money(store.data.cash) })));
     for (const u of UPGRADES) {
       const level = store.data.upgrades[c.id]?.[u.id] ?? 0;
@@ -88,7 +88,7 @@ export function buildTuneMenu(store: SaveStore, onBack: () => void): HTMLElement
       ups.append(row);
     }
     const tune = h('section', 'rb-panel');
-    tune.style.width = 'min(420px,94vw)';
+    tune.style.width = 'min(420px,94cqw)';
     tune.append(h('h3', '', t('tune.setup')));
     const setup = store.data.setups[c.id] ?? defaultSetup();
     let timer = 0;

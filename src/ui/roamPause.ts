@@ -2,7 +2,7 @@ import type { DistrictId } from '../types/world';
 import { DISTRICTS } from '../types/world';
 import { t, type StringKey } from '../i18n';
 import { photoButton, type PhotoSource } from './photo';
-import { button, h } from './uiKit';
+import { button, h, keyless } from './uiKit';
 
 export interface RoamPause { open(): void; close(): void; readonly isOpen: boolean }
 
@@ -15,7 +15,7 @@ export function roamPause(a: { time: { label: () => string; cycle: () => void };
   const go = (fn: () => void) => () => { close(); fn(); };
   const time = button(a.time.label(), () => { a.time.cycle(); time.textContent = a.time.label(); });
   const panel = h('section', 'rb-panel');
-  panel.style.width = 'min(480px,94vw)';
+  panel.style.width = 'min(480px,94cqw)';
   const places = h('div', 'rb-row'), labels: [DistrictId, HTMLElement][] = [];
   places.style.cssText += ';flex-wrap:wrap;justify-content:center';
   for (const d of DISTRICTS) {
@@ -26,7 +26,7 @@ export function roamPause(a: { time: { label: () => string; cycle: () => void };
     places.append(b);
   }
   panel.append(h('h3', '', t('roam.travel')), places);
-  root.append(h('h2', 'rb-title', t('pause.title')), button(t('pause.resume'), go(a.resume), 'hot'), button(t('roam.map'), () => { close(); a.map(); }), time, panel, photoButton(a.photo), button(t('roam.respawn'), go(a.respawn)), button(t('common.menu'), go(a.exit)));
+  root.append(h('h2', 'rb-title', t('pause.title')), button(keyless(t('pause.resume')), go(a.resume), 'hot'), button(t('roam.map'), () => { close(); a.map(); }), time, panel, photoButton(a.photo), button(t('roam.respawn'), go(a.respawn)), button(t('common.menu'), go(a.exit)));
   document.body.appendChild(root);
   return {
     open: () => { for (const [d, b] of labels) b.textContent = `${t(`district.${d}` as StringKey)} ${a.pct(d)}%`; on = true; root.style.display = 'flex'; root.classList.add('on'); document.body.classList.add('rb-fdover'); },
