@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **DEPLOYED as a45e64b** (landscape lock, touch-wheel swap, menu fixes, stutter fixes, new Drift Ring).
 - **Menus easier to read:** the option you picked (tab, sound mix, rival count, finish...) is cyan; pink is only for the one main action. The 'Now playing' box no longer covers map and tuning cards.
 - **Drift Ring is a real drift course now** (was a plain circle): long dock straight, tight left, flick, long sweeper, hairpin and an S, 1.7 km. Target 6,000 points (also for the Chapter 5 'Archive Key' event).
 - **Fewer stutters while cornering and drifting:** the rival cars no longer recalculate their whole racing line every time they slide, spectators' distant models are prepared before the start instead of while you drive past, and effects (smoke, skid marks, sparks) and loaded car models get their shaders ready before they appear. Measured in a 30 s drift drive: frame spikes 18 -> 9, no geometry created while driving.
