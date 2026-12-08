@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **DEPLOYED as 1eeadce** (compact city, road surface, lamp cones, rims, neon key light, menu batch 2, full-screen landscape lock, stutter fixes round 2).
 - **Free Drive city is compact now:** Neon Harbor is 3 km across instead of 6 km (a quarter of the area). All districts, story places, shops, races, cameras and tokens are still there, just four times closer together, so there is always something in sight. The Bay Bridge (~0.7 km) and the airport runway (~0.9 km, the drag strip) are shorter; the hills are a bit lower. Your Free Drive finds are kept.
 - **Menus:** the Back button is always reachable on long screens (it sticks to the bottom); on narrow phones settings rows show the label above full-width choices instead of uneven wrapping.
 - **Graphics 5:** neon streets no longer drown in one colour (the Neon Strip used to turn everything magenta): buildings get a softer light, the neon stays in the signs and windows.
