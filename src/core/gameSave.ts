@@ -19,11 +19,14 @@ export interface SaveSummary {
 }
 
 /** Enough to rebuild the race: which car, rivals and event, plus the exact state of every module. */
+/** A rival exactly as raced (data/rivals FieldSpec): saves made before 2026-12-08 lack it and rebuild from rivalIds. */
+export interface SavedRival { id: string; name: string; skill: number; level: string; style: string; carId: string; paint: number; glow?: number; upgrades?: Record<string, number> }
+
 export interface GameSnapshot {
   version: number;
   savedAt: number;
   summary: SaveSummary;
-  setup: { carId: string; paint: number; glow: number | null; weather: string; laps: number; rivalIds: string[]; skillScale: number; wet: boolean; eventId: string | null; weatherChange: { at: number; to: string } | null; trackId?: string; level?: string; raceId?: string };
+  setup: { carId: string; paint: number; glow: number | null; weather: string; laps: number; rivalIds: string[]; skillScale: number; wet: boolean; eventId: string | null; weatherChange: { at: number; to: string } | null; trackId?: string; level?: string; raceId?: string; field?: SavedRival[] };
   race: unknown;
   weather: string;
   weatherIntensity: number;
@@ -62,6 +65,8 @@ export function parseSnapshot(raw: unknown): GameSnapshot | null {
     const race = o.race;
     if (typeof race.phase !== 'string' || !isNum(race.raceTime) || !Array.isArray(race.racers) || race.racers.length === 0) return null;
     if (typeof o.weather !== 'string' || !isNum(o.weatherIntensity) || !isNum(o.surfaceSeed)) return null;
+    const okRival = (x: unknown): boolean => isObj(x) && typeof x.id === 'string' && typeof x.name === 'string' && isNum(x.skill) && typeof x.carId === 'string' && isNum(x.paint);
+    if (u.field !== undefined && !(Array.isArray(u.field) && u.field.length === u.rivalIds.length && u.field.every(okRival))) delete u.field; // damaged: fall back to rivalIds
     return o as unknown as GameSnapshot;
   } catch {
     return null;

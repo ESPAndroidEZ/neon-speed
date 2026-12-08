@@ -43,6 +43,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - cameraStyle.ts (20) Street camera: stays closer and lower at speed, follows the heading a little faster, bi... | fn chaseStyle; const STREET_CAM
 - chaseCam.ts (186) Fraction of the slip angle the camera yaw follows. | fn createChaseTuning; class ChaseCam; iface ChaseTuning
 - cinematicCam.ts (195) Engine's camera. The cinematic rig and the chase rig share it. | class CinematicCam; iface CinematicOptions
+- replayCam.ts (82) Trackside posts: one every POST_GAP metres, on a pole leaning just over the road edge (... | class ReplayCam; const REPLAY_CAMS; type ReplayCamMode
 - shotSampler.ts (44) Working pose: a CameraPose plus roll (radians). | fn buildCurves, samplePath, addShake; const makePose, copyPose; iface Pose
 - shots.ts (105) Circular orbit around the subject. `angle` 0 = in front of the nose; increasing angle s... | fn createIntroShots, createFlybyShots; iface OrbitPath, SplinePath, CameraShot; type Pair, ShotPath
 ## src/core
@@ -60,7 +61,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - eventColors.ts (25) One colour per Free Drive marker kind, used everywhere: the rings on the street (world/... | const EVENT_HEX, EVENT_CSS, RACE_MARK, EDGE_KIND; type MarkerKind
 - feedbackForm.ts (35) Feedback form rules (shared by the form and its test; the server checks the same limits... | fn validateFeedback, buildPayload, ibanValid; const MIN_MESSAGE, MAX_MESSAGE, groupIban; type FeedbackKind, FeedbackError
 - fullscreen.ts (119) Full screen through the Fullscreen API with the webkit-prefixed fallback. The state alw... | fn lockLandscape; class FullscreenControl; const isNative, isIPhone, isStandalone; iface FsDocument; type FsMode
-- gameSave.ts (127) Bump when the snapshot layout changes, and add a step to MIGRATIONS. | fn parseSnapshot; class SaveSlots; const SAVE_VERSION, MANUAL_SLOTS; iface SaveSummary, GameSnapshot; type SlotId
+- gameSave.ts (132) Bump when the snapshot layout changes, and add a step to MIGRATIONS. | fn parseSnapshot; class SaveSlots; const SAVE_VERSION, MANUAL_SLOTS; iface SaveSummary, SavedRival, GameSnapshot; type SlotId
 - grade.ts (36) Per-weather look: exposure, bloom, colour grade and how strongly lights glow. Bad weath... | fn setGrade; const GRADES, grade; iface Grade
 - graphics.ts (93) Every graphics option. A preset fills all of them; the screen then lets each be changed... | fn sanitizeGraphics, applyGraphics, benchmark; const PRESETS, GRAPHICS, usePreset; iface Graphics, GraphicsHooks
 - guard.ts (71) Production hardening that must exist before anything else runs: | fn showErrorScreen, installGuard, watchContextLoss
@@ -126,7 +127,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - radio.ts (34) DJ Switch's in-race radio lines. Placeholders: {name} rival, {pos} {n} position, {lap} ... | const RADIO
 - radio2.ts (82) DJ Switch's lines for the three new maps (task 012). Data only, no imports. | const TRACK_RADIO, RIVAL_RADIO_2
 - recaps.ts (16) "Previously..." cards shown once before the first event of a season chapter (skippable)... | const RECAP_4, RECAP_5, RECAPS
-- rivals.ts (96) Everyone you can race against. Brand names stay in cars.ts: rivals only name a car id. | fn buildField, freeRaceField, aiTuning, competitiveField; const RIVALS, findRival, carTier; iface Rival, FieldEntry
+- rivals.ts (106) Everyone you can race against. Brand names stay in cars.ts: rivals only name a car id. | fn fromSpec, buildField, freeRaceField, aiTuning, competitiveField; const RIVALS, findRival, carTier; iface Rival, FieldEntry, FieldSpec
 - setup.ts (55) Fine-tuning sliders with safe ranges. They trade one thing for another, so they never c... | fn sanitizeSetup, applySetup; const defaultSetup, SETUP_RANGES; iface Setup
 - story.ts (122) One of two answers in a branching line. `set` writes story flags, `rel` shifts relation... | const SPEAKERS, OPENING_CAPTIONS, CHAPTER, ENDING, findEvent; iface ChoiceOption, Choice, Line, StoryEvent, Cue; type Speaker, Mood
 - story1.ts (37) Chapter 1, "Wet Asphalt". The first run skips `before` of the warm-up: the race IS the ... | const EVENTS
@@ -202,7 +203,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - freeFinish.ts (30) The end of a race that is not a story event (free race, rival duel, city race): the rec... | fn freeFinish
 - freeRace.ts (59) Free race bookkeeping for the map that was just driven: personal bests per map and weat... | fn finishFreeRace, pbNote
 - freeRoam.ts (219) Labs only (tests/lab/roam-activities.mjs): where the first drift zone and camera are, a... | fn installFreeRoam; iface RoamLab
-- game.ts (212) Race orchestrator: GameState machine, race manager, car views, cameras, HUD. | class Game
+- game.ts (216) Race orchestrator: GameState machine, race manager, car views, cameras, HUD. | class Game
 - gameTypes.ts (39) Which map (src/data/tracks); Kestrel Bay when omitted. | iface RaceSetup, GameDeps
 - gapLogic.ts (34) Time gaps to the nearest racer ahead of and behind the player. Display only; allocation... | fn newGaps, computeGaps; iface Gaps
 - ghost.ts (90) full or blocked storage: no ghost | fn attachGhost
@@ -222,7 +223,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - photoFinish.ts (18) A photo finish: the top two finishers crossed the line within PHOTO_GAP seconds, and th... | fn isPhotoFinish; const PHOTO_GAP
 - platform.ts (78) Leave the race for the menu (Android back button from the pause menu). | fn installPlatform; iface PlatformDeps
 - posCue.ts (32) Detects a real change of the player's race position (display only). | class PosCue
-- raceFeedback.ts (104) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
+- raceFeedback.ts (106) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
 - raceStats.ts (43) Per-race driving stats for the results screen (display only: reads the game, never feed... | class RaceStats; const raceStats
 - raceTick.ts (47) What one race step needs from its owner: the live Game, a replay, or a Node test. | fn raceTick, resetPlayer, replayTick; iface TickHost
 - racerViews.ts (112) Interpolated world pose, valid after update(). | fn rivalPlate; class RacerViews; iface RacerView
@@ -230,6 +231,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - radioHook.ts (40) DJ Switch's radio: feeds the race to the RadioDirector a few times per second and shows... | fn installRadio
 - recap.ts (13) "Previously..." cards before the first event of a season chapter: once per save, skippa... | fn playRecap
 - repAward.ts (16) REP for a finished race (story events pay half as much again; a failed story event a th... | fn repNote
+- replayPlayer.ts (121) Keyframe every 10 s: a seek restores the nearest one before the target and re-simulates... | class ReplayPlayer
 - replayRec.ts (45) Everything outside the race state that shapes the player's physics: the resolved car (u... | fn capturePhysics, applyPhysics, beginRecording, lastReplay; iface ReplayPhysics, Replay
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
 - roamActivities.ts (176) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
@@ -256,7 +258,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - en.ts (26) English UI strings: the reference table. Spanish (es.ts) must have exactly the same key... | const EN; type StringKey
 - enAch.ts (21) Achievements (game/achievements): name and how to get it. Spanish in esAch.ts with the ... | const EN_ACH
 - enControls.ts (74) Phone controls, tilt, full screen, car navigation, language (English). | const EN_CONTROLS
-- enGame.ts (71) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
+- enGame.ts (72) Race, story, HUD, pause, save and system messages: English UI strings. | const EN_GAME
 - enLook.ts (14) Garage look options (vinyl, rim, part and glow names). Keys are `lookid.<id>`; ids come... | const EN_LOOK
 - enMenu.ts (97) Menus, settings, garage, tuning, maps: English UI strings. Placeholders use {name}. | const EN_MENU
 - enOnline.ts (14) Online races: English UI strings. | const EN_ONLINE
@@ -279,7 +281,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - esContentL.ts (116) Spanish for Chapter 5 "The Bay Bridge", the Season 2 cutscenes and recaps, and the new ... | const ES_CONTENT_L
 - esContentM.ts (26) Spanish for the Underground round's content texts: city event names (core/cityRace CITY... | const ES_CONTENT_M
 - esControls.ts (76) Controles del móvil, inclinación, pantalla completa, navegación de coches, idioma. | const ES_CONTROLS
-- esGame.ts (73) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
+- esGame.ts (74) Carrera, historia, HUD, pausa, guardado y mensajes del sistema (español neutro). Mismas... | const ES_GAME
 - esLook.ts (16) Opciones de aspecto del garaje (vinilos, llantas, piezas, luces). Mismas claves que enL... | const ES_LOOK
 - esMenu.ts (99) Menús, ajustes, garaje, tuning y mapas (español neutro). Mismas claves que enMenu.ts. | const ES_MENU
 - esOnline.ts (16) Carreras online (español neutro). Mismas claves que enOnline.ts. | const ES_ONLINE
@@ -427,7 +429,8 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - polishCss.ts (31) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
-- results.ts (102) Story events add an objective verdict and their own buttons. | class ResultsScreen; iface ResultsExtra
+- replayBar.ts (94) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- results.ts (112) Story events add an objective verdict and their own buttons. | fn reopenResults; class ResultsScreen; const RESULT_ACTIONS; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
 - roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap
 - roamHud.ts (41) Free Drive top bar (menu style): Respawn and Pause icon buttons (phones have no keyboar... | fn roamHud; iface RoamHud

@@ -19,6 +19,12 @@ export interface ResultsExtra {
   buttons: { label: string; hot?: boolean; action: () => void }[];
 }
 
+/** Buttons other modules add to every results screen (e.g. Watch replay); `show` decides per race. */
+export const RESULT_ACTIONS: { label: () => string; action: () => void; show: () => boolean }[] = [];
+let current: ResultsScreen | null = null;
+/** Shows the last results screen again exactly as it was (its buttons keep working): back from a replay. */
+export function reopenResults(): void { if (current) current.reopen(); }
+
 /** Post-race overlay: positions, times, cash payout and buttons. Plain DOM. */
 export class ResultsScreen {
   private readonly root = document.createElement('div');
@@ -29,7 +35,10 @@ export class ResultsScreen {
     this.root.className = 'rb-results';
     this.root.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#05060dcc;color:#e8f6ff;font:600 clamp(12px,3.6vh,16px) system-ui,sans-serif;z-index:20;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box;overflow:auto';
     parent.appendChild(this.root);
+    current = this;
   }
+
+  reopen(): void { if (this.root.innerHTML) { this.root.style.animation = 'none'; this.root.style.display = 'flex'; } }
 
   show(r: RaceResult, extra?: ResultsExtra): void {
     const win = r.racers.find((x) => x.position === 1)?.time ?? null;
@@ -71,6 +80,7 @@ export class ResultsScreen {
       add(t(touch ? 'res.again' : 'res.againKey'), this.handlers.onAgain, true);
       if (this.handlers.onMenu) add(t(touch ? 'common.menu' : 'res.menuKey'), () => this.handlers.onMenu?.());
     }
+    for (const a of RESULT_ACTIONS) if (a.show()) add(a.label(), a.action);
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
     this.root.style.animation = calm ? 'none' : 'rb-fade .7s var(--ease) 1.2s both'; // the car rolls out first, then the results fade in
     this.root.style.display = 'flex';

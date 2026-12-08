@@ -16,7 +16,7 @@ export function installMinimap(game: Game, world: World, onFrame: (fn: () => voi
       map = createMinimap(document.body, track.samples);
       shown = true;
     }
-    const show = game.state === 'RACING' || game.state === 'PODIUM';
+    const show = (game.state === 'RACING' || game.state === 'PODIUM') && !game.replay; // the replay screen hides it
     if (show !== shown) {
       shown = show;
       map.setVisible(show);

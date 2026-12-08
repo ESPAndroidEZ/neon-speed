@@ -1,4 +1,5 @@
 import { installLapFrames } from './leaderboardHook';
+import { installReplay } from '../ui/replayBar';
 import type { Engine } from '../core/engine';
 import type { LaunchResult } from '../core/launch';
 import { WEATHER } from '../physics/weather';
@@ -35,6 +36,7 @@ export function attachRaceFeedback(engine: Engine, game: Game, hud: Hud): Corner
   const guide = new CornerGuide(document.getElementById('hud') ?? document.body);
   const bestDelta = attachGhost(engine, game, hud); // best-lap ghost car
   installLapFrames(engine, game); // 10 Hz race trace for the online lap boards
+  installReplay(game); // "Watch replay" on the results (ui/replayBar)
   attachCoach(engine, game); // first-races control hints
   attachWrongWay(engine, game); // WRONG WAY banner after a spin
   attachGapTags(engine, game, bestDelta); // seconds to the rivals ahead / behind, and to your best lap

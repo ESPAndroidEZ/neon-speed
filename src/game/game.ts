@@ -21,6 +21,7 @@ import { handlingOverlay } from '../ui/handlingOverlay';
 import { raceTick, resetPlayer, type TickHost } from './raceTick';
 import type { InputLog } from '../core/replayLog';
 import { beginRecording } from './replayRec';
+import type { ReplayPlayer } from './replayPlayer';
 
 /** Race orchestrator: GameState machine, race manager, car views, cameras, HUD. */
 export class Game implements TickHost {
@@ -43,6 +44,7 @@ export class Game implements TickHost {
   plan: { at: number; to: Weather } | null = null;
   readonly ctl: CarInput = createNeutralInput();
   /** Replay input log while recording (set by game/replayRec beginRecording), else null. */ rec: InputLog | null = null;
+  /** The open replay (game/replayPlayer): it owns the fixed step and the camera while set. */ replay: ReplayPlayer | null = null;
   readonly impact = { strength: 0, x: 0, z: 0 };
   onImpact: ((strength: number) => void) | null = null;
   private readonly d: GameDeps;
@@ -168,6 +170,7 @@ export class Game implements TickHost {
 
   private readonly fixed = (dt: number): void => {
     if (this.state === 'FREEROAM') { if (!this.paused) { this.d.input.sample(this.ctl); this.roam?.step(dt); } return; }
+    if (this.replay) return void this.replay.fixed();
     if (this.state === 'CINEMATIC' || this.state === 'MENU' || this.paused) return;
     this.d.input.sample(this.ctl);
     const was = this.rm.phase;
@@ -187,7 +190,7 @@ export class Game implements TickHost {
 
   private readonly frame = (alpha: number, frameDt: number): void => {
     this.views.rollScale = this.weather === 'CLEAR' ? 1 : 1.3 + 0.35 * LEVELS.indexOf(this.physicsLevel);
-    this.views.update(alpha, frameDt);
+    this.views.update(this.replay ? this.replay.alpha : alpha, frameDt);
     this.syncView();
     if (this.state === 'FREEROAM') return void this.roam?.frame(frameDt);
     if (this.state === 'MENU') {
@@ -200,7 +203,8 @@ export class Game implements TickHost {
     if (this.state === 'CINEMATIC') {
       this.chase.step(frameDt);
       this.intro?.update(frameDt);
-    } else this.chase.update(frameDt);
+    } else if (this.replay) this.replay.frame(frameDt);
+    else this.chase.update(frameDt);
     p.car.fillTelemetry(this.telemetry);
     this.rm.fillTelemetry(this.telemetry);
     this.d.hud.setBanner(this.rm.banner);

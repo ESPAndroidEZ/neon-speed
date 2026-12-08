@@ -49,6 +49,16 @@ export interface FieldEntry {
   paint: number;
   glow?: number;
   upgrades?: Upgrades;
+  /** How this entry was built: saves and replays rebuild exactly this rival (car, skill, options, upgrades). */
+  spec?: FieldSpec;
+}
+
+/** A rival as plain data (JSON-safe): enough to rebuild the identical AI driver and car. */
+export interface FieldSpec { id: string; name: string; skill: number; level: Difficulty; style: DriveStyle; carId: string; paint: number; glow?: number; upgrades?: Upgrades }
+
+/** One entry from its spec (the only place besides the two builders below that creates race AI). */
+export function fromSpec(s: FieldSpec): FieldEntry {
+  return { agent: createAIRacer(s.id, s.name, s.skill, { level: s.level, style: s.style }), car: findCar(s.carId), paint: s.paint, glow: s.glow, upgrades: s.upgrades && { ...s.upgrades }, spec: s };
 }
 
 /** Turn rival ids into race entries (agent + car + paint). `skillScale` lets story events make a field easier or harder. */
@@ -56,7 +66,7 @@ export function buildField(ids: readonly string[], skillScale = 1, wet = false, 
   return ids.map((id) => {
     const r = findRival(id);
     const skill = Math.min(1, (r.skill + (wet ? (r.rain ?? 0) + (r.snow ?? 0) : 0)) * skillScale);
-    return { agent: createAIRacer(r.id, r.name, skill, { level, style: r.style }), car: findCar(r.carId), paint: r.color, glow: r.glow };
+    return fromSpec({ id: r.id, name: r.name, skill, level, style: r.style, carId: r.carId, paint: r.color, glow: r.glow });
   });
 }
 
@@ -91,6 +101,6 @@ export function competitiveField(count: number, player: CarSpec, upgrades: Upgra
   return Array.from({ length: Math.max(0, count) }, (_, i) => {
     const r = pool[i % pool.length];
     const car = cars[i % cars.length];
-    return { agent: createAIRacer(r.id, r.name, 1, { level, style: r.style }), car, paint: r.color, glow: r.glow, upgrades: { ...upgrades } };
+    return fromSpec({ id: r.id, name: r.name, skill: 1, level, style: r.style, carId: car.id, paint: r.color, glow: r.glow, upgrades: { ...upgrades } });
   });
 }
