@@ -1,4 +1,5 @@
 import type { Engine } from '../core/engine';
+import { warmShaders } from './shaderWarm';
 import { GRAPHICS } from '../core/graphics';
 import { clamp, damp, smoothstep } from '../core/math';
 import { grade } from '../core/grade';
@@ -77,6 +78,7 @@ export class Juice {
     if (this.seenRace !== g.rm) {
       this.seenRace = g.rm;
       this.skids.clear();
+      warmShaders(this.engine.renderer, this.engine.scene, this.engine.camera); // effects compile now, not at the first drift
     }
     const player = g.views.views.find((v) => v.racer.isPlayer);
     for (const v of g.views.views) {

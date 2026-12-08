@@ -1,4 +1,5 @@
 import { LOOK_CONFIG } from '../render/lookConfig';
+import { SHADERS } from './shaderCompile';
 import {
   ACESFilmicToneMapping,
   Color,
@@ -93,8 +94,8 @@ export class Engine implements Disposable {
       stencil: false,
       powerPreference: 'high-performance',
     });
-    this.renderer.toneMapping = ACESFilmicToneMapping; // applied by OutputPass
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMapping = ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05; // applied by OutputPass
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV; SHADERS.ready = (o) => this.renderer.compileAsync(o, this.camera, this.scene); // shader logs cost ~0.3 s per compile burst; models compile before they swap in
     this.renderer.shadowMap.enabled = true; // lights opt in via castShadow
     this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.renderer.domElement.style.display = 'block';

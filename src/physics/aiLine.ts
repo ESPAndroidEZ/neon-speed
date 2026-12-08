@@ -106,3 +106,17 @@ export function speedProfile(line: RacingLine, lim: SpeedLimits, out: Float32Arr
     }
   }
 }
+
+const LINES = new WeakMap<readonly TrackSample[], Map<number, RacingLine>>();
+/**
+ * racingLine, cached per track and margin (the line is read-only and depends on nothing else). The AI used to rebuild it
+ * every time its confidence moved (sliding, running wide: several full-track rebuilds a second while cornering and
+ * drifting); now only its speed profile is recomputed, into a reused array. Same numbers, so races are unchanged.
+ */
+export function sharedRacingLine(track: readonly TrackSample[], margin: number): RacingLine {
+  let m = LINES.get(track);
+  if (!m) LINES.set(track, (m = new Map()));
+  let l = m.get(margin);
+  if (!l) m.set(margin, (l = racingLine(track, margin)));
+  return l;
+}

@@ -1,6 +1,6 @@
 import type { AIRacerAgent, AIWorldView, CarInput, CarState } from '../types/game';
 import { DIFFICULTIES, LEVELS, RUBBER_MAX, STYLES, type Difficulty, type DriveStyle } from './aiDifficulty';
-import { marginFor, racingLine, speedProfile, type RacingLine } from './aiLine';
+import { marginFor, sharedRacingLine, speedProfile, type RacingLine } from './aiLine';
 import { createTraffic, readTraffic } from './aiTraffic';
 import { HANDLING } from './assists';
 
@@ -63,7 +63,7 @@ export function createAIRacer(id: string, name: string, skill: number, opts: AIO
 
   function build(world: AIWorldView, grip: number, conf = confidence): void {
     profConf = conf;
-    line = racingLine(world.track, marginFor(grip));
+    line = sharedRacingLine(world.track, marginFor(grip)); // cached: confidence changes only redo the speed profile
     const g = Math.max(0.12, grip), v2 = HANDLING.model === 'v2'; // v2: real tyres (~0.9-1 g), no handbrake-turn plan
     if (!profile || profile.length !== line.n) profile = new Float32Array(line.n);
     speedProfile(line, {

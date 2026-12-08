@@ -1,4 +1,4 @@
-import { racingLine, speedProfile, type RacingLine } from '../physics/aiLine';
+import { sharedRacingLine, speedProfile, type RacingLine } from '../physics/aiLine';
 import type { TrackSample } from '../types/game';
 import { t } from '../i18n';
 
@@ -49,7 +49,7 @@ export class CornerGuide {
     if (samples === this.samples && Math.abs(grip - this.grip) < 0.02) return;
     this.samples = samples;
     this.grip = grip;
-    this.line = racingLine(samples, grip > 0.7 ? 1.7 : 2.4);
+    this.line = sharedRacingLine(samples, grip > 0.7 ? 1.7 : 2.4); // cached: grip ramps (rain) no longer rebuild it
     if (this.profile.length !== this.line.n) this.profile = new Float32Array(this.line.n);
     this.aBrake = 7.5 * Math.max(0.45, grip);
     speedProfile(this.line, { aLat: 9 * grip, aBrake: this.aBrake, aAccel: 6, vMax: 90 }, this.profile);

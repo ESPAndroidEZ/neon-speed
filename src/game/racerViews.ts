@@ -1,4 +1,5 @@
 import { Group, type Scene, type Texture } from 'three';
+import { SHADERS } from '../core/shaderCompile';
 import { disposeVisual } from '../world/disposeVisual';
 import type { CarSpec } from '../data/cars';
 import type { Racer } from '../core/raceManager';
@@ -61,6 +62,11 @@ export class RacerViews {
   /** Replace a car's visual in place (procedural body -> loaded GLB). */
   private swap(v: RacerView, nv: CarVisual): void {
     if (!this.views.includes(v)) return;
+    if (SHADERS.ready && !nv.root.userData.compiled) { // compile off the frame first, then swap
+      nv.root.userData.compiled = true;
+      void SHADERS.ready(nv.root).catch(() => undefined).then(() => this.swap(v, nv));
+      return;
+    }
     v.holder.remove(v.visual.root);
     disposeVisual(v.visual.root); // the procedural body it replaces
     v.holder.add(nv.root);

@@ -41,6 +41,8 @@ export class Crowd {
   private active = 0;
   private readonly parent: Group;
   private readonly build: BuildPerson;
+  /** Next spectator whose far model is pre-baked (update bakes a few per frame). */
+  private baked = 0;
 
   constructor(parent: Group, build: BuildPerson) {
     this.parent = parent;
@@ -68,6 +70,7 @@ export class Crowd {
     });
     for (let i = spots.length; i < this.pool.length; i++) { this.pool[i].root.visible = false; this.dropFar(this.pool[i]); }
     this.active = spots.length;
+    this.baked = 0;
   }
 
   /** Everyone cheers (or calms down) at once, e.g. at the start or when the player passes. */
@@ -79,6 +82,16 @@ export class Crowd {
   update(dt: number, camX: number, camZ: number, carX: number, carZ: number): number {
     let n = 0;
     const hide = HIDE_RANGE[qualityTier()];
+    // pre-bake the far models a few per frame from the start (the countdown covers it): baking one while driving past
+    // at speed cost a frame each (geometry merge + GPU upload: the cornering hitch, owner 2026-12-08)
+    for (let b = 0; b < 3 && this.baked < this.active; this.baked++) {
+      const m = this.pool[this.baked];
+      if (m.far) continue;
+      m.root.updateMatrixWorld(true);
+      m.far = bakePerson(m.root);
+      if (m.far) { m.far.visible = false; this.parent.add(m.far); }
+      b++;
+    }
     for (let i = 0; i < this.active; i++) {
       const m = this.pool[i];
       const d = Math.hypot(m.x - camX, m.z - camZ), frozen = d > ANIMATE_RANGE;

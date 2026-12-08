@@ -1,7 +1,7 @@
 import type { CarController } from '../physics/carController';
 import { COMBO, StyleCombo, type ComboData } from './styleCombo';
 import type { TrackContact } from '../physics/trackContact';
-import { racingLine, type RacingLine } from '../physics/aiLine';
+import { sharedRacingLine, type RacingLine } from '../physics/aiLine';
 import type { TrackSample } from '../types/game';
 
 /** Racer fields the rewards read (structural, so tests can pass plain objects). */
@@ -72,7 +72,7 @@ export class RaceRewards {
       if (was < 0.6 && this.slip >= 0.6) { this.last = 'SLIPSTREAM'; this.seq++; this.combo.link(COMBO.slipstream); }
     } else this.slip = 0;
 
-    if (samples !== this.samples) { this.samples = samples; this.line = racingLine(samples, 1.7); }
+    if (samples !== this.samples) { this.samples = samples; this.line = sharedRacingLine(samples, 1.7); }
     const l = this.line;
     if (!l) return;
     const k = l.k[me.contact.hit.index % l.n];
