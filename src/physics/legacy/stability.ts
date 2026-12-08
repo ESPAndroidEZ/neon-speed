@@ -67,14 +67,21 @@ export const handbrakeFade = (held: number): number => 1 - (1 - HB_TAIL) * smoot
  * Handbrake hold bookkeeping, shared by both handling models: counts the seconds of the current pull (a new pull starts
  * from 0; after release the length of the last one is kept) and returns the rear-grip target and blend rate.
  */
-export function handbrakeTarget(c: { hbHeld: number; hbFactor: number; flags: { handbrake: boolean } }, handbrake: boolean, hbGrip: number, dt: number, hold: () => number): [number, number] {
+export function handbrakeTarget(c: { hbHeld: number; hbFactor: number; flags: { handbrake: boolean } }, handbrake: boolean, hbGrip: number, dt: number, out: { target: number; rate: number }): boolean {
   if (handbrake) {
     c.hbHeld = c.flags.handbrake ? c.hbHeld + dt : 0;
-    return [1 - (1 - hbGrip) * handbrakeFade(c.hbHeld), HB_BITE];
+    out.target = 1 - (1 - hbGrip) * handbrakeFade(c.hbHeld);
+    out.rate = HB_BITE;
+    return true;
   }
-  // released: the handbrake lets go at once; only the throttle drift hold (on the gas while sliding) keeps the rear loose
-  return [hold(), c.hbFactor < 0.985 ? HB_REGRIP : 3];
+  // released: the handbrake lets go at once; only the throttle drift hold (on the gas while sliding) keeps the rear loose:
+  // the caller puts its drift-hold target in out.target (it returns false). Writes into `out`: no allocation per step.
+  out.rate = c.hbFactor < 0.985 ? HB_REGRIP : 3;
+  return false;
 }
+
+/** Reused result of handbrakeTarget (one physics step at a time). */
+export const HB_OUT = { target: 1, rate: 3 };
 
 /**
  * Drift hold: the rear-grip target once the handbrake is released. After a handbrake entry (rear grip still

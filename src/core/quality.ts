@@ -1,4 +1,5 @@
 import { LOOK_CONFIG } from '../render/lookConfig';
+import { driving } from './playState';
 import type { Engine } from './engine';
 import { GRAPHICS, PRESETS, usePreset } from './graphics';
 import { grade } from './grade';
@@ -126,9 +127,9 @@ export class AutoQuality {
     } else {
       this.bad = 0;
       const room = engine.workMs < WORK_LIMIT_MS * 0.6; // spare frame time (vsync keeps the average near the display rate, so work time is the signal)
-      if (room && ++this.good >= 3 && this.dyn < 1) { this.good = 0; this.setDyn(engine, this.dyn + 0.1); this.cooldown = 1.5; }
+      if (room && ++this.good >= 5 && this.dyn < 1) { this.good = 0; this.setDyn(engine, this.dyn + 0.1); this.cooldown = 1.5; } // back up slower than down (7.5 s): each step reallocates the render targets
       const up = ORDER[ORDER.indexOf(current) + 1];
-      if (room && this.dyn >= 1 && up && ORDER.indexOf(up) <= ORDER.indexOf(this.ceiling) && up !== this.noUp && ++this.upGood >= 12) { // ~18 s of headroom at full resolution
+      if (room && this.dyn >= 1 && up && ORDER.indexOf(up) <= ORDER.indexOf(this.ceiling) && up !== this.noUp && ++this.upGood >= 12 && !driving()) { // ~18 s of headroom at full resolution; never mid-drive (a tier change recompiles every material)
         this.upGood = 0;
         this.cooldown = 8;
         applyQuality(engine, up);
@@ -137,7 +138,7 @@ export class AutoQuality {
       return;
     }
     const i = ORDER.indexOf(current);
-    if (this.bad >= 2 && i > 0) { // still slow at 60 % resolution: drop a tier (and give resolution back)
+    if (this.bad >= 2 && i > 0 && !driving()) { // still slow at 60 % resolution: drop a tier (and give resolution back) - at the next pause / menu, never mid-drive
       this.bad = 0;
       this.cooldown = 6;
       this.noUp = current;

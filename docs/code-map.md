@@ -60,7 +60,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - engine.ts (219) Luminance above which pixels bloom. The pipeline is HDR, so emissive > 1 glows. | class Engine; const FIXED_DT; iface BloomSettings, EngineOptions
 - eventColors.ts (25) One colour per Free Drive marker kind, used everywhere: the rings on the street (world/... | const EVENT_HEX, EVENT_CSS, RACE_MARK, EDGE_KIND; type MarkerKind
 - feedbackForm.ts (35) Feedback form rules (shared by the form and its test; the server checks the same limits... | fn validateFeedback, buildPayload, ibanValid; const MIN_MESSAGE, MAX_MESSAGE, groupIban; type FeedbackKind, FeedbackError
-- fullscreen.ts (119) Full screen through the Fullscreen API with the webkit-prefixed fallback. The state alw... | fn lockLandscape; class FullscreenControl; const isNative, isIPhone, isStandalone; iface FsDocument; type FsMode
+- fullscreen.ts (124) Full screen through the Fullscreen API with the webkit-prefixed fallback. The state alw... | fn lockLandscape; class FullscreenControl; const isNative, isIPhone, isStandalone; iface FsDocument; type FsMode
 - gameSave.ts (132) Bump when the snapshot layout changes, and add a step to MIGRATIONS. | fn parseSnapshot; class SaveSlots; const SAVE_VERSION, MANUAL_SLOTS; iface SaveSummary, SavedRival, GameSnapshot; type SlotId
 - grade.ts (36) Per-weather look: exposure, bloom, colour grade and how strongly lights glow. Bad weath... | fn setGrade; const GRADES, grade; iface Grade
 - graphics.ts (93) Every graphics option. A preset fills all of them; the screen then lets each be changed... | fn sanitizeGraphics, applyGraphics, benchmark; const PRESETS, GRAPHICS, usePreset; iface Graphics, GraphicsHooks
@@ -78,9 +78,10 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - missions.ts (69) Where a mission wants you: resolved from a place name by the game (null = place not ava... | class MissionRunner; const MISSION_R; type Resolve, MissionEvent
 - modelList.ts (9) GLB files found in public/models at build time (vite.config `define`); null in dev and ... | const modelPresent
 - perfTier.ts (58) What the first-run detection reads (structural, so tests can pass plain values). | fn guessTier, deviceHints, firstRunTier; iface DeviceHints
+- playState.ts (9) When the player last drove (performance.now ms), stamped by every race step (game/raceT... | const PLAY, driving
 - police.ts (55) Heat (docs/nfs-vision.md section 2): the police chase rules in Free Drive. Pure state; ... | class Heat; const MAX_HEAT, BUST_R, BUST_TIME, ESCALATE_AFTER, WANTED_KMH, copsFor, fineFor, escapeCash, escapeRep; type HeatEvent
 - pwa.ts (49) Registers the offline service worker in production browsers (not inside the Capacitor s... | fn registerServiceWorker, showUpdatePrompt
-- quality.ts (171) Everything a quality tier switches. Systems read `qualityNow()` each frame, so changes ... | fn qualityNow, applyQuality, phoneDefaults; class AutoQuality; const qualityTier, WORK_LIMIT_MS, isPhone; iface QualityParams
+- quality.ts (172) Everything a quality tier switches. Systems read `qualityNow()` each frame, so changes ... | fn qualityNow, applyQuality, phoneDefaults; class AutoQuality; const qualityTier, WORK_LIMIT_MS, isPhone; iface QualityParams
 - raceContacts.ts (32) Car-car contacts: the player's are full crashes, rivals trade soft bumps. Returns the p... | fn resolveField, unstick
 - raceManager.ts (219) Grid start, 3-2-1 countdown, laps, timing, positions and finish. Works with zero AI (ti... | class RaceManager; const COUNTDOWN_SECONDS; type RacePhase
 - raceResult.ts (74) Every completed lap time in order (seconds). | fn positionOf, buildResult; iface Racer, RaceResult
@@ -155,7 +156,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - cliffsideRun.ts (31) Point-to-point coastal sprint over hills: ocean on one side, rock and guard rails on th... | const CLIFFSIDE_RUN
 - coastRun.ts (48) Coast Run: harbour esplanade with yachts, a climb to the casino square, the tight hotel... | const COAST_RUN
 - containerMaze.ts (43) Port yard between stacked containers: very tight corners and a straight under the gantr... | const CONTAINER_MAZE, CONTAINER_DRIFT
-- driftRing.ts (67) A near-perfect circle: twelve corners with a 170 m fillet, no straight worth the name. ... | const DRIFT_RING, SERPENT_DRIFT
+- driftRing.ts (68) Drift Ring, rebuilt (owner 2026-12-08: the old perfect circle "sucks"): a dock drift co... | const DRIFT_RING, SERPENT_DRIFT
 - index.ts (26) Every map, in menu order. Add a file under src/data/tracks and list it here. | fn buildTrack; const TRACKS, setTrackResolver, findTrackDef
 - kestrelBay.ts (18) | const KESTREL_BAY
 - mountainPass.ts (47) Mountain Pass: valley bends, a switchback climb with hairpins, a ridge of esses through... | const MOUNTAIN_PASS
@@ -226,11 +227,11 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - pause.ts (65) Pause state and saving: pause on Esc or a hidden tab, autosave when pausing or leaving,... | class PauseController
 - pauseStatus.ts (24) Pure text for the line under PAUSED: "LAP 2/3 · P3/6 · 1:24.1". No DOM, no i18n (labels... | fn pauseStatus; iface PauseStatusInput
 - photoFinish.ts (18) A photo finish: the top two finishers crossed the line within PHOTO_GAP seconds, and th... | fn isPhotoFinish; const PHOTO_GAP
-- platform.ts (78) Leave the race for the menu (Android back button from the pause menu). | fn installPlatform; iface PlatformDeps
+- platform.ts (86) Leave the race for the menu (Android back button from the pause menu). | fn installPlatform; iface PlatformDeps
 - posCue.ts (32) Detects a real change of the player's race position (display only). | class PosCue
 - raceFeedback.ts (106) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
 - raceStats.ts (43) Per-race driving stats for the results screen (display only: reads the game, never feed... | class RaceStats; const raceStats
-- raceTick.ts (47) What one race step needs from its owner: the live Game, a replay, or a Node test. | fn raceTick, resetPlayer, replayTick; iface TickHost
+- raceTick.ts (49) What one race step needs from its owner: the live Game, a replay, or a Node test. | fn raceTick, resetPlayer, replayTick; iface TickHost
 - racerViews.ts (118) Interpolated world pose, valid after update(). | fn rivalPlate; class RacerViews; iface RacerView
 - radio.ts (132) Race is on (countdown over, not finished). | class RadioDirector; iface RadioSnapshot
 - radioHook.ts (40) DJ Switch's radio: feeds the race to the RadioDirector a few times per second and shows... | fn installRadio
@@ -239,7 +240,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - replayPlayer.ts (152) Keyframe every 10 s: a seek restores the nearest one before the target and re-simulates... | class ReplayPlayer; const REEL_SECS
 - replayRec.ts (45) Everything outside the race state that shapes the player's physics: the resolved car (u... | fn capturePhysics, applyPhysics, beginRecording, lastReplay; iface ReplayPhysics, Replay
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
-- roamActivities.ts (176) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
+- roamActivities.ts (178) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
 - roamFlow.ts (147) Traffic cars that are challengers (fixed pool slots: the pool recycles them around the ... | class RoamFlow; const CHALLENGERS, FLOW_HOOK
 - roamHeat.ts (105) Free Drive police (docs/nfs-vision.md section 2): a speed camera flash at 200 km/h or a... | class RoamHeat
 - roamMarkers.ts (39) The full map's markers (race rings, drift zones, speed cameras, car meet, tokens not ye... | fn roamMarkers
@@ -340,9 +341,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - idm.ts (15) Intelligent Driver Model (Treiber et al. 2000; values close to the common game / resear... | fn idmAccel; const IDM
 ## src/physics/legacy
 - driveSplit.ts (43) Per-axle drive result (reused object, written every step: no allocation). | fn splitDrive; const createDriveOut, layoutOf; iface DriveOut; type Layout
-- legacyStep.ts (93) Snow only (dry and rain are untouched): tyres dig in lengthwise, so drive traction uses... | fn stepLegacy; const SNOW_FEEL
+- legacyStep.ts (94) Snow only (dry and rain are untouched): tyres dig in lengthwise, so drive traction uses... | fn stepLegacy; const SNOW_FEEL
 - loadTransfer.ts (49) Weight transfer for the bicycle model. Braking loads the front axle, acceleration the r... | class LoadTransfer
-- stability.ts (100) Slide stability, the arcade part of the handling. Three small effects, all per-car data... | fn slideDamping, slideYaw, handbrakeCarry, handbrakeTarget, driftHoldTarget; const HB_REGRIP, handbrakeFade
+- stability.ts (107) Slide stability, the arcade part of the handling. Three small effects, all per-car data... | fn slideDamping, slideYaw, handbrakeCarry, handbrakeTarget, driftHoldTarget; const HB_REGRIP, handbrakeFade, HB_OUT
 - steering.ts (16) Front wheel angle: less lock at speed (steering assist shrinks it further, PRO keeps mo... | fn steerAngle
 - tire.ts (8) Pacejka-style lateral tyre force. Rises with slip angle, peaks, then eases off to | fn tireLateral
 ## src/physics
@@ -359,7 +360,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - trafficKnock.ts (56) Knock-on for city traffic (owner playtest 2026-11-21 #11): a car the player hits is sho... | class TrafficKnock
 - trafficSize.ts (6) Body size per traffic vehicle shape (task 067): [width, length] in metres, indexed by `... | const TRAFFIC_SIZE, trafficSize
 ## src/physics/v2
-- arcade.ts (68) v2 arcade layer (plan section 4), on top of the physics and never inside the force code... | fn steerV2, driveTrim, yawAssist, rearHold, carry
+- arcade.ts (69) v2 arcade layer (plan section 4), on top of the physics and never inside the force code... | fn steerV2, driveTrim, yawAssist, rearHold, carry
 - v2Params.ts (92) Diff codes (numbers, no enum): 0 open, 1 helical, 2 viscous, 3 clutch, 4 active. Layout... | fn buildV2, createV2; iface V2Car
 - v2Step.ts (130) Cornering stiffness grows slower than load: a more heavily loaded axle needs more slip ... | fn stepV2
 - v2Tyre.ts (32) v2 tyres, pure arithmetic (no allocation). Load sensitivity: mu = mu0 * (1 - k * (Fz / ... | fn axleCaps, diffCap; const CAP, lateralCurve
@@ -433,7 +434,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource
 - photoMode.ts (92) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
 - playerCode.ts (30) Settings rows for server saving: the player code (copy it, or type another to load that... | fn playerCodeRows
-- polishCss.ts (39) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
+- polishCss.ts (42) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - replayBar.ts (120) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay

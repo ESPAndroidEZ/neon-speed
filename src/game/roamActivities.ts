@@ -1,3 +1,4 @@
+import { PLAY } from '../core/playState';
 import type { Group } from 'three';
 import type { RoadGraph } from '../types/world';
 import type { CarController } from '../physics/carController';
@@ -129,6 +130,7 @@ export class RoamActivities {
   }
 
   step(car: CarController, dt: number): void {
+    PLAY.drivingAt = performance.now(); // the quality watchdog keeps its tier while driving (core/playState)
     const x = car.state.position.x, z = car.state.position.z;
     for (let i = 0; i < this.traps.length; i++) if (crossed(this.traps[i], this.lastX, this.lastZ, x, z)) this.caught(i, Math.abs(car.state.speed) * 3.6);
     this.lastX = x;

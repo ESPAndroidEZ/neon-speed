@@ -1,3 +1,4 @@
+import { PLAY } from '../core/playState';
 import type { RaceManager } from '../core/raceManager';
 import { quantizeInput, type InputLog } from '../core/replayLog';
 import { fillEnv, type PhysicsEnv, type PhysicsLevel } from '../physics/weatherLevels';
@@ -21,6 +22,7 @@ export interface TickHost {
  */
 export function raceTick(h: TickHost, dt: number, input: CarInput, env: PhysicsEnv, log: InputLog | null): void {
   quantizeInput(input);
+  PLAY.drivingAt = performance.now();
   if (log && !(h.rm.phase === 'FINISHED' && h.rm.raceTime - h.rm.player.finishTime > 5)) log.push(input); // stops 5 s after the flag
   h.weatherIntensity = Math.min(1, h.weatherIntensity + dt / 20);
   h.surfaces.setConditions(h.weather, h.physicsLevel, h.weatherIntensity);

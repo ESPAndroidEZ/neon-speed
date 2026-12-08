@@ -1,6 +1,6 @@
 import { clamp, lerp, smoothstep } from '../../core/math';
 import type { CarController } from '../carController';
-import { driftHoldTarget, handbrakeCarry, handbrakeTarget } from '../legacy/stability';
+import { driftHoldTarget, handbrakeCarry, handbrakeTarget, HB_OUT } from '../legacy/stability';
 
 /*
  * v2 arcade layer (plan section 4), on top of the physics and never inside the force code. Setting: OFF / LIGHT / FULL.
@@ -52,7 +52,8 @@ export function yawAssist(c: CarController, beta: number, speed: number, handbra
  */
 export function rearHold(c: CarController, handbrake: boolean, grip: number, dt: number): number {
   const t = c.t;
-  const [target, rate] = handbrakeTarget(c, handbrake, t.handbrakeGrip, dt, () => (c.stability === 'FULL' ? driftHoldTarget(t, c.u, c.v, c.thr, c.hbFactor, grip) : 1));
+  if (!handbrakeTarget(c, handbrake, t.handbrakeGrip, dt, HB_OUT)) HB_OUT.target = c.stability === 'FULL' ? driftHoldTarget(t, c.u, c.v, c.thr, c.hbFactor, grip) : 1;
+  const target = HB_OUT.target, rate = HB_OUT.rate;
   c.hbFactor = lerp(c.hbFactor, target, Math.min(1, dt * rate));
   return c.stability === 'FULL' && !handbrake ? c.hbFactor : 1;
 }

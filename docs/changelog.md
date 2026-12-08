@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **More stutter fixes:** the automatic graphics quality no longer switches level in the middle of a race or drive (that recompiled every material, a short freeze exactly when the frame was already heavy, like a smoky drift); it waits for the next pause or menu. Resolution changes back up more slowly so it does not bounce.
 - **No more black flash when tilting past 90 degrees (Android):** the first tap while driving puts the game in full screen, which locks landscape so the phone never rotates the page. Turn full screen off with its button and it stays off. iPhone Safari cannot lock: the game still stays horizontal there, a short flash can remain.
 - **DEPLOYED as a45e64b** (landscape lock, touch-wheel swap, menu fixes, stutter fixes, new Drift Ring).
 - **Menus easier to read:** the option you picked (tab, sound mix, rival count, finish...) is cyan; pink is only for the one main action. The 'Now playing' box no longer covers map and tuning cards.
