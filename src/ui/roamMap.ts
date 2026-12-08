@@ -30,6 +30,7 @@ export function roamMap(g: RoadGraph, chunks: readonly ChunkInfo[], roads: RoadI
   let frame = 1, acc = 0, stray = 0, route: Route | null = null, wx = 0, wz = 0, px = 0, pz = 0, ph = 0;
   const hit = createRoadHit();
   const edge = new EdgePick(EDGE_N), dir = { x: 0, y: 0 };
+  const ex = new Float32Array(EDGE_N), ey = new Float32Array(EDGE_N), lvl = new Uint8Array(EDGE_N); // rim directions + stack level
 
   const setRoute = (r: Route | null): void => {
     st.route = r;
@@ -86,18 +87,26 @@ export function roamMap(g: RoadGraph, chunks: readonly ChunkInfo[], roads: RoadI
     mc.beginPath(); mc.moveTo(s / 2, s / 2 - 9 * dpr); mc.lineTo(s / 2 + 6 * dpr, s / 2 + 7 * dpr); mc.lineTo(s / 2 - 6 * dpr, s / 2 + 7 * dpr); mc.fill();
   };
 
-  // far things on the rim (screen space, nearest drawn last = on top), each with a small arrow pointing outward
+  // far things on the rim (screen space), each with a small arrow pointing outward. Icons closer than ~13 deg to a nearer
+  // one step inward instead of stacking on the same spot (QA 2026-12-08); the nearest is drawn last = on top.
   const drawEdge = (ms: readonly Marker[], s: number): void => {
-    mc.strokeStyle = '#05060d'; mc.lineWidth = 1.5 * dpr;
-    for (let j = edge.count - 1; j >= 0; j--) {
-      const m = ms[edge.idx[j]], k = 1 - 0.35 * (edge.dist[j] / EDGE_FAR), r = s / 2 - 12 * dpr, c = s / 2;
+    for (let j = 0; j < edge.count; j++) {
+      const m = ms[edge.idx[j]];
       edgeDir(m.x - px, m.z - pz, ph, dir);
+      ex[j] = dir.x; ey[j] = dir.y; lvl[j] = 0;
+      for (let q = 0; q < j; q++) if (ex[q] * dir.x + ey[q] * dir.y > 0.974 && lvl[q] >= lvl[j]) lvl[j] = lvl[q] + 1;
+    }
+    mc.strokeStyle = '#05060d'; mc.lineWidth = 1.5 * dpr;
+    const c = s / 2;
+    for (let j = edge.count - 1; j >= 0; j--) {
+      const m = ms[edge.idx[j]], k = 1 - 0.35 * (edge.dist[j] / EDGE_FAR), x = ex[j], y = ey[j];
+      const tip = s / 2 - 3 * dpr - lvl[j] * 13 * dpr, r = tip - 11 * dpr;
       mc.fillStyle = MK[m.k];
-      mc.beginPath(); mc.moveTo(c + dir.x * (s / 2 - 1.5 * dpr), c + dir.y * (s / 2 - 1.5 * dpr)); // arrow tip on the rim
-      mc.lineTo(c + dir.x * (r + 3 * dpr) - dir.y * 4 * dpr, c + dir.y * (r + 3 * dpr) + dir.x * 4 * dpr);
-      mc.lineTo(c + dir.x * (r + 3 * dpr) + dir.y * 4 * dpr, c + dir.y * (r + 3 * dpr) - dir.x * 4 * dpr);
+      mc.beginPath(); mc.moveTo(c + x * tip, c + y * tip); // arrow tip toward the rim
+      mc.lineTo(c + x * (r + 3 * dpr) - y * 4 * dpr, c + y * (r + 3 * dpr) + x * 4 * dpr);
+      mc.lineTo(c + x * (r + 3 * dpr) + y * 4 * dpr, c + y * (r + 3 * dpr) - x * 4 * dpr);
       mc.fill();
-      mc.beginPath(); mc.arc(c + dir.x * r, c + dir.y * r, 5.5 * dpr * k, 0, Math.PI * 2); mc.fill(); mc.stroke();
+      mc.beginPath(); mc.arc(c + x * r, c + y * r, 5.5 * dpr * k, 0, Math.PI * 2); mc.fill(); mc.stroke();
     }
   };
 

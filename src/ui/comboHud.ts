@@ -25,7 +25,7 @@ export function installComboHud(engine: Engine, game: Game, hud: Hud): void {
   const [mult, pts, bar] = [el.children[0] as HTMLElement, el.children[1] as HTMLElement, el.children[2] as HTMLElement];
   let seen = -1, shown = '', on = false, lastBar = -1;
   engine.onFrame(() => {
-    const c = game.rm.rewards.combo, live = game.state === 'RACING' && !game.paused && c.timer > 0 && c.chain > 0;
+    const c = game.rm.rewards.combo, live = game.state === 'RACING' && !game.paused && c.timer > 0 && c.chain > 0 && !(hud.driftTarget > 0); // drift events show the drift multiplier only (QA 2026-12-08: two multipliers)
     if (c.seq !== seen) {
       if (seen >= 0 && c.event === 'banked' && c.score > raceStats.style) hud.popUp(t('combo.banked', { n: (c.score - raceStats.style).toLocaleString() }), '#ffc23d');
       if (seen >= 0 && c.event === 'broken') hud.popUp(t('combo.lost'), '#ff5c7a');

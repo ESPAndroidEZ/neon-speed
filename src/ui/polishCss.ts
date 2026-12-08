@@ -10,7 +10,7 @@ export const POLISH_CSS = `
 .rb-card:not(.rb-pick) b,.rb-card:not(.rb-pick) .rb-sub{color:var(--text)}
 .rb-up .u-n,.rb-up .u-d,.rb-up .u-p{display:inline-block;min-height:24px;line-height:24px}
 .rb-up .rb-btn,.rb-up button{min-height:44px}
-.rb-tabbar{position:sticky;top:0;z-index:3;background:linear-gradient(180deg,var(--panel-solid) 75%,#0a0d1c00);padding-bottom:var(--sp-2)}
+.rb-tabbar{position:sticky;top:0;z-index:3;background:var(--panel-solid);box-shadow:0 8px 10px -6px #05060dcc;padding-bottom:var(--sp-2)}
 @media (pointer:coarse){.rb-btn,.rb-chip,.rb-tabbar button{min-height:44px}.rb-up .u-n{min-height:32px;line-height:32px}input[type=range]{min-height:44px}}
 @media (max-height:480px) and (orientation:landscape){
   .rb-layer .rb-row:has(>.rb-card.rb-pick){flex-wrap:nowrap;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;flex:none;justify-content:flex-start;width:100%;max-width:100vw;padding:var(--sp-2) max(var(--sp-4),var(--safe-l));-webkit-overflow-scrolling:touch;scrollbar-width:none}

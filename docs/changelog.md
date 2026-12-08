@@ -2,6 +2,9 @@
 
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
+## 2026-12-08
+- **Browser check of the new Free Drive features, and fixes:** district names on the full map are always readable (markers no longer cover them), drift zones are a paler lime so they do not look like drift races, minimap edge arrows no longer pile up on one spot, drift events show only the drift multiplier (the style meter is hidden there), and the settings tab bar no longer half-covers rows when you scroll. Heavy traffic measured: no extra cost.
+
 ## 2026-12-07
 - **Free Drive streets are solid:** street lights, fire hydrants, benches and bus shelters stop the car now; bins get knocked through and cost a little speed. The narrow gaps between buildings the car could slip into (mostly downtown and the old town) are closed with filler buildings.
 - **Drifts build a multiplier** up to x5 the longer you hold one slide; banking a big one shows a label (SMOOTH up to NEON LEGEND!). Hitting a wall loses the open drift and drops you back to x1.
