@@ -7,6 +7,7 @@ import { t } from '../i18n';
 import { h } from './uiKit';
 import { RESULT_ACTIONS, reopenResults } from './results';
 import { clipMime, deliverClip, recordClip } from './clipExport';
+import { replayFileOf } from './replayUpload';
 
 const SPEEDS = [0.25, 0.5, 1, 2] as const;
 const CAM_KEY = { chase: 'rp.cam.chase', tv: 'rp.cam.tv', heli: 'rp.cam.heli', bumper: 'rp.cam.bumper', photo: 'rp.photo' } as const;
@@ -23,7 +24,7 @@ const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(
  * Enter/Esc keys). The HUD and touch controls hide while it is open.
  */
 export function installReplay(game: Game, engine: Engine): void {
-  if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__rbReplay = () => open(game, engine); // labs: tests/lab/replay.mjs
+  if (import.meta.env.DEV) Object.assign(window, { __rbReplay: () => open(game, engine), __rbReplayFile: () => replayFileOf(lastReplay()) }); // labs: tests/lab/replay.mjs
   RESULT_ACTIONS.push({ label: () => t('rp.watch'), show: () => (lastReplay()?.log.length ?? 0) > 120 && !game.replay, action: () => open(game, engine) });
 }
 

@@ -59,3 +59,12 @@ CREATE TABLE IF NOT EXISTS lb_log (
   KEY idx_player_at (player_id, at),
   KEY idx_ip_at (ip_hash, at)
 ) ENGINE=InnoDB;
+
+-- Replays attached to feedback (api/replay.php, 2026-12-08): the player's last race as gzip + base64 JSON
+-- (src/core/replayFile.ts). One per message, at most 1 MB; read with scripts/fetch-replay.sh <feedback id>.
+CREATE TABLE IF NOT EXISTS feedback_replay (
+  feedback_id INT UNSIGNED NOT NULL PRIMARY KEY,
+  created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  bytes INT UNSIGNED NOT NULL,
+  data MEDIUMTEXT CHARACTER SET ascii NOT NULL
+) ENGINE=InnoDB;

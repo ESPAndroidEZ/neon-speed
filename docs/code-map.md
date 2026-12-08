@@ -86,6 +86,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - raceResult.ts (74) Every completed lap time in order (seconds). | fn positionOf, buildResult; iface Racer, RaceResult
 - raceSnapshot.ts (57) JSON-safe snapshot of the whole race: timers, every racer's car, lap counter, AI state. | fn snapshotRace, restoreRace; iface RaceData
 - rep.ts (40) Reputation (REP, docs/nfs-vision.md section 3): one number that grows with everything t... | fn repLevel, repBar, raceRep; const MAX_REP_LEVEL, xpToReach, CAR_REP, carLevel, levelCash, REP_FD; iface RepBar
+- replayFile.ts (30) What the replay's physics header holds (game/replayRec ReplayPhysics), as plain data. | fn toReplayFile, fromReplayFile; iface ReplayHeader, ReplayFile
 - replayLog.ts (107) Per-step flag bits of the input log. RESET = the player pressed R (back on the track) r... | fn quantizeInput; class InputLog; const LOG_BIT, STEP_BYTES
 - rewards.ts (98) Racer fields the rewards read (structural, so tests can pass plain objects). | class RaceRewards; const REWARD; iface RewardRacer, RewardData; type RewardKind
 - rng.ts (11) Small deterministic PRNG (mulberry32): same seed, same city. | fn createRng
@@ -392,7 +393,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - duelMenu.ts (37) Rival duels (docs/nfs-vision.md): one card per rival with their car, map and weather; a... | fn buildDuelMenu
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
 - eventsMenu.ts (64) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
-- feedback.ts (114) Small, non-identifying device facts that help with bug reports (only sent if the player... | fn openSupport
+- feedback.ts (127) Small, non-identifying device facts that help with bug reports (only sent if the player... | fn openSupport
 - freeDriveButton.ts (10) main wires Free Drive here once it is installed (the menu is built before). | const setFreeDrive, freeDriveButton
 - fullscreenButton.ts (75) One-time "Add to Home Screen" card for iPhone Safari (no Fullscreen API there). `force`... | fn showHomescreenHint, fullscreenButton
 - gapTags.ts (52) Under lap / position: the rival just ahead (red, how far you are behind) and just behin... | fn attachGapTags
@@ -432,7 +433,8 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - polishCss.ts (31) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
-- replayBar.ts (119) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- replayBar.ts (120) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- replayUpload.ts (30) Upload limit of api/replay.php (base64 of the gzipped JSON). About 25 minutes of racing. | fn replayFileOf, packReplay, sendReplay; const REPLAY_MAX
 - results.ts (112) Story events add an objective verdict and their own buttons. | fn reopenResults; class ResultsScreen; const RESULT_ACTIONS; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
 - roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap

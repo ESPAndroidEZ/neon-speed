@@ -27,7 +27,7 @@ export function captureGame(g: Game): GameSnapshot | null {
     },
     setup: {
       carId: s.car.id, paint: s.paint, glow: s.glow ?? null, weather: s.weather, laps: s.laps, rivalIds: s.meta.rivalIds,
-      skillScale: s.meta.skillScale, wet: s.meta.wet, eventId: s.meta.eventId, weatherChange: s.weatherChange ?? null, trackId: s.trackId ?? 'kestrel', level: s.meta.level, raceId: s.meta.raceId, field: s.agents.every((a) => a.spec) ? s.agents.map((a) => (a as { spec: SavedRival }).spec) : undefined,
+      skillScale: s.meta.skillScale, wet: s.meta.wet, eventId: s.meta.eventId, weatherChange: s.weatherChange ?? null, trackId: s.trackId ?? 'kestrel', level: s.meta.level, raceId: s.meta.raceId, knockout: s.knockout || undefined, field: s.agents.every((a) => a.spec) ? s.agents.map((a) => (a as { spec: SavedRival }).spec) : undefined,
     },
     race: g.rm.snapshot(),
     weather: g.weather,
@@ -47,7 +47,7 @@ export function restoreGame(g: Game, snap: GameSnapshot): void {
   g.onCountdown = null; // no intro card for a resumed race
   try {
     g.startRace({
-      car, paint: snap.setup.paint, glow: snap.setup.glow ?? undefined, weather: snap.setup.weather as Weather, laps: snap.setup.laps, cinematic: false, trackId: snap.setup.trackId,
+      car, paint: snap.setup.paint, glow: snap.setup.glow ?? undefined, weather: snap.setup.weather as Weather, laps: snap.setup.laps, cinematic: false, trackId: snap.setup.trackId, knockout: snap.setup.knockout === true,
       weatherChange: (snap.setup.weatherChange as { at: number; to: Weather } | null) ?? undefined,
       agents: snap.setup.field ? snap.setup.field.map((r) => fromSpec(r as FieldSpec)) : buildField(snap.setup.rivalIds, snap.setup.skillScale, snap.setup.wet, (snap.setup.level as Difficulty | undefined) ?? AI_SETTING.level), // the exact field when saved with it
       meta: { rivalIds: snap.setup.rivalIds, skillScale: snap.setup.skillScale, wet: snap.setup.wet, eventId: snap.setup.eventId, level: snap.setup.level, raceId: snap.setup.raceId },

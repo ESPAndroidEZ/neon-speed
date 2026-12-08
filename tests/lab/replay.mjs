@@ -31,6 +31,14 @@ for (let i = 0; ; i++) {
 }
 await page.keyboard.up('KeyW');
 const live = await page.evaluate(() => { const g = window.__rbGame; g.paused = true; const s = g.rm.player.car.state; return { x: s.position.x, z: s.position.z, steps: g.rec?.length ?? 0, raceTime: g.rm.raceTime }; });
+// the same race as a file, re-run in Node by the owner's tool: must end exactly where the live car stopped
+const fileJson = await page.evaluate(() => JSON.stringify(window.__rbReplayFile()));
+const { writeFileSync } = await import('node:fs');
+const { execFileSync } = await import('node:child_process');
+writeFileSync(`logs/replay/lab-${tier}.json`, fileJson);
+const nodeOut = execFileSync('npx', ['tsx', 'scripts/replay-run.mts', `logs/replay/lab-${tier}.json`, '--json-end', '--every', '600'], { encoding: 'utf8' });
+const nodeEnd = JSON.parse(nodeOut.split('\n').find((l) => l.startsWith('{"x"')) ?? '{}');
+check('NODE RE-RUN of the exported replay == LIVE END (scripts/replay-run.mts)', nodeEnd.x === live.x && nodeEnd.z === live.z, `file ${(fileJson.length / 1024).toFixed(0)} KB, node ${nodeEnd.x?.toFixed(3)}, ${nodeEnd.z?.toFixed(3)}`);
 const opened = await page.evaluate(() => { const t = performance.now(); window.__rbReplay(); window.__rbGame.paused = false; return performance.now() - t; });
 const info = await page.evaluate(() => { const p = window.__rbGame.replay; return { open: document.body.classList.contains('rb-replay'), bar: !!document.querySelector('.rb-rp'), steps: p?.length ?? 0, frames: p?.frames.length ?? 0 }; });
 check('replay opens with its bar, HUD hidden', info.open && info.bar, `${(opened / 1000).toFixed(2)} s to open (incl. keyframe pass), ${info.frames} keyframes`);

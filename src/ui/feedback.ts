@@ -3,8 +3,11 @@ import { groupIban } from '../core/feedbackForm';
 import { SUPPORT } from '../data/support';
 import { button, h, toast } from './uiKit';
 import { t } from '../i18n';
+import { lastReplay } from '../game/replayRec';
+import { packReplay, sendReplay } from './replayUpload';
 
 const API = (import.meta.env.VITE_FEEDBACK_URL as string | undefined) ?? './api/feedback.php';
+const REPLAY_API = API.replace(/feedback\.php$/, 'replay.php');
 const KINDS = [['idea', 'fb.idea'], ['bug', 'fb.bug'], ['other', 'fb.other']] as const;
 let lastSent = 0;
 
@@ -49,6 +52,13 @@ function feedbackPane(close: () => void): HTMLElement {
   devBox.type = 'checkbox';
   devBox.checked = true;
   dev.append(devBox);
+  // the last race as a replay: the owner re-runs it exactly (scripts/replay-run.mts) to see a bug happen
+  const rep = h('label', 'rb-row', `<span class="rb-lbl" style="font-size:13px">${t('fb.replay')}</span>`);
+  const repBox = h('input') as HTMLInputElement;
+  repBox.type = 'checkbox';
+  repBox.checked = false;
+  rep.append(repBox);
+  rep.hidden = !lastReplay();
   const status = h('div', 'rb-sub', '');
   const send = button(t('fb.send'), () => void submit(), 'hot');
   const submit = async (): Promise<void> => {
@@ -61,6 +71,9 @@ function feedbackPane(close: () => void): HTMLElement {
       const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildPayload(kind, msg.value, contact.value, devBox.checked ? deviceInfo() : null, trap.value)) });
       if (res.ok) {
         lastSent = Date.now();
+        const id = repBox.checked ? Number(((await res.json().catch(() => ({}))) as { id?: number }).id) : 0;
+        const data = id > 0 ? await packReplay(lastReplay()) : null;
+        if (data && !(await sendReplay(REPLAY_API, id, data))) toast(t('fb.replayFail'));
         msg.value = '';
         status.textContent = t('fb.thanks');
         toast(t('fb.thanks'));
@@ -73,7 +86,7 @@ function feedbackPane(close: () => void): HTMLElement {
   const row = h('div', 'rb-row');
   row.style.justifyContent = 'center';
   row.append(send, button(t('fb.close'), close));
-  pane.append(h('div', '', t('fb.intro')), chips, msg, contact, trap, dev, status, row);
+  pane.append(h('div', '', t('fb.intro')), chips, msg, contact, trap, dev, rep, status, row);
   return pane;
 }
 
