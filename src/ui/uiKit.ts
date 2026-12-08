@@ -2,7 +2,7 @@ import { THEME_CSS } from './theme';
 import { MENU_CSS } from './menuCss';
 import { PHONE_CSS } from './phoneCss';
 import { POLISH_CSS } from './polishCss';
-import { getLang } from '../i18n';
+import { getLang, t } from '../i18n';
 
 let injected = false;
 
@@ -30,7 +30,7 @@ export function h(tag: string, cls = '', html = ''): HTMLElement {
 }
 
 export function button(label: string, onClick: () => void, cls = ''): HTMLButtonElement {
-  const b = h('button', `rb-btn ${cls}`.trim(), label) as HTMLButtonElement;
+  const b = h('button', `rb-btn ${cls}${label === t('common.back') ? ' rb-back' : ''}`.trim(), label) as HTMLButtonElement; // Back sticks to the bottom of long screens (polishCss)
   b.addEventListener('click', onClick);
   return b;
 }

@@ -35,6 +35,8 @@ body:has(.rb-main) .rb-hdr{background:none}
 /* a CHOSEN option in a group of choices is cyan; magenta stays for the one main action of a screen (audit 2026-12-08) */
 .rb-layer .rb-row:has(>.rb-btn~.rb-btn)>.rb-btn.hot:not(#rs-btns *),.rb-tabbar .rb-btn.hot{background:linear-gradient(180deg,#16406a,#0c2446);border-color:var(--cyan);color:#fff;box-shadow:inset 0 1px 0 #ffffff22,var(--glow-cyan)}
 body:has(.rb-layer .rb-card) .rb-np{display:none}
+.rb-layer>.rb-back{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));z-index:6;box-shadow:0 -10px 24px 8px #05060dd9,0 4px 14px #0009} /* always reachable on long screens (audit 2026-12-08) */
+@media (max-width:460px){.rb-panel .rb-row:has(>.rb-lbl){flex-wrap:wrap;row-gap:6px}.rb-panel .rb-row:has(>.rb-lbl)>.rb-lbl{flex:1 1 100%}.rb-panel .rb-row:has(>.rb-lbl)>.rb-btn{flex:1 1 0;min-width:0}}
 .rb-rep{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#05060dcc;border:1px solid #ff3aa655;box-shadow:0 0 16px #ff3aa622;font:800 clamp(13px,1.6vw,18px) var(--font);color:#ffd1ea;white-space:nowrap}
 .rb-rep i{display:block;width:clamp(44px,6vw,76px);height:6px;border-radius:3px;background:#ffffff22;overflow:hidden}
 .rb-rep u{display:block;height:100%;background:linear-gradient(90deg,#ff3aa6,#ffb347);border-radius:3px}
