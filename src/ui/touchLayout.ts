@@ -1,3 +1,4 @@
+import { viewH, viewW, viewXY } from '../core/viewRotation';
 /** Phone button layout: where the player put each button (centre as a fraction of the screen), per scheme. */
 export type Layout = Record<string, { x: number; y: number }>;
 export type LayoutPreset = 'default' | 'hb-right' | 'both-right';
@@ -47,7 +48,7 @@ export function enableDrag(root: HTMLElement, scheme: () => string, layout: Layo
   const move = (e: PointerEvent): void => {
     if (!drag || e.pointerId !== drag.id) return;
     e.stopPropagation();
-    const p = { x: clamp01(e.clientX / innerWidth), y: clamp01(e.clientY / innerHeight) };
+    const v = viewXY(e.clientX, e.clientY, { x: 0, y: 0 }), p = { x: clamp01(v.x / viewW()), y: clamp01(v.y / viewH()) }; // forced landscape: the turned page's axes
     layout[`${scheme()}:${drag.el.dataset.id}`] = p;
     applyLayout(drag.el.parentElement as HTMLElement, scheme(), layout, Number(drag.el.style.scale) || 1);
   };

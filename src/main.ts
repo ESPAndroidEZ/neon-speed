@@ -203,7 +203,7 @@ engine.onFrame(() => {
   if (show !== hudShown) hud.setVisible((hudShown = show));
   if (pads !== padsShown) touch.setVisible((padsShown = pads));
 });
-installRotateHint(() => { if (game.state === 'RACING' && !game.paused) pause.pause(); });
+installRotateHint(); // forced landscape, no pause (owner 2026-12-08)
 
 container.addEventListener('pointerdown', () => game.skipIntro());
 installHotkeys({ game, juice, story, pause, leaveToMenu }); wireFreeDrive({ engine, game, hud, store, story, toMenu: leaveToMenu, hideMenu: () => menu.hide(), hideResults: () => results.hide(), shop: (k, back) => { leaveToMenu(); if (k === 'parts') menu.tune(back); else menu.garage(back, k === 'paint'); } }); // Neon Harbor free roam

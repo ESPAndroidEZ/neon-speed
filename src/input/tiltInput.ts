@@ -1,4 +1,5 @@
 import type { CarInput, InputSource } from '../types/game';
+import { effectiveAngle } from '../core/viewRotation';
 import type { ControlStore } from './controlPrefs';
 import { MIN_INPLANE, rollFrom, smoothSteer, steerFromRoll } from './tiltMap';
 import type { Roll } from './tiltMap';
@@ -91,7 +92,7 @@ export class TiltInput implements InputSource {
 
   private readonly onEvent = (e: DeviceOrientationEvent): void => {
     if (e.beta === null || e.gamma === null) return;
-    rollFrom(e.beta, e.gamma, screenAngle(), this.roll);
+    rollFrom(e.beta, e.gamma, effectiveAngle(screenAngle()), this.roll); // a turned page (forced landscape) keeps the landscape axes
     this.last = performance.now();
     if (this.roll.inPlane >= MIN_INPLANE) this.target = steerFromRoll(this.roll.deg, this.prefs.data.tilt); // flat: hold the last value
   };

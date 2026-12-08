@@ -28,7 +28,7 @@ const CSS = `
 @media (pointer:coarse){#hud .hb-fs{left:calc(max(14px,env(safe-area-inset-left)) + 112px);top:calc(max(10px,env(safe-area-inset-top)) + 34px)}}
 @media (max-width:760px){#hud .tl small{display:none}}
 @media (pointer:coarse){#hud{--u:clamp(64px,min(15vmin,19vw),118px)}#hud .br{right:calc(max(14px,env(safe-area-inset-right)) + var(--u) * 2.1 + 34px);bottom:calc(var(--mb) - 6px);transform:scale(.7);transform-origin:right bottom}#hud .tl small{display:none}}
-@media (pointer:coarse) and (orientation:portrait){#hud .br{right:auto;left:var(--ml);bottom:auto;top:calc(var(--mt) + 84px);transform:scale(.55);transform-origin:left top;text-align:left}}
+@media (pointer:coarse) and (orientation:portrait){html:not(.rb-rot90):not(.rb-rot-90) #hud .br{right:auto;left:var(--ml);bottom:auto;top:calc(var(--mt) + 84px);transform:scale(.55);transform-origin:left top;text-align:left}}
 `;
 
 /** Plain-DOM HUD. Only touches the DOM when a value actually changes. */

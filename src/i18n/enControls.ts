@@ -70,5 +70,5 @@ export const EN_CONTROLS = {
   'pad.pause': 'Pause',
   'pad.gasMode': 'Gas: auto or manual',
   'pad.reset': 'Reset car',
-  'rotate.title': 'Turn your phone sideways', 'rotate.hint': 'Neon Speed is played in landscape. Rotate your phone to continue.',
+  'rotate.tip': 'Neon Speed stays in landscape. Tip: turn on your phone\'s rotation lock for steady tilt steering.', 'rotate.title': 'Turn your phone sideways', 'rotate.hint': 'Neon Speed is played in landscape. Rotate your phone to continue.',
 } as const;

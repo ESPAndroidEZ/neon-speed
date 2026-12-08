@@ -1,3 +1,5 @@
+import { VIEW } from './viewRotation';
+
 /**
  * Keeps the game sized to the REAL visible viewport: ResizeObserver on the container, visualViewport (mobile URL bars,
  * on-screen keyboards, pinch), orientation changes (some browsers report the new size a few frames late, so it re-checks).
@@ -10,8 +12,9 @@ export function watchViewport(container: HTMLElement, onResize: () => void): () 
     raf = 0;
     const vv = window.visualViewport;
     const root = document.documentElement.style;
-    root.setProperty('--app-w', `${Math.round(vv?.width ?? window.innerWidth)}px`);
-    root.setProperty('--app-h', `${Math.round(vv?.height ?? window.innerHeight)}px`);
+    const vw = Math.round(vv?.width ?? window.innerWidth), vh = Math.round(vv?.height ?? window.innerHeight), turned = VIEW.rot !== 0; // forced landscape swaps the axes
+    root.setProperty('--app-w', `${turned ? vh : vw}px`);
+    root.setProperty('--app-h', `${turned ? vw : vh}px`);
     const w = container.clientWidth, h = container.clientHeight;
     if (w === lastW && h === lastH) return;
     lastW = w;

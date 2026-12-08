@@ -3,6 +3,8 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Always landscape on phones, like a real game:** if the phone flips to portrait (for example while tilt-steering past 90 degrees, or held upright), the game stays horizontal and keeps running; no more 'turn your phone' card and no pause. A one-time tip suggests the phone's rotation lock.
+- **Touch wheel controls:** the handbrake is now next to the gas on the right and the brake on the left (your own moved buttons stay where you put them).
 - **Main menu: every button bright again** (they were dimmed on purpose since the GUI polish round; owner did not like it). **No more sideways panning in menus** except garage and tuning: maps, weather and story cards on landscape phones are a grid that scrolls down.
 - **DEPLOYED as c334fbb** to notcarlos.mosidealus.nl (replays, highlights, clips, photo mode, send replay with feedback, Free Drive block 1, glare fix, menu fixes). Database: new table feedback_replay (backup + restore test passed first).
 - **Menus fit every screen better:** on phones the money/level chips sit in their own top band instead of covering titles; bigger language buttons; all three weather cards fit in landscape; City circuits scroll into view when loaded; gamepad and arrow keys reach map, weather and story cards, and the first focus is a card (not Back); garage buttons fit on small phones; the weather grip numbers now match your weather-physics setting.

@@ -1,4 +1,5 @@
 import type { CarInput, InputSource } from '../types/game';
+import { viewXY } from '../core/viewRotation';
 import type { ControlPrefs, ControlScheme } from '../input/controlPrefs';
 import { KEY_RAMP, SteerRamp } from '../input/steerRamp';
 import { ICONS } from './icons';
@@ -63,7 +64,7 @@ export function createTouchControls(container: HTMLElement, opts?: { onReset?: (
   const pedal = (k: 'gas' | 'brake', cls: string, label: string, sub = ''): HTMLDivElement =>
     tag(holdButton(cls, sub ? `${label}<small>${sub}</small>` : label, () => (k === 'gas' ? (gas = 1) : (brake = 1)), () => (k === 'gas' ? (gas = 0) : (brake = 0))), k);
   const n2o = (): HTMLDivElement => tag(holdButton('round n2o', t('pad.nitro'), () => { nitro = true; }, () => { nitro = false; }), 'nitro');
-  const hb = (): HTMLDivElement => tag(holdButton('round hb', `${t('pad.hand')}<small>${t('pad.handSub')}</small>`, () => { handbrake = true; }, () => { handbrake = false; }), 'hb');
+  const hb = (shape = 'round'): HTMLDivElement => tag(holdButton(`${shape} hb`, `${t('pad.hand')}<small>${t('pad.handSub')}</small>`, () => { handbrake = true; }, () => { handbrake = false; }), 'hb');
   const small = (cls: string, icon: string, fn?: () => void, label = ''): HTMLDivElement => {
     const b = tag(holdButton(`sm ${cls}`, icon, () => fn?.()), cls === 'rst' ? 'reset' : 'pause');
     b.setAttribute('aria-label', label);
@@ -83,21 +84,21 @@ export function createTouchControls(container: HTMLElement, opts?: { onReset?: (
     knob.append(dot);
     zone.append(knob, hint);
     let id: number | null = null, startX = 0;
+    const pt = { x: 0, y: 0 };
     zone.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (id !== null) return;
       id = e.pointerId;
-      startX = e.clientX;
+      startX = viewXY(e.clientX, e.clientY, pt).x;
       zone.setPointerCapture(e.pointerId);
-      const r = zone.getBoundingClientRect();
-      knob.style.left = `${e.clientX - r.left}px`;
-      knob.style.top = `${e.clientY - r.top}px`;
+      knob.style.left = `${e.offsetX}px`; // offsetX/Y are in the zone's own (possibly turned) space
+      knob.style.top = `${e.offsetY}px`;
       knob.style.opacity = '1';
       hint.style.display = 'none';
     });
     zone.addEventListener('pointermove', (e) => {
       if (e.pointerId !== id) return;
-      const dx = Math.max(-55, Math.min(55, e.clientX - startX));
+      const dx = Math.max(-55, Math.min(55, viewXY(e.clientX, e.clientY, pt).x - startX));
       stick = -dx / 55; // steer > 0 is LEFT
       dot.style.transform = `translateX(${dx}px)`;
     });
@@ -147,9 +148,10 @@ export function createTouchControls(container: HTMLElement, opts?: { onReset?: (
       const above = arrows ? `calc(${S.b} + ${S.u} * 1.15 + 26px)` : `calc(${S.b} + min(40%, ${S.u} * 2.4))`;
       layer.append(
         place(pedal('gas', 'pedal gas', t('pad.gas')), { right: S.r, bottom: S.b }),
-        place(pedal('brake', 'pedal brk', t('pad.brake'), t('pad.reverse')), { right: `calc(${S.r} + ${S.u} * 1.05 + 16px)`, bottom: S.b }),
+        // touch wheel (owner 2026-12-08): handbrake next to the gas, brake on the left where the handbrake was; arrows keep the old spots
+        place(arrows ? pedal('brake', 'pedal brk', t('pad.brake'), t('pad.reverse')) : hb('pedal'), { right: `calc(${S.r} + ${S.u} * 1.05 + 16px)`, bottom: S.b }),
         place(n2o(), { left: S.l, bottom: above }),
-        place(hb(), { left: `calc(${S.l} + ${S.u} + 30px)`, bottom: arrows ? above : `calc(${S.b} + min(40%, ${S.u} * 2.4) + 26px)` }),
+        place(arrows ? hb() : pedal('brake', 'round brk', t('pad.brake'), t('pad.reverse')), { left: `calc(${S.l} + ${S.u} + 30px)`, bottom: arrows ? above : `calc(${S.b} + min(40%, ${S.u} * 2.4) + 26px)` }),
         place(pause, { left: S.l }),
         place(reset, { left: `calc(${S.l} + 56px)` }),
       );

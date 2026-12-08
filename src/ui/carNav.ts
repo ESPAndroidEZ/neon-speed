@@ -1,3 +1,4 @@
+import { viewXY } from '../core/viewRotation';
 import { t } from '../i18n';
 
 /**
@@ -16,12 +17,12 @@ export function carNav(root: HTMLElement, prev: () => void, next: () => void): v
   let x0 = 0, y0 = 0, id = -1;
   root.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse') return;
-    id = e.pointerId; x0 = e.clientX; y0 = e.clientY;
+    id = e.pointerId; ({ x: x0, y: y0 } = viewXY(e.clientX, e.clientY, { x: 0, y: 0 }));
   });
   root.addEventListener('pointerup', (e) => {
     if (e.pointerId !== id) return;
     id = -1;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
+    const v = viewXY(e.clientX, e.clientY, { x: 0, y: 0 }), dx = v.x - x0, dy = v.y - y0;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx > 0 ? prev : next)();
   });
 }
