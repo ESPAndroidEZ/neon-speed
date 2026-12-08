@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **No more black flash when tilting past 90 degrees (Android):** the first tap while driving puts the game in full screen, which locks landscape so the phone never rotates the page. Turn full screen off with its button and it stays off. iPhone Safari cannot lock: the game still stays horizontal there, a short flash can remain.
 - **DEPLOYED as a45e64b** (landscape lock, touch-wheel swap, menu fixes, stutter fixes, new Drift Ring).
 - **Menus easier to read:** the option you picked (tab, sound mix, rival count, finish...) is cyan; pink is only for the one main action. The 'Now playing' box no longer covers map and tuning cards.
 - **Drift Ring is a real drift course now** (was a plain circle): long dock straight, tight left, flick, long sweeper, hairpin and an S, 1.7 km. Target 6,000 points (also for the Chapter 5 'Archive Key' event).

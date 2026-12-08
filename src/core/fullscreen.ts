@@ -63,6 +63,11 @@ export class FullscreenControl {
     return this.kv?.getItem(KEY) === '1';
   }
 
+  /** The player turned full screen off with the button (they keep a windowed page). */
+  get optedOut(): boolean {
+    return this.kv?.getItem(KEY) === '0';
+  }
+
   /** Called with the new state on every change, including Esc. Returns an unsubscribe. */
   onChange(fn: (on: boolean) => void): () => void {
     this.listeners.add(fn);

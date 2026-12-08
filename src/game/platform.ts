@@ -31,6 +31,14 @@ export function installPlatform(d: PlatformDeps): FullscreenControl {
     window.addEventListener('pointerup', again, true);
   }
   if (fs.mode === 'homescreen') window.setTimeout(() => showHomescreenHint(), 4000);
+  // phones: the first tap while driving goes full screen, which also locks landscape, so the OS never rotates the page
+  // (a real rotation shows black frames while the phone re-creates the screen surface: owner 2026-12-08)
+  if (fs.mode === 'api' && window.matchMedia?.('(pointer: coarse)').matches) {
+    window.addEventListener('pointerup', () => {
+      const s = d.game.state;
+      if (!fs.active && !fs.optedOut && (s === 'RACING' || s === 'FREEROAM' || s === 'CINEMATIC')) void fs.enter();
+    }, true);
+  }
 
   const racing = (): boolean => !d.game.paused && (d.game.state === 'RACING' || d.game.state === 'CINEMATIC');
   d.engine.onFrame(() => wake.set(racing() && !document.hidden));
