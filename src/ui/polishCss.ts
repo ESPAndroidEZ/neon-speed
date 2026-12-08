@@ -20,9 +20,10 @@ export const POLISH_CSS = `
 .rb-layer:not(.rb-garage-layer):not(.rb-tune){touch-action:pan-y;overflow-x:hidden}
 html,body{overflow:hidden;overscroll-behavior:none}
 body:has(.rb-main) .rb-hdr{background:none}
-/* big screens: the menus grow with the screen instead of staying phone-sized (a stray brace used to swallow the 1.25 step) */
-@container rb (min-width:1500px) and (min-height:800px){.rb-layer{zoom:1.25}}
-@container rb (min-width:1900px) and (min-height:1000px){.rb-layer{zoom:1.5}}
+/* big screens: the menus grow with the screen instead of staying phone-sized (a stray brace used to swallow the 1.25 step); 1080p uses 1.35 so the 11-button main menu still fits the height */
+@container rb (min-width:1500px) and (min-height:950px){.rb-layer{zoom:1.25}}
+@container rb (min-width:1900px) and (min-height:1000px){.rb-layer{zoom:1.35}}
+@container rb (min-width:1900px) and (min-height:1200px){.rb-layer{zoom:1.5}}
 @container rb (min-width:2800px) and (min-height:1500px){.rb-layer{zoom:2}}
 @container rb (min-height:640px){.rb-main .rb-logo{margin-top:clamp(40px,8cqh,84px)}}
 /* REP level and cash in one header (docs/nfs-vision.md section 3) */

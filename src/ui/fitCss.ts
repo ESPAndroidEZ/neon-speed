@@ -42,9 +42,16 @@ body:has(.rb-garage-layer) .rb-np{bottom:auto!important;top:calc(max(10px,env(sa
 @keyframes rb-band{from{opacity:1}to{opacity:0}}
 .rb-wx{align-items:stretch!important}
 /* big screens: the header chips, Now playing and toasts grow in the same steps as the menus (polishCss zoom) */
-@container rb (min-width:1500px) and (min-height:800px){.rb-hdr,.rb-np,.rb-toast{zoom:1.25}}
-@container rb (min-width:1900px) and (min-height:1000px){.rb-hdr,.rb-np,.rb-toast{zoom:1.5}}
+@container rb (min-width:1500px) and (min-height:950px){.rb-hdr,.rb-np,.rb-toast{zoom:1.25}}
+@container rb (min-width:1900px) and (min-height:1000px){.rb-hdr,.rb-np,.rb-toast{zoom:1.35}}
+@container rb (min-width:1900px) and (min-height:1200px){.rb-hdr,.rb-np,.rb-toast{zoom:1.5}}
 @container rb (min-width:2800px) and (min-height:1500px){.rb-hdr,.rb-np,.rb-toast{zoom:2}}
+/* short screens: room below the last content so it scrolls clear of the sticky Back (online help, load slots, settings) */
+@container rb (max-height:560px){.rb-layer:not(.rb-pause):has(>.rb-back){padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 28px)!important}}
+/* no label under 12 px: settings sub-headers, card labels (crew stats), garage look chips */
+.rb-settings .rb-sub{font-size:12px}.rb-layer .rb-card>.rb-sub{font-size:12px!important}.rb-garage .rb-row:not(.rb-gact)>.rb-btn{font-size:12px!important}
+/* tuning: the stats line and the dyno heading are data / a sentence, not spaced capitals */
+.rb-tune .rb-row>.rb-sub,.rb-tune .rb-panel>h3:has(+canvas){text-transform:none;letter-spacing:.3px}.rb-tune .rb-row>.rb-sub{font-size:12.5px}
 .rb-lang .ls{display:none}
 @container rb (max-width:520px){.rb-lang .lf{display:none}.rb-lang .ls{display:inline}.rb-lang .rb-btn{padding:4px 10px!important}}
 `;
