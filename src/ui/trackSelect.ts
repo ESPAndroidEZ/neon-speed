@@ -115,7 +115,7 @@ export function buildTrackSelect(d: TrackSelectDeps): HTMLElement {
   const city = button(t('maps.city'), () => {
     city.disabled = true;
     city.textContent = t('maps.cityLoading');
-    window.setTimeout(() => { for (const r of cityRaces()) if (r.kind === 'circuit') row.append(makeCard(r.def)); city.remove(); fillTrackTops(root); }, 40);
+    window.setTimeout(() => { let first: HTMLElement | null = null; for (const r of cityRaces()) if (r.kind === 'circuit') { const c = makeCard(r.def); first ??= c; row.append(c); } city.remove(); fillTrackTops(root); first?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); first?.focus({ preventScroll: true }); }, 40); // the new cards were off-screen at the end of the strip (audit 2026-12-08)
   });
   root.append(row, city, ...(d.onDuels ? [button(t('duel.open'), d.onDuels)] : []), button(t('common.back'), d.onBack));
   fillTrackTops(root); // online top 3 per map, filled in when the server answers

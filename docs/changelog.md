@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Menus fit every screen better:** on phones the money/level chips sit in their own top band instead of covering titles; bigger language buttons; all three weather cards fit in landscape; City circuits scroll into view when loaded; gamepad and arrow keys reach map, weather and story cards, and the first focus is a card (not Back); garage buttons fit on small phones; the weather grip numbers now match your weather-physics setting.
 - **Graphics 1, less glare:** no more yellow-white blob on the bonnet and no flare from street lamps over the screen; car paint shows clean reflections instead; tighter glow around lights; clear nights a touch brighter so the dark districts stay readable.
 - **Send your last race with feedback** (checkbox in the feedback form): the owner can re-run it exactly to see a bug happen. Needs the server update (new `api/replay.php` + table).
 - **Fixed: a resumed knockout race lost its knockout rule** (now saved).

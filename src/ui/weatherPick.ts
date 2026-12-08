@@ -1,6 +1,6 @@
 import type { SaveStore } from '../core/save';
 import type { TrackDef } from '../data/tracks';
-import { WEATHER } from '../physics/weather';
+import { gripFor } from '../physics/weatherLevels';
 import type { Weather } from '../types/game';
 import { button, h, lapText } from './uiKit';
 import { t } from '../i18n';
@@ -24,9 +24,9 @@ export function buildWeatherPick(d: { def: TrackDef; store: SaveStore; rivals: n
   }
   if (def.type === 'circuit') el.append(riv);
   setRivals(rivals);
-  const row = h('div', 'rb-row');
+  const row = h('div', 'rb-row rb-wx');
   for (const w of ['CLEAR', 'RAIN', 'SNOW'] as Weather[]) {
-    const card = h('div', 'rb-card rb-pick', `<div style="font-size:26px;font-weight:900">${t(`weather.${w}`)}</div><div style="opacity:.8;margin:6px 0">${t(`weather.${w}.blurb`)}</div><div class="rb-sub">${t('menu.grip', { n: Math.round(WEATHER[w].grip * 100) })}<br>${t('menu.best')} ${lapText(store.data.trackBest[`${def.id}:${w}`] ?? null)}</div>`);
+    const card = h('div', 'rb-card rb-pick', `<div style="font-size:26px;font-weight:900">${t(`weather.${w}`)}</div><div style="opacity:.8;margin:6px 0">${t(`weather.${w}.blurb`)}</div><div class="rb-sub">${t('menu.grip', { n: Math.round(gripFor(w, store.data.settings.weatherPhysics) * 100) })}<br>${t('menu.best')} ${lapText(store.data.trackBest[`${def.id}:${w}`] ?? null)}</div>`);
     card.addEventListener('click', () => start(w, def.type === 'circuit' ? rivals : 0, def.id));
     card.tabIndex = 0;
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') card.click(); });

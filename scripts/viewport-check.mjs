@@ -59,7 +59,7 @@ function audit(touch) {
     while (clip && clip !== document.body) { const s = getComputedStyle(clip); if (/(auto|scroll|hidden)/.test(s.overflow + s.overflowX + s.overflowY)) { clipped = true; break; } clip = clip.parentElement; }
     const out = r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1;
     if (out && !clipped) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${(el.textContent || '').trim().slice(0, 18)}" [${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}]`);
-    const clickable = el.tagName === 'BUTTON' || el.matches('.rb-tc .b') || (cs.cursor === 'pointer' && !el.parentElement?.closest('button,.b,label'));
+    const clickable = el.tagName === 'BUTTON' || el.matches('.rb-tc .b') || (cs.cursor === 'pointer' && !el.parentElement?.closest('button,.b,label') && getComputedStyle(el.parentElement ?? el).cursor !== 'pointer'); // a label inside a tappable row inherits the cursor: the row is the target
     if (touch && clickable && (r.width < 43.5 || r.height < 43.5) && !out) small.push(`${String(el.className).split(' ')[0] || el.tagName} ${Math.round(r.width)}x${Math.round(r.height)}`);
   }
   return { scroll, bad, small: [...new Set(small)] };

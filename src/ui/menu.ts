@@ -106,7 +106,7 @@ export class Menu {
     this.screen = s;
     document.body.appendChild(el);
     if (s !== 'title') document.body.appendChild((this.cash = menuHeader(this.d.store)));
-    el.querySelector('button')?.focus({ preventScroll: true });
+    ((el.querySelector('.rb-pick[tabindex]') ?? el.querySelector('button')) as HTMLElement | null)?.focus({ preventScroll: true }); // a card first: Enter must not hit Back
   }
 
   hide(): void {

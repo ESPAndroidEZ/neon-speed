@@ -1,6 +1,6 @@
 import { newPadNav, PAD_BACK, PAD_DOWN, PAD_LEFT, PAD_OK, PAD_RIGHT, PAD_UP, padBits, primePadNav, stepPadNav } from './padNavLogic';
 
-const FOCUSABLE = 'button:not([disabled]),input:not([disabled]),select:not([disabled])';
+const FOCUSABLE = 'button:not([disabled]),input:not([disabled]),select:not([disabled]),.rb-pick[tabindex]'; // cards (maps, weather, story) too
 const CSS = ':root[data-padnav] :focus{outline:3px solid #18d8ff!important;outline-offset:3px}';
 
 const key = (code: string): void => {
@@ -13,6 +13,18 @@ function move(layer: Element, dir: 1 | -1): void {
   if (items.length === 0) return;
   const at = items.indexOf(document.activeElement as HTMLElement);
   items[at < 0 ? (dir > 0 ? 0 : items.length - 1) : (at + dir + items.length) % items.length].focus({ preventScroll: false });
+}
+
+/** ArrowUp/Down on a visible menu layer move the focus (never while typing in a field, never without a menu open). */
+function menuArrows(e: KeyboardEvent): void {
+  if ((e.code !== 'ArrowUp' && e.code !== 'ArrowDown') || !e.isTrusted) return;
+  const a = document.activeElement;
+  if (a instanceof HTMLTextAreaElement || a instanceof HTMLSelectElement || (a instanceof HTMLInputElement && a.type !== 'checkbox' && a.type !== 'range')) return;
+  const layers = Array.from(document.querySelectorAll('.rb-layer')).filter((l) => l.getClientRects().length > 0);
+  const layer = layers.pop();
+  if (!layer) return;
+  e.preventDefault();
+  move(layer, e.code === 'ArrowUp' ? -1 : 1);
 }
 
 /** Sliders step with left/right; anything else tells the screen (the garage car picker listens for the arrow keys). */
@@ -40,6 +52,7 @@ export class PadMenu {
     document.head.append(st);
     const off = (): void => document.documentElement.removeAttribute('data-padnav');
     window.addEventListener('pointerdown', off, true);
+    window.addEventListener('keydown', menuArrows); // keyboard Up/Down walk the menu like the d-pad (audit 2026-12-08)
     window.addEventListener('keydown', (e) => { if (e.isTrusted) off(); }, true);
   }
 
