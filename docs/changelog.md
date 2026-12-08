@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Drift Ring is a real drift course now** (was a plain circle): long dock straight, tight left, flick, long sweeper, hairpin and an S, 1.7 km. Target 6,000 points (also for the Chapter 5 'Archive Key' event).
 - **Fewer stutters while cornering and drifting:** the rival cars no longer recalculate their whole racing line every time they slide, spectators' distant models are prepared before the start instead of while you drive past, and effects (smoke, skid marks, sparks) and loaded car models get their shaders ready before they appear. Measured in a 30 s drift drive: frame spikes 18 -> 9, no geometry created while driving.
 - **Always landscape on phones, like a real game:** if the phone flips to portrait (for example while tilt-steering past 90 degrees, or held upright), the game stays horizontal and keeps running; no more 'turn your phone' card and no pause. A one-time tip suggests the phone's rotation lock.
 - **Touch wheel controls:** the handbrake is now next to the gas on the right and the brake on the left (your own moved buttons stay where you put them).

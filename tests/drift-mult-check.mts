@@ -48,6 +48,6 @@ old.restore({ drifting: false, chain: 10, bank: 50, chainTime: 1, calm: 0 });
 check('an old save without the new fields starts at x1 with no best', old.mult === 1 && old.best === 0 && old.seq === 0 && old.chain === 10 && old.bank === 50);
 
 check('labels rise and are ours', DRIFT_LABELS.every((l, i) => i === 0 || l[0] > DRIFT_LABELS[i - 1][0]) && driftLabel(DRIFT_LABELS[0][0] - 1) === -1 && driftLabel(DRIFT_LABELS[0][0]) === 0 && driftLabel(1e9) === DRIFT_LABELS.length - 1);
-check('Drift Ring target 10,000 (multiplier rewards long slides), Chapter 5 uses it', findTrackDef('drift-ring').driftTarget === 10000 && EVENTS_5.some((e) => e.trackId === 'drift-ring' && e.driftTarget === 10000));
+check('Drift Ring (rebuilt course 2026-12-08) target 6,000 = just above the best bot run, Chapter 5 uses the same', findTrackDef('drift-ring').driftTarget === 6000 && EVENTS_5.some((e) => e.trackId === 'drift-ring' && e.driftTarget === 6000));
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASS');
 process.exit(failed ? 1 : 0);
