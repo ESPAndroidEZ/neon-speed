@@ -1,17 +1,19 @@
 import { Color, Material, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type Object3D, type Texture } from 'three';
 
-export type MaterialKind = 'glass' | 'tyre' | 'light' | 'body' | 'trim';
+export type MaterialKind = 'glass' | 'tyre' | 'light' | 'body' | 'trim' | 'rim';
 
 const GLASS = /glass|window|windshield|windscreen|screen/i;
 const TYRE = /tire|tyre|rubber|tread/i;
 const LIGHT = /light|lamp|headl|taill|led/i;
-const TRIM = /chrome|metal|grille|exhaust|brake|disc|rim|wheel|plastic|black|interior|seat/i;
+const RIM = /\brim|wheel|alloy|spoke/i;
+const TRIM = /chrome|metal|grille|exhaust|brake|disc|plastic|black|interior|seat/i;
 
 /** Classify a material by its name (Tripo usually gives generic names, so unknown means body). */
 export function classifyMaterialName(name: string): MaterialKind {
   if (GLASS.test(name)) return 'glass';
   if (TYRE.test(name)) return 'tyre';
   if (LIGHT.test(name)) return 'light';
+  if (RIM.test(name)) return 'rim';
   if (TRIM.test(name)) return 'trim';
   return 'body';
 }
@@ -64,6 +66,7 @@ export function upgradeCarMaterials(root: Object3D, opt: UpgradeOptions): MeshPh
       (m as MeshPhysicalMaterial).emissive = new Color(0xffffff);
       (m as MeshPhysicalMaterial).emissiveIntensity = 0.6;
     } else if (kind === 'trim') m = physicalFrom(old, { roughness: 0.4, metalness: 0.8, clearcoat: 0.3, ccRough: 0.3 });
+    else if (kind === 'rim') m = physicalFrom(old, { color: 0x8c919c, roughness: 0.3, metalness: 0.9, clearcoat: 0.4, ccRough: 0.2 }); // brushed gunmetal (graphics 2026-12-08)
     else {
       const p = physicalFrom(old, { roughness: 0.32, metalness: 0.45, clearcoat: 1, ccRough: 0.04 });
       p.envMapIntensity = opt.envIntensity ?? 2.5;

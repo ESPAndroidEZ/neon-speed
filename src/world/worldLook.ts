@@ -34,7 +34,7 @@ export function applyWorldLook(t: LookTargets, p: WeatherProfile): void {
   t.poolMat.opacity = wet ? 0.5 : snow ? 0.18 : 0.34;
   t.waterMat.roughness = snow ? 0.3 : 0.08 + p.precipitation * 0.1;
   t.streakMat.opacity = wet ? 0.28 : 0;
-  t.shaftMat.opacity = wet ? 0.02 : snow ? 0.014 : 0.015; // fog and falling water scatter the lamp light
+  t.shaftMat.opacity = wet ? 0.05 : snow ? 0.035 : 0.038; // fog and falling water scatter the lamp light (x2.5: the cone now fades to 0 at the ground)
   t.glowMat.opacity = wet ? 0.24 : snow ? 0.18 : 0.25;
   for (const m of [t.roadMat, t.vergeMat, t.groundMat, t.waterMat]) m.needsUpdate = true;
 }

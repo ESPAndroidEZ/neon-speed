@@ -4,7 +4,7 @@ import { noReflect } from './layers';
 import { centreCap, RIM_DESIGNS } from './rims';
 import { BoxGeometry, CylinderGeometry, Group, LatheGeometry, Mesh, MeshStandardMaterial, Vector2 } from 'three';
 
-const tyreMat = new MeshStandardMaterial({ color: 0x070707, roughness: 0.92 });
+const tyreMat = new MeshStandardMaterial({ color: 0x121215, roughness: 0.86 }); // sidewalls read in the dark (graphics 2026-12-08)
 const dishMat = new MeshStandardMaterial({ color: 0x15171c, metalness: 0.6, roughness: 0.5 });
 const brakeMat = new MeshStandardMaterial({ color: 0x4a4d55, metalness: 0.8, roughness: 0.4 });
 const archMat = new MeshStandardMaterial({ color: 0x050506, roughness: 0.95 });
@@ -15,7 +15,7 @@ export interface WheelMats {
   caliper: MeshStandardMaterial;
 }
 export const makeWheelMats = (): WheelMats => ({
-  rim: new MeshStandardMaterial({ color: 0xc4c8d4, metalness: 0.95, roughness: 0.2 }),
+  rim: new MeshStandardMaterial({ color: 0x8c919c, metalness: 0.9, roughness: 0.32 }), // brushed gunmetal: no longer a bright mirror of the purple sky
   caliper: new MeshStandardMaterial({ color: 0xc41a1a, roughness: 0.4, metalness: 0.3 }),
 });
 

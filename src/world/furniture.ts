@@ -67,8 +67,8 @@ export function buildFurniture(tr: Track, height: [Float32Array, Float32Array], 
   group.add(heads, pools);
 
   // light shafts (open cones) and fog glow sprites around each lamp head
-  const shaftMat = new MeshBasicMaterial({ color: new Color(0xffd9a0), transparent: true, opacity: 0.02, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
-  const shafts = new InstancedMesh(new ConeGeometry(2.4, LAMP_H, 14, 1, true), shaftMat, lampIdx.length);
+  const shaftMat = new MeshBasicMaterial({ color: new Color(0xffd9a0), vertexColors: true, transparent: true, opacity: 0.02, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
+  const shafts = new InstancedMesh(shaftGeometry(), shaftMat, lampIdx.length);
   const glowPos: number[] = [];
   const lamps: { x: number; z: number; yaw: number }[] = [];
   lampIdx.forEach((i, k) => {
@@ -165,4 +165,15 @@ export function buildFurniture(tr: Track, height: [Float32Array, Float32Array], 
   cg.setAttribute('position', new BufferAttribute(new Float32Array(pts), 3));
   group.add(new LineSegments(cg, new LineBasicMaterial({ color: 0x1a1c22 })));
   return { group, poolMat, streakMat, shaftMat, shafts, heads, lamps, signSpots, glow, glowMat };
+}
+
+/**
+ * Light-shaft cone with a vertex-colour fade: full at the lamp, nothing at the ground (graphics 2026-12-08: a flat
+ * opacity rendered every shaft as a solid grey triangle). The material's opacity is raised to keep the same light.
+ */
+function shaftGeometry(): ConeGeometry {
+  const g = new ConeGeometry(2.4, LAMP_H, 14, 4, true), pos = g.getAttribute('position'), col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) { const k = Math.pow(Math.min(1, Math.max(0, pos.getY(i) / LAMP_H + 0.5)), 1.6); col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = k; }
+  g.setAttribute('color', new BufferAttribute(col, 3));
+  return g;
 }
