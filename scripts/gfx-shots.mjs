@@ -22,6 +22,8 @@ const OUT = `logs/gfx/${TAG}`;
 
 // kind: race (chase camera, rivals ahead), close (3/4 front of the player car in a race), garage, roam (Free Drive)
 const CASES = [
+  { name: 'driftring-clear-corner', kind: 'race', track: 'drift-ring', w: 'clear', spot: 'corner' },
+  { name: 'driftring-clear-straight', kind: 'race', track: 'drift-ring', w: 'clear', spot: 'straight' },
   { name: 'kestrel-clear-straight', kind: 'race', track: 'kestrel', w: 'clear', spot: 'straight' },
   { name: 'kestrel-rain-corner', kind: 'race', track: 'kestrel', w: 'rain', spot: 'corner' },
   { name: 'kestrel-snow-straight', kind: 'race', track: 'kestrel', w: 'snow', spot: 'straight' },

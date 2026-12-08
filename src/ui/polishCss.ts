@@ -32,6 +32,9 @@ body:has(.rb-main) .rb-hdr{background:none}
 @media (max-height:500px) and (orientation:landscape){.rb-wx{flex-wrap:nowrap!important}.rb-wx .rb-card{flex:1 1 0!important;min-width:0!important;padding:10px!important}.rb-wx .rb-card>div:first-child{font-size:20px!important}}
 @media (max-width:420px){.rb-gact{flex-wrap:wrap}.rb-gact .rb-btn{min-width:0;flex:1 1 40%}}
 .rb-tabbar{align-self:stretch;width:100%;box-sizing:border-box}
+/* a CHOSEN option in a group of choices is cyan; magenta stays for the one main action of a screen (audit 2026-12-08) */
+.rb-layer .rb-row:has(>.rb-btn~.rb-btn)>.rb-btn.hot:not(#rs-btns *),.rb-tabbar .rb-btn.hot{background:linear-gradient(180deg,#16406a,#0c2446);border-color:var(--cyan);color:#fff;box-shadow:inset 0 1px 0 #ffffff22,var(--glow-cyan)}
+body:has(.rb-layer .rb-card) .rb-np{display:none}
 .rb-rep{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#05060dcc;border:1px solid #ff3aa655;box-shadow:0 0 16px #ff3aa622;font:800 clamp(13px,1.6vw,18px) var(--font);color:#ffd1ea;white-space:nowrap}
 .rb-rep i{display:block;width:clamp(44px,6vw,76px);height:6px;border-radius:3px;background:#ffffff22;overflow:hidden}
 .rb-rep u{display:block;height:100%;background:linear-gradient(90deg,#ff3aa6,#ffb347);border-radius:3px}
