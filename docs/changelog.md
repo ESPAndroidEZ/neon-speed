@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Races are recorded for replays** (groundwork, nothing visible yet): every race keeps its start and your inputs; replaying reproduces it exactly (186 s race = 63 KB).
 - **Browser check of the new Free Drive features, and fixes:** district names on the full map are always readable (markers no longer cover them), drift zones are a paler lime so they do not look like drift races, minimap edge arrows no longer pile up on one spot, drift events show only the drift multiplier (the style meter is hidden there), and the settings tab bar no longer half-covers rows when you scroll. Heavy traffic measured: no extra cost.
 
 ## 2026-12-07

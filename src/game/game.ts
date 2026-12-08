@@ -18,9 +18,12 @@ import { applyBuild } from '../data/carBuild';
 import { applyWeather } from './weatherApply';
 import { ShowroomCam } from './showroomCam';
 import { handlingOverlay } from '../ui/handlingOverlay';
+import { raceTick, resetPlayer, type TickHost } from './raceTick';
+import type { InputLog } from '../core/replayLog';
+import { beginRecording } from './replayRec';
 
 /** Race orchestrator: GameState machine, race manager, car views, cameras, HUD. */
-export class Game {
+export class Game implements TickHost {
   state: GameState = 'MENU';
   weather: Weather = 'CLEAR';
   weatherIntensity = 1;
@@ -39,6 +42,7 @@ export class Game {
   onStartRace: (() => void) | null = null;
   plan: { at: number; to: Weather } | null = null;
   readonly ctl: CarInput = createNeutralInput();
+  /** Replay input log while recording (set by game/replayRec beginRecording), else null. */ rec: InputLog | null = null;
   readonly impact = { strength: 0, x: 0, z: 0 };
   onImpact: ((strength: number) => void) | null = null;
   private readonly d: GameDeps;
@@ -62,9 +66,9 @@ export class Game {
     return this.rm.player;
   }
 
-  get world(): GameDeps['world'] {
-    return this.d.world;
-  }
+  get world(): GameDeps['world'] { return this.d.world; }
+  get surfaces(): GameDeps['world']['surfaces'] { return this.d.world.surfaces; }
+  /** The player's resolved car tuning (car + upgrades + driving style), shared with the player's CarController. */ get tuning(): GameDeps['tuning'] { return this.d.tuning; }
 
   setWeather(w: Weather): void {
     this.weather = w;
@@ -140,16 +144,12 @@ export class Game {
     if (this.state === 'CINEMATIC') this.intro?.skip();
   }
 
-  resetToTrack(): void {
-    const p = this.player;
-    p.contact.place(p.car, p.contact.nearestIndex(p.car));
-    p.laps.teleport(p.contact.hit.index);
-  }
+  resetToTrack(): void { resetPlayer(this.rm); this.rec?.markReset(); }
 
   private goRacing(): void {
     this.state = 'RACING';
     this.intro = null;
-    this.rm.begin();
+    this.rm.begin(); beginRecording(this); // replay: start snapshot + input log (game/replayRec)
     this.onCountdown?.();
   }
 
@@ -171,14 +171,7 @@ export class Game {
     if (this.state === 'CINEMATIC' || this.state === 'MENU' || this.paused) return;
     this.d.input.sample(this.ctl);
     const was = this.rm.phase;
-    this.weatherIntensity = Math.min(1, this.weatherIntensity + dt / 20);
-    this.d.world.surfaces.setConditions(this.weather, this.physicsLevel, this.weatherIntensity);
-    this.rm.step(dt, this.ctl, fillEnv(this.env, this.weather, this.physicsLevel, this.weatherIntensity));
-    if (this.plan && this.rm.phase === 'RACING' && this.rm.raceTime > this.plan.at) {
-      const to = this.plan.to; this.plan = null;
-      this.setWeather(to);
-      this.onWeatherChange?.(to);
-    }
+    raceTick(this, dt, this.ctl, this.env, this.rec); // shared with replays (game/raceTick)
     this.views.fixedStep(dt);
     const hit = Math.max(this.rm.player.contact.impact, this.rm.carImpact);
     if (hit > 0.8) this.onImpact?.(hit);

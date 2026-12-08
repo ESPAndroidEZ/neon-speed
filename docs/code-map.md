@@ -57,7 +57,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - driftZones.ts (54) A drift zone: a circle around a big junction (x, z, radius m). | fn placeDriftZones; class DriftRun; iface DriftZone
 - duels.ts (24) One rival duel (docs/nfs-vision.md section 2): you against one named rival on their map... | fn duelsFor; const duelLevel, duelCash, duelFlag; iface Duel
 - engine.ts (218) Luminance above which pixels bloom. The pipeline is HDR, so emissive > 1 glows. | class Engine; const FIXED_DT; iface BloomSettings, EngineOptions
-- eventColors.ts (24) One colour per Free Drive marker kind, used everywhere: the rings on the street (world/... | const EVENT_HEX, EVENT_CSS, RACE_MARK, EDGE_KIND; type MarkerKind
+- eventColors.ts (25) One colour per Free Drive marker kind, used everywhere: the rings on the street (world/... | const EVENT_HEX, EVENT_CSS, RACE_MARK, EDGE_KIND; type MarkerKind
 - feedbackForm.ts (35) Feedback form rules (shared by the form and its test; the server checks the same limits... | fn validateFeedback, buildPayload, ibanValid; const MIN_MESSAGE, MAX_MESSAGE, groupIban; type FeedbackKind, FeedbackError
 - fullscreen.ts (119) Full screen through the Fullscreen API with the webkit-prefixed fallback. The state alw... | fn lockLandscape; class FullscreenControl; const isNative, isIPhone, isStandalone; iface FsDocument; type FsMode
 - gameSave.ts (127) Bump when the snapshot layout changes, and add a step to MIGRATIONS. | fn parseSnapshot; class SaveSlots; const SAVE_VERSION, MANUAL_SLOTS; iface SaveSummary, GameSnapshot; type SlotId
@@ -84,6 +84,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - raceResult.ts (74) Every completed lap time in order (seconds). | fn positionOf, buildResult; iface Racer, RaceResult
 - raceSnapshot.ts (57) JSON-safe snapshot of the whole race: timers, every racer's car, lap counter, AI state. | fn snapshotRace, restoreRace; iface RaceData
 - rep.ts (40) Reputation (REP, docs/nfs-vision.md section 3): one number that grows with everything t... | fn repLevel, repBar, raceRep; const MAX_REP_LEVEL, xpToReach, CAR_REP, carLevel, levelCash, REP_FD; iface RepBar
+- replayLog.ts (107) Per-step flag bits of the input log. RESET = the player pressed R (back on the track) r... | fn quantizeInput; class InputLog; const LOG_BIT, STEP_BYTES
 - rewards.ts (98) Racer fields the rewards read (structural, so tests can pass plain objects). | class RaceRewards; const REWARD; iface RewardRacer, RewardData; type RewardKind
 - rng.ts (11) Small deterministic PRNG (mulberry32): same seed, same city. | fn createRng
 - roamPrefs.ts (32) How much city traffic Free Drive runs (Settings > Driving > Traffic). | fn setRoamPrefs, trafficMask; const TRAFFIC_LEVELS, TRAFFIC_COUNT, TRAFFIC_POOL, ROAM_PREFS; type TrafficLevel
@@ -201,7 +202,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - freeFinish.ts (30) The end of a race that is not a story event (free race, rival duel, city race): the rec... | fn freeFinish
 - freeRace.ts (59) Free race bookkeeping for the map that was just driven: personal bests per map and weat... | fn finishFreeRace, pbNote
 - freeRoam.ts (219) Labs only (tests/lab/roam-activities.mjs): where the first drift zone and camera are, a... | fn installFreeRoam; iface RoamLab
-- game.ts (219) Race orchestrator: GameState machine, race manager, car views, cameras, HUD. | class Game
+- game.ts (212) Race orchestrator: GameState machine, race manager, car views, cameras, HUD. | class Game
 - gameTypes.ts (39) Which map (src/data/tracks); Kestrel Bay when omitted. | iface RaceSetup, GameDeps
 - gapLogic.ts (34) Time gaps to the nearest racer ahead of and behind the player. Display only; allocation... | fn newGaps, computeGaps; iface Gaps
 - ghost.ts (90) full or blocked storage: no ghost | fn attachGhost
@@ -223,11 +224,13 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - posCue.ts (32) Detects a real change of the player's race position (display only). | class PosCue
 - raceFeedback.ts (104) Race feedback that reads the game and writes the HUD: the corner guide (next corner + B... | fn attachRaceFeedback
 - raceStats.ts (43) Per-race driving stats for the results screen (display only: reads the game, never feed... | class RaceStats; const raceStats
+- raceTick.ts (47) What one race step needs from its owner: the live Game, a replay, or a Node test. | fn raceTick, resetPlayer, replayTick; iface TickHost
 - racerViews.ts (112) Interpolated world pose, valid after update(). | fn rivalPlate; class RacerViews; iface RacerView
 - radio.ts (132) Race is on (countdown over, not finished). | class RadioDirector; iface RadioSnapshot
 - radioHook.ts (40) DJ Switch's radio: feeds the race to the RadioDirector a few times per second and shows... | fn installRadio
 - recap.ts (13) "Previously..." cards before the first event of a season chapter: once per save, skippa... | fn playRecap
 - repAward.ts (16) REP for a finished race (story events pay half as much again; a failed story event a th... | fn repNote
+- replayRec.ts (45) Everything outside the race state that shapes the player's physics: the resolved car (u... | fn capturePhysics, applyPhysics, beginRecording, lastReplay; iface ReplayPhysics, Replay
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
 - roamActivities.ts (176) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
 - roamFlow.ts (147) Traffic cars that are challengers (fixed pool slots: the pool recycles them around the ... | class RoamFlow; const CHALLENGERS, FLOW_HOOK
@@ -239,7 +242,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - roamStory.ts (155) Between the city (RoamStory.step) and the launcher (game/storyPinLaunch.ts): which ring... | class RoamStory; const STORY_HOOK, whoAt
 - roamStuck.ts (22) Free Drive stuck detector (pure): the car is stuck when it is on the gas but not moving... | class RoamStuck
 - roamStyle.ts (41) A banked chain this big (style points) gets a pop-up; a single close pass does not. | class RoamStyle
-- saveGame.ts (67) Can this moment be saved? Only a race in progress (countdown or racing) that was set up... | fn canSave, captureGame, restoreGame
+- saveGame.ts (69) Can this moment be saved? Only a race in progress (countdown or racing) that was set up... | fn canSave, captureGame, restoreGame
 - showroomCam.ts (44) Slow orbit around the car for the menu and garage. The car's screen position comes from... | class ShowroomCam
 - speedUnit.ts (53) Speed display unit (km/h or mph). Display only: physics stays in m/s. Own localStorage ... | fn parseUnit, getUnit, setUnit, loadUnit, toUnit, unitLabel, speedText; const UNITS_KEY; type SpeedUnit
 - story.ts (217) The people beside the showroom car (optional: tests run without it). | class StoryController; iface StoryDeps
@@ -426,9 +429,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - results.ts (102) Story events add an objective verdict and their own buttons. | class ResultsScreen; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
-- roamFullMap.ts (127) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap
+- roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap
 - roamHud.ts (41) Free Drive top bar (menu style): Respawn and Pause icon buttons (phones have no keyboar... | fn roamHud; iface RoamHud
-- roamMap.ts (135) Rim pointers: the nearest EDGE_N things to drive to beyond the minimap's view, up to ED... | fn roamMap; iface RoamMap
+- roamMap.ts (144) Rim pointers: the nearest EDGE_N things to drive to beyond the minimap's view, up to ED... | fn roamMap; iface RoamMap
 - roamMapCss.ts (12) Free Drive full map styles (menu look): canvas on the left, legend and buttons in a sid... | const MAP_CSS
 - roamOffer.ts (30) A small offer card under the Free Drive top bar (shops, challengers): title, one line, ... | fn roamOffer; iface RoamOffer
 - roamPause.ts (36) Free Drive pause: Resume, fast travel to a district, photo (PNG without the UI), respaw... | fn roamPause; iface RoamPause

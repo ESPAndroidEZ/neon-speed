@@ -6,6 +6,7 @@ import { findAnyEvent as findEvent } from '../data/story2';
 import type { PhysicsLevel } from '../physics/weatherLevels';
 import type { Weather } from '../types/game';
 import type { Game } from './game';
+import { beginRecording } from './replayRec';
 
 /** Can this moment be saved? Only a race in progress (countdown or racing) that was set up with save metadata. */
 export function canSave(g: Game): boolean {
@@ -64,4 +65,5 @@ export function restoreGame(g: Game, snap: GameSnapshot): void {
   g.views.update(0, 0);
   g.syncView(true);
   g.state = 'RACING';
+  beginRecording(g); // a resumed race records from here (its replay starts at the save)
 }
