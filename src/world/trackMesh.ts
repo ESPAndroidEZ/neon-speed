@@ -1,6 +1,8 @@
 import { DoubleSide, Group, Mesh, MeshStandardMaterial, PlaneGeometry } from 'three';
 import { ribbon } from './ribbon';
 import { makeRoadTexture } from './textures';
+import { makeRoadSurface } from './roadMaps';
+import { qualityTier } from '../core/quality';
 import { halfWidthAt, type Track } from './track';
 
 export interface TrackMeshes {
@@ -15,7 +17,10 @@ export interface TrackMeshes {
 export function buildTrackMeshes(tr: Track, groundY = -0.02): TrackMeshes {
   const group = new Group();
   const hw = (i: number): number => halfWidthAt(tr, i);
-  const roadMat = new MeshStandardMaterial({ map: makeRoadTexture(), roughness: 0.4, metalness: 0.3, side: DoubleSide });
+  const surf = makeRoadSurface(), low = qualityTier() === 'low'; // graphics step 3: roughness everywhere, relief from Medium up
+  const roadMat = new MeshStandardMaterial({ map: makeRoadTexture(), roughnessMap: null, normalMap: low ? null : surf.normal, roughness: 0.4, metalness: 0.3, side: DoubleSide });
+  roadMat.normalScale.set(0.3, 0.3);
+  roadMat.userData.wetRough = surf.rough; // world/worldLook puts it on in the rain only (dry neon keeps its colour)
   const road = new Mesh(ribbon(tr, (i) => -hw(i), hw, 0.02), roadMat);
   road.receiveShadow = true;
   group.add(road);

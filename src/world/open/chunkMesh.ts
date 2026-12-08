@@ -5,6 +5,8 @@ import type { ChunkInfo, Footprint, RoadGraph } from '../../types/world';
 import { districtWalls } from './roamLook';
 import type { DistrictId } from '../../types/world';
 import { makeRoadTexture } from '../textures';
+import { makeRoadSurface } from '../roadMaps';
+import { qualityTier } from '../../core/quality';
 import { makeSignAtlas } from '../city/signs';
 import { chunkGeo, type ChunkGeo, type Geo } from './chunkGeo';
 import type { ChunkJob } from './streamer';
@@ -34,7 +36,8 @@ function poolTexture(): CanvasTexture {
 /** Built once per free-roam session; `dispose` frees the textures. Canvas textures need a DOM (the browser). */
 export function roamMaterials(): RoamMaterials & { dispose(): void } {
   const dw = districtWalls();
-  const road = wrap(makeRoadTexture());
+  const road = wrap(makeRoadTexture()), rs = makeRoadSurface(); // same surface maps as the race road (graphics step 3)
+  wrap(rs.rough); wrap(rs.normal);
   const pool = poolTexture();
   const atlas = makeSignAtlas();
   const lamps = {} as Record<DistrictId, MeshBasicMaterial>;
@@ -43,20 +46,21 @@ export function roamMaterials(): RoamMaterials & { dispose(): void } {
   const m = {
     ground: new MeshStandardMaterial({ color: new Color(0x262e2c), roughness: 0.95 }),
     water: new MeshStandardMaterial({ color: new Color(0x061424), roughness: 0.12, metalness: 0.4 }),
-    road: new MeshStandardMaterial({ map: road, roughness: 0.85 }),
+    road: new MeshStandardMaterial({ map: road, roughnessMap: null, normalMap: qualityTier() === 'low' ? null : rs.normal, roughness: 0.85 }),
     walk: new MeshStandardMaterial({ color: new Color(0x5d6066), roughness: 0.9 }),
     walls: dw.walls,
     roofs: new MeshStandardMaterial({ color: new Color(0x202226), roughness: 0.9, vertexColors: true }), // vertex colour: side faces darker (SIDE_SHADE)
     lamps,
     signs: new MeshBasicMaterial({ map: atlas, color: new Color(1.15, 1.15, 1.15) }), // same glow as the race maps' shop signs
   };
+  m.road.userData.wetRough = rs.rough; // world/open/roamLook puts it on in the rain only
   return {
     ...m,
     dispose: () => {
       for (const mat of [m.ground, m.water, m.road, m.walk, m.roofs]) mat.dispose();
       dw.dispose();
       for (const l of Object.values(lamps)) l.dispose();
-      road.dispose();
+      road.dispose(); rs.rough.dispose(); rs.normal.dispose();
       pool.dispose();
       m.signs.dispose();
       atlas.dispose();

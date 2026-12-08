@@ -22,6 +22,7 @@ export function applyWorldLook(t: LookTargets, p: WeatherProfile): void {
   const wet = p.name === 'RAIN';
   const snow = p.name === 'SNOW';
   t.roadMat.roughness = p.roadRoughness * LOOK_CONFIG.road.roughnessScale;
+  t.roadMat.roughnessMap = wet ? ((t.roadMat.userData.wetRough as Texture | undefined) ?? null) : null; // rain: polished tracks and oil shine (world/roadMaps); dry: the tuned even gloss
   t.roadMat.metalness = wet ? LOOK_CONFIG.road.metalnessWet : snow ? LOOK_CONFIG.road.metalnessSnow : LOOK_CONFIG.road.metalnessDry;
   t.roadMat.envMap = t.env;
   t.roadMat.envMapIntensity = wet ? LOOK_CONFIG.road.envWet : snow ? LOOK_CONFIG.road.envSnow : LOOK_CONFIG.road.envDry;

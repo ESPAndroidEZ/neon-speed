@@ -523,7 +523,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 ## src/world/open
 - chunkGeo.ts (147) Share of buildings with a shop sign on the front, per district (the Strip is wall-to-wa... | fn chunkGeo; const triangles; iface Geo, ChunkGeo
 - chunkIndex.ts (37) Streaming cell size (m): the 6144 m world is 48 x 48 chunks. | fn chunkIndex; const CHUNK, chunkCount, cellOf, chunkKey
-- chunkMesh.ts (120) One shared material per chunk part (walls: one per district; a chunk uses its own): dra... | fn roamMaterials, chunkJob, disposeChunk; const SIDE_SHADE; iface RoamMaterials
+- chunkMesh.ts (124) One shared material per chunk part (walls: one per district; a chunk uses its own): dra... | fn roamMaterials, chunkJob, disposeChunk; const SIDE_SHADE; iface RoamMaterials
 - footprints.ts (87) Free space between the sidewalk and a building front (m). | fn cornerOf, overlaps, generateFootprints
 - furnitureGeo.ts (55) Street furniture as plain boxes appended to a chunk's ROOFS arrays (the dark material t... | fn furnitureGeo
 - groundCarve.ts (57) Ground height with the roads laid in (W5.7 fix: on the hills the 16 m ground grid bulge... | fn groundAt
@@ -532,7 +532,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - pedView.ts (44) Pedestrians as one instanced mesh (one draw call): a simple figure (body, head) with a ... | class PedView
 - pinView.ts (62) Story places as rings on the street with a light beam over the one that is next: all ri... | fn pinView; iface PinView
 - policeView.ts (44) The police cars: a dark body, a white door stripe and a light bar that flashes red and ... | fn policeView; iface PoliceView
-- roamLook.ts (73) Facade per district (docs/art-direction.md: downtown glass towers, old town brick, harb... | fn districtWalls, weatherSurfaces, districtFog
+- roamLook.ts (76) Facade per district (docs/art-direction.md: downtown glass towers, old town brick, harb... | fn districtWalls, weatherSurfaces, districtFog
 - roofKit.ts (90) Roof clutter for Neon Harbor buildings (task 063, built by Claude): AC units, water tan... | fn roofDetails
 - slitFill.ts (86) Slits a car fits into (m): narrower ones already stop the car's box; wider ones read as... | fn slitFiller, fillSlits; const SLIT
 - streamer.ts (90) Time-sliced chunk streaming (pure: no three, no DOM). Chunks within `live` cells of the... | class Streamer; iface ChunkJob
@@ -565,6 +565,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - redHandWall.ts (34) The Red Hand Wall at the finish line: a painted wall panel on the street, with one red ... | class RedHandWall
 - ribbon.ts (65) A lateral offset from the centre line: constant, or per sample (left of travel = positi... | fn lateralPoint, ribbon, wallStrip; type Off, Keep
 - rims.ts (45) Rim designs. A builder returns the face parts of one wheel (spokes, lips, bolts) in whe... | const RIM_DESIGNS, RIM_IDS, centreCap; type RimBuilder
+- roadMaps.ts (69) Surface maps for the asphalt of world/textures makeRoadTexture (graphics step 3, 2026-1... | fn makeRoadSurface
 - roadMirror.ts (38) Planar mirror under the road for real wet-street reflections. Expensive (renders the sc... | class RoadMirror
 ## src/world/roads
 - generate.ts (102) District of a lattice node: the first land quadrant around it (nodes sit on district ce... | fn generateRoads, reachable
@@ -582,7 +583,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - surfaceVisuals.ts (64) Visible side of the surface hazards: puddles (rain), snow banks and ice sheets (snow). ... | class SurfaceVisuals
 - textures.ts (148) Worn city asphalt: grain, patched repairs, cracks, oil stains and faded tyre lines. No ... | fn makeRoadTexture, makeWindowTexture, makePoolTexture, makeShadowTexture, makeNeonWindowTexture, flakeTexture
 - track.ts (117) Pure track data (no three). Samples are evenly spaced along the closed centre line. | fn createTrackFromPath, curvatureAt; const halfWidthAt, firstOfZone; iface Track, ElevationPoint, TrackOptions
-- trackMesh.ts (39) Sidewalk strips (snow tints them). | fn buildTrackMeshes; iface TrackMeshes
+- trackMesh.ts (44) Sidewalk strips (snow tints them). | fn buildTrackMeshes; iface TrackMeshes
 - trackQuery.ts (42) Where a world point sits relative to the track. Reused; never allocate per query. | fn locate; const createHit; iface TrackHit
 - trackValidate.ts (91) Closest allowed ratio of corner radius to half the road width (plus a fixed margin of 2... | fn validateTrack; iface TrackRules, Problem
 - tunnelBridge.ts (92) Indices of the first and last sample of a zone's main run (null if absent). | fn zoneRun, buildTunnel, buildBridge
@@ -593,6 +594,6 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - weatherFx.ts (153) Per display frame. `speed` = car speed (m/s) for wind lines. | fn createWeatherFx; const RAIN_BOX, SNOW_BOX, RAIN_N, SNOW_N; iface WeatherFx
 - windLines.ts (65) White wind lines racing past the camera at high speed. Laid out along the camera's (cut... | class WindLines
 - world.ts (172) Parked cars as collision circles; hand to every TrackContact. | fn buildWorld; iface World
-- worldLook.ts (39) Pushes a WeatherProfile into the world's materials: wet = glossy and reflective, snow =... | fn applyWorldLook; iface LookTargets
+- worldLook.ts (40) Pushes a WeatherProfile into the world's materials: wet = glossy and reflective, snow =... | fn applyWorldLook; iface LookTargets
 - worldParts.ts (75) Everything a theme contributes to a map; the optional parts are what only some themes h... | fn buildParts; iface Parts
 - yard.ts (41) Container walls: stacks one to four high flush against both walls of every yard lane, s... | fn buildYard

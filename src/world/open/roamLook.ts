@@ -1,3 +1,4 @@
+import type { Texture } from 'three';
 import { Color, FogExp2, MeshStandardMaterial, RepeatWrapping, type Scene } from 'three';
 import type { DistrictId } from '../../types/world';
 import type { Weather } from '../../types/game';
@@ -45,6 +46,8 @@ const SNOW = { ground: 0xc9d0da, walk: 0xaab1bc, roofs: 0xd2d8e0 };
 export function weatherSurfaces(m: Surfaces, w: Weather): void {
   const wet = w === 'RAIN', snow = w === 'SNOW';
   m.road.roughness = wet ? 0.28 : snow ? 0.75 : 0.85;
+  m.road.roughnessMap = wet ? ((m.road.userData.wetRough as Texture | undefined) ?? null) : null; // rain only (world/roadMaps)
+  m.road.needsUpdate = true;
   m.road.metalness = wet ? 0.25 : 0;
   m.road.color.setHex(snow ? 0xc4c9d2 : 0xffffff);
   m.walk.roughness = wet ? 0.45 : 0.9;
