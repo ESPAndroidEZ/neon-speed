@@ -22,6 +22,10 @@ export function langCorner(): HTMLElement {
   const row = langRow(undefined, false);
   row.classList.add('rb-lang');
   row.style.cssText = 'position:fixed;left:max(14px,env(safe-area-inset-left),2.5cqw);top:max(8px,env(safe-area-inset-top),1.2cqh);z-index:32;gap:6px;margin:0';
-  row.querySelectorAll('button').forEach((b) => { b.style.minWidth = '44px'; b.style.minHeight = '44px'; b.style.padding = '4px 12px'; b.style.fontSize = '13px'; }); // 44 px targets (audit 2026-12-08)
+  row.querySelectorAll('button').forEach((b) => { // 44 px targets (audit 2026-12-08); narrow phones show EN / ES (polishCss) so the corner clears the LV / $ chips
+    b.style.minWidth = '44px'; b.style.minHeight = '44px'; b.style.padding = '4px 12px'; b.style.fontSize = '13px';
+    b.setAttribute('aria-label', b.textContent ?? '');
+    b.innerHTML = `<span class="lf">${b.textContent}</span><span class="ls">${b.lang.toUpperCase()}</span>`;
+  });
   return row;
 }

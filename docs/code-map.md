@@ -106,7 +106,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - styleCombo.ts (79) What the combo saves (part of the reward snapshot). | class StyleCombo; const COMBO; iface ComboData
 - tipBag.ts (36) Shuffled bag: every item comes out once before any repeats, and the first item of a new... | class TipBag
 - tokens.ts (69) A neon token floats above the street (x, z, y metres above the ground). | fn placeTokens; class TokenWatch; const CORE_DISTRICTS, TOKEN_R, TOKEN_REWARDS, TOKEN_COUNT; iface Token
-- viewRotation.ts (35) Forced landscape (owner 2026-12-08: "like a real game, horizontal"): when a phone shows... | fn viewXY; const VIEW, viewW, viewH, effectiveAngle, ROT_CSS
+- viewRotation.ts (31) Forced landscape (owner 2026-12-08: "like a real game, horizontal"): when a phone shows... | fn viewXY; const VIEW, viewW, viewH, effectiveAngle, ROT_CSS
 - viewport.ts (47) Keeps the game sized to the REAL visible viewport: ResizeObserver on the container, vis... | fn watchViewport; const isPortrait
 - wakeLock.ts (50) Screen wake lock while a race runs, so the phone does not dim mid-race. `set(true)` req... | class WakeLock
 ## src/data
@@ -389,7 +389,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - controlSettings.ts (103) Remappable keyboard keys; their rows show on devices with a keyboard. | fn controlRows; iface ControlRowsDeps
 - controlsOnboard.ts (108) "Hold the phone in your normal driving position, tap to calibrate." Resolves when done ... | fn calibrate, enableTilt, chooseControls, controlsTutorial
 - cornerGuide.ts (101) Corner guide: the next corner's direction and severity (HAIRPIN / SHARP, or FAST when y... | class CornerGuide
-- crewMenu.ts (64) Characters whose relationship value is shown once Chapter 2 starts. | fn buildCrewMenu
+- crewMenu.ts (66) Characters whose relationship value is shown once Chapter 2 starts. | fn buildCrewMenu
 - dailyButton.ts (16) Main-menu button for today's challenge: shows the map and weather, starts that free race. | fn dailyButton
 - dialogue.ts (187) Speaker card with a portrait (mood changes the face), typewriter text, click / Enter / ... | class DialogueBox; const DIALOGUE
 - driftHud.ts (84) Labels for one big banked drift (our own words), lowest first: points needed, string ke... | fn driftLabel; class DriftHud; const DRIFT_LABELS
@@ -398,12 +398,13 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
 - eventsMenu.ts (64) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
 - feedback.ts (127) Small, non-identifying device facts that help with bug reports (only sent if the player... | fn openSupport
+- fitCss.ts (44) UI round 2026-12-09 (every screen on every display): shared rules that fix collisions, ... | const FIT_CSS
 - freeDriveButton.ts (10) main wires Free Drive here once it is installed (the menu is built before). | const setFreeDrive, freeDriveButton
 - fullscreenButton.ts (75) One-time "Add to Home Screen" card for iPhone Safari (no Fullscreen API there). `force`... | fn showHomescreenHint, fullscreenButton
-- gapTags.ts (52) Under lap / position: the rival just ahead (red, how far you are behind) and just behin... | fn attachGapTags
-- garage.ts (202) Show this car as the backdrop (rebuilds the 3D car). | fn buildGarage; iface GarageDeps
+- gapTags.ts (53) Under lap / position: the rival just ahead (red, how far you are behind) and just behin... | fn attachGapTags
+- garage.ts (203) Show this car as the backdrop (rebuilds the 3D car). | fn buildGarage; iface GarageDeps
 - garageConfig.ts (31) Menu / garage camera framing. Plain data plus one helper: no imports. | const GARAGE_CONFIG, garageLayout; type GarageLayout
-- garageLook.ts (124) Translated display name of a vinyl, rim, part or glow id. | fn lookRows
+- garageLook.ts (125) Translated display name of a vinyl, rim, part or glow id. | fn lookRows
 - garageParts.ts (27) Small helpers of the garage screen: cached stats, colour hex, bar clamp and the hold-to... | fn soundTest; const statsOf, hex, clamp01
 - gauge.ts (135) Large tacho and speed gauge: a 270-degree arc with ticks and a redline zone, a gradient... | class ArcGauge
 - glowShop.ts (41) After a purchase: every cash pill on screen shows the new total. | fn glowRows; const paintCash
@@ -412,18 +413,18 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - haptics.ts (22) Short haptic tick: Capacitor Haptics in the app, navigator.vibrate on Android browsers,... | fn buzz
 - heatHud.ts (31) Wanted stars and the busted meter, top left while the police are out. | fn heatHud; iface HeatHud
 - howToPlay.ts (50) "How to play": four short slides (drive, the overpowered handbrake, nitro, modes). Open... | fn showHowTo
-- hud.ts (149) Plain-DOM HUD. Only touches the DOM when a value actually changes. | class Hud
+- hud.ts (150) Plain-DOM HUD. Only touches the DOM when a value actually changes. | class Hud
 - icons.ts (18) Inline SVG icons (stroke = currentColor), so no font glyphs ever show up as boxes. 24x2... | const ICONS
 - installButton.ts (18) "Install app" menu button, or null when there is nothing to offer (already installed, n... | fn installButton
 - keyName.ts (9) Key name in the player's language (Space and Shift are translated; the rest is the same... | fn niceKey
 - keyRemap.ts (62) Settings rows for the keyboard: one button per driving action showing its key. Press it... | fn keyRows
-- langRow.ts (27) Language chooser row (one button per language, named in its own language). `after` runs... | fn langRow, langCorner
-- layoutEditor.ts (51) "Edit buttons" screen for phones: the real touch buttons stay on screen and can be drag... | fn openLayoutEditor
+- langRow.ts (31) Language chooser row (one button per language, named in its own language). `after` runs... | fn langRow, langCorner
+- layoutEditor.ts (48) "Edit buttons" screen for phones: the real touch buttons stay on screen and can be drag... | fn openLayoutEditor
 - loadingCard.ts (24) Short loading card with a lore tip while a race is being set up. Also masks the car mod... | class LoadingCard
 - loadoutList.ts (30) | fn buildLoadoutList
-- menu.ts (198) Screen and phone-control rows for Settings (ui/controlSettings). | class Menu; iface MenuDeps
+- menu.ts (199) Screen and phone-control rows for Settings (ui/controlSettings). | class Menu; iface MenuDeps
 - menuCss.ts (93) Base menu styles (docs/ui-style.md): dark glass panels, cyan hairlines, magenta for the... | const MENU_CSS
-- minimap.ts (139) A 2d context or throw; returning a non-null type so it is usable inside closures. | fn createMinimap; iface Minimap
+- minimap.ts (140) A 2d context or throw; returning a non-null type so it is usable inside closures. | fn createMinimap; iface Minimap
 - missionCard.ts (42) Mission card (menu style): an offer with Go (button or G key), then the clock and dista... | fn missionCard; iface MissionCard
 - noSelect.ts (7) Long-press on a phone must never select text, open a context menu or the image/link cal... | fn installNoSelect
 - nowPlaying.ts (34) The tiny "Now playing: <song>" line (Settings > Advanced > Sound, on by default). The m... | fn setNowPlaying
@@ -432,9 +433,9 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - pauseMenu.ts (108) Extra buttons under the list (full screen, recalibrate tilt); nulls are skipped. | class PauseMenu; iface PauseHandlers
 - phoneCss.ts (19) Phone fixes from the UI audit (docs/ui-story.md): short landscape screens get a narrow ... | const PHONE_CSS
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource
-- photoMode.ts (92) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
+- photoMode.ts (94) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
 - playerCode.ts (30) Settings rows for server saving: the player code (copy it, or type another to load that... | fn playerCodeRows
-- polishCss.ts (44) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
+- polishCss.ts (45) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - replayBar.ts (120) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
@@ -461,7 +462,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - subtitles.ts (94) Optional browser text-to-speech for DJ Switch. Silent when unsupported or turned off. | class Voice, Subtitles; const SUBTITLES; iface Caption
 - textScale.ts (55) Menu text size (accessibility). Scales menu screens only, never the race HUD. Own local... | fn parseTextSize, getTextSize, setTextSize, loadTextSize; const TEXT_SIZE_KEY, TEXT_SIZES, TEXT_ZOOM; type TextSize
 - textSizeRow.ts (20) Settings row: menu text size (normal, large, larger). | fn textSizeRow
-- theme.ts (32) Design tokens of docs/ui-style.md as CSS custom properties. Injected once by `injectCss... | const THEME_CSS
+- theme.ts (35) Design tokens of docs/ui-style.md as CSS custom properties. Injected once by `injectCss... | const THEME_CSS
 - titleCards.ts (71) Full-screen "Previously in Kestrel Bay" cards. Click, Enter, Space or Esc skips; each c... | class TitleCards
 - toggleRow.ts (16) A checkbox row for a yes/no setting in the save: the label, the box, saved at once. | fn toggleRow
 - touchButton.ts (69) Shared look of the phone controls. Hit areas reach `--hit` beyond the visible shape (::... | fn holdButton, place; const TOUCH_CSS
@@ -471,7 +472,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - trackTop.ts (34) Board shown on a map card: clear weather, the selected car's tier. Null for drift maps ... | fn trackBoardKey, topLine, fillTrackTops
 - tuneMenu.ts (128) Marks an unchanged stat in the upgrade preview so its segment can be dropped in any lan... | fn buildTuneMenu
 - tuneTip.ts (12) One line for the results screen after a lost race: an upgrade the player can buy now an... | fn tuneTip
-- uiKit.ts (47) Marks a main-menu button as a featured mode (cyan, one step below the magenta primary). | fn injectCss, wordmark, h, button, toast; const feat, money, lapText
+- uiKit.ts (52) Marks a main-menu button as a featured mode (cyan, one step below the magenta primary). | fn injectCss, wordmark, h, button, toast; const feat, money, lapText, keyless
 - uiSizes.ts (14) Scale for the S / M / L size settings (subtitle box, minimap). | fn applyUiSizes; const SIZE_SCALE
 - unitsRow.ts (18) Settings row: show speeds in km/h or mph. | fn unitsRow
 - versus.ts (92) The versus screen before a race: your portrait, car and stats against the strongest riv... | fn showVersus
@@ -590,7 +591,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - vinylB.ts (95) | const VINYLS_B
 - vinylC.ts (31) Underground-round vinyls (our own designs): a harbour skyline, a two-tone split fade an... | const VINYLS_C
 - vinylLayer.ts (69) Vinyl painters: each paints one pattern onto a transparent `size` x `size` canvas in `c... | fn makeVinylMap; const VINYL_PAINTERS, VINYL_IDS; type VinylPainter
-- wallArt.ts (53) Draw a stylised red hand (palm, thumb and four fingers) centred at (x, y); `s` is the p... | fn drawHandprint, drawWall
+- wallArt.ts (58) Draw a stylised red hand (palm, thumb and four fingers) centred at (x, y); `s` is the p... | fn drawHandprint, drawWall
 - weatherFx.ts (153) Per display frame. `speed` = car speed (m/s) for wind lines. | fn createWeatherFx; const RAIN_BOX, SNOW_BOX, RAIN_N, SNOW_N; iface WeatherFx
 - windLines.ts (65) White wind lines racing past the camera at high speed. Laid out along the camera's (cut... | class WindLines
 - world.ts (172) Parked cars as collision circles; hand to every TrackContact. | fn buildWorld; iface World

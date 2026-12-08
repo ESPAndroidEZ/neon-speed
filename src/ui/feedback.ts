@@ -12,7 +12,7 @@ const KINDS = [['idea', 'fb.idea'], ['bug', 'fb.bug'], ['other', 'fb.other']] as
 let lastSent = 0;
 
 const field = (el: HTMLElement): HTMLElement => {
-  el.style.cssText += ';width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #18d8ff55;background:#0b1024;color:#e8f6ff;font:600 15px system-ui,sans-serif;user-select:text;-webkit-user-select:text';
+  el.style.cssText += ';width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #18d8ff55;background:#0b1024;color:#e8f6ff;font:600 15px system-ui,sans-serif;user-select:text;-webkit-user-select:text';
   return el;
 };
 

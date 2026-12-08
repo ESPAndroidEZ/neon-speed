@@ -22,8 +22,7 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
     const err = L.error ? h('div', 'rb-note', t(`on.err.${L.error}` as StringKey, { msg: L.errorText })) : null;
     if (!L.inRoom) {
       const me = o.me();
-      const panel = h('section', 'rb-panel');
-      panel.style.width = 'min(460px,94cqw)';
+      const panel = h('section', 'rb-panel rb-onl'); // name, create, code + join and the how-to in one card (fitCss)
       const name = h('input') as HTMLInputElement;
       name.className = 'rb-input';
       name.maxLength = 16;
@@ -34,7 +33,7 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
       codeIn.placeholder = 'ABCD';
       codeIn.maxLength = 4;
       codeIn.value = code;
-      codeIn.style.cssText = 'text-transform:uppercase;letter-spacing:6px;width:7.5em;text-align:center';
+      codeIn.style.cssText = 'text-transform:uppercase;letter-spacing:6px;width:6.5em;text-align:center';
       codeIn.addEventListener('input', () => { codeIn.value = code = cleanCode(codeIn.value); });
       const player = () => { saveOnlineName(cleanName(name.value)); return { ...o.me(), name: cleanName(name.value) }; };
       const create = button(t('on.create'), () => void L.create(player()), 'hot');
@@ -43,9 +42,10 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
       const row = (label: string, ...els: HTMLElement[]) => { const r = h('div', 'rb-row', `<span class="rb-lbl">${label}</span>`); r.append(...els); return r; };
       panel.append(row(t('on.name'), name), h('div', 'rb-sub', t('on.yourCar', { car: findCar(me.car).name })), create, row(t('on.code'), codeIn, join));
       if (L.busy) panel.append(h('div', 'rb-sub', t('on.connecting')));
+      panel.append(h('div', 'rb-hint', t('on.how')));
       root.append(panel, roomList(L, player)); // open rooms on our lobby server (hidden when it is not reachable)
       if (err) root.append(err);
-      root.append(h('div', 'rb-hint', t('on.how')), button(t('common.back'), onBack));
+      root.append(button(t('common.back'), onBack));
       codeIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') join.click(); });
       return;
     }

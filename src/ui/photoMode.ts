@@ -8,7 +8,9 @@ import { h } from './uiKit';
 
 const CSS = `.rb-ph{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:31;width:min(260px,calc(100cqw - 20px));display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;color:#e8f6ff;font:600 13px system-ui,sans-serif}
 .rb-ph label{display:flex;flex-direction:column;gap:2px}.rb-ph input{accent-color:#ff2a9d;height:28px}.rb-ph .rb-btn{min-width:0;min-height:44px;padding:0 12px}.rb-ph .row{display:flex;gap:6px}.rb-ph .row .rb-btn{flex:1 1 0}
-.rb-ph .on{outline:2px solid #ff2a9d}body.rb-photo .rb-rp{display:none!important}`;
+.rb-ph .on{outline:2px solid var(--cyan);border-color:var(--cyan)}body.rb-photo .rb-rp{display:none!important}
+.rb-ph{max-height:calc(100cqh - 20px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}.rb-ph .row .rb-btn{font-size:11px;letter-spacing:.5px;padding:0 4px;line-height:1.15}
+@container rb (max-height:480px){.rb-ph{width:min(300px,calc(100cqw - 20px));gap:6px;padding:10px}.rb-ph label{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.rb-ph label input{width:58%}}`; // short screens: the panel scrolls, sliders sit beside their labels
 
 /**
  * Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag to turn, wheel / pinch to

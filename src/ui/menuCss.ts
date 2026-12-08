@@ -61,7 +61,7 @@ h2.rb-title::after{content:'';display:block;width:clamp(48px,6cqw,84px);height:3
 .rb-settings .rb-row{justify-content:flex-end;width:100%;min-height:44px;padding:3px 0;gap:8px;border-bottom:1px solid #ffffff0b}
 .rb-settings .rb-row:last-child{border-bottom:0}
 .rb-settings .rb-lbl{flex:1 0 130px;text-align:left;min-width:0;font-size:.88em}
-.rb-settings .rb-row .rb-btn{min-width:0!important;min-height:44px;padding:7px 12px;font-size:11.5px;letter-spacing:1.2px}
+.rb-settings .rb-row .rb-btn{min-width:48px!important;min-height:44px;padding:7px 12px;font-size:11.5px;letter-spacing:1.2px}
 .rb-settings .rb-row input[type=range]{width:min(200px,42cqw)}
 .rb-settings .rb-sub{text-align:left;letter-spacing:1.2px;font-size:11px}
 .rb-settings details summary{min-height:44px;display:flex;align-items:center;color:var(--cyan)}

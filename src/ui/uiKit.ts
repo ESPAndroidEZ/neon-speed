@@ -2,6 +2,7 @@ import { THEME_CSS } from './theme';
 import { MENU_CSS } from './menuCss';
 import { PHONE_CSS } from './phoneCss';
 import { POLISH_CSS } from './polishCss';
+import { FIT_CSS } from './fitCss';
 import { getLang, t } from '../i18n';
 
 let injected = false;
@@ -13,7 +14,7 @@ export function injectCss(): void {
   if (injected) return;
   injected = true;
   const s = document.createElement('style');
-  s.textContent = THEME_CSS + MENU_CSS + PHONE_CSS + POLISH_CSS;
+  s.textContent = THEME_CSS + MENU_CSS + PHONE_CSS + POLISH_CSS + FIT_CSS;
   document.head.appendChild(s);
 }
 
@@ -26,6 +27,7 @@ export function h(tag: string, cls = '', html = ''): HTMLElement {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (html) e.innerHTML = html;
+  if (html && /\brb-(sub|hint)\b/.test(cls) && html.replace(/<[^>]*>/g, '').length > 44) e.classList.add('rb-prose'); // a sentence, not a label: sentence case (ui-style)
   return e;
 }
 

@@ -13,7 +13,7 @@ export const TOUCH_CSS = `
 font:900 clamp(11px,1.6cqmin + 4px,15px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#0b1024a6;border:2px solid var(--c);opacity:.86;
 box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 18px color-mix(in srgb,var(--c) 22%,transparent);transition:transform .06s,background .06s}
 .rb-tc .b::before{content:'';position:absolute;inset:calc(var(--hit) * -1);border-radius:inherit}
-.rb-tc .b svg{font-size:22px}.rb-tc .b small{font-size:9px;opacity:.7;margin-top:4px;letter-spacing:.14em}
+.rb-tc .b svg{font-size:22px}.rb-tc .b small{font-size:10.5px;opacity:.8;margin-top:4px;letter-spacing:.12em}
 .rb-tc .b.on{transform:scale(.93);background:color-mix(in srgb,var(--c) 55%,#0b1024);box-shadow:0 0 28px var(--c);opacity:1}
 .rb-tc .sm{width:44px;height:44px;border-radius:12px;--c:#ffffff88;--hit:8px;top:calc(var(--st) + 34px)}
 .rb-tc .round{width:var(--u);height:var(--u);border-radius:50%}

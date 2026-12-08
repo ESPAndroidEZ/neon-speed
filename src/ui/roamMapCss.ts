@@ -8,5 +8,5 @@ export const MAP_CSS = `
 .rb-fmap .rb-key{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-2);align-items:center;font-size:var(--fs-sm);color:var(--text-dim)}
 .rb-fmap .rb-key i{width:14px;height:14px;border-radius:50%;display:block;flex:none}
 @container rb (max-aspect-ratio:1/1){.rb-fmap{flex-direction:column!important}.rb-fmap canvas{width:min(94cqw,56cqh);height:min(94cqw,56cqh)}.rb-fmap .rb-side{width:min(94cqw,420px)}}
-@container rb (max-height:480px){.rb-fmap{gap:var(--sp-3)}.rb-fmap canvas{width:min(100cqw - 230px,88cqh);height:min(100cqw - 230px,88cqh)}.rb-fmap .rb-side{width:200px}.rb-fmap .rb-key{grid-template-columns:auto 1fr auto 1fr;gap:3px 5px;font-size:10px;line-height:1.1}.rb-fmap .rb-key i{width:13px;height:13px}.rb-fmap .rb-side .rb-sub{display:none}}
+@container rb (max-height:480px){.rb-fmap{gap:var(--sp-3)}.rb-fmap canvas{width:min(100cqw - 330px,88cqh);height:min(100cqw - 330px,88cqh)}.rb-fmap .rb-side{width:min(290px,100cqw - 88cqh - 40px)}.rb-fmap .rb-key{grid-template-columns:auto 1fr auto 1fr;gap:4px 6px;font-size:11.5px;line-height:1.15}.rb-fmap .rb-key i{width:13px;height:13px}.rb-fmap .rb-side .rb-sub{display:none}}
 `;

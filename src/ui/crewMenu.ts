@@ -10,6 +10,7 @@ import { showHowTo } from './howToPlay';
 import { openSupport } from './feedback';
 import { CUTSCENES, cutsceneFlag } from '../data/cutsceneAll';
 import { getCutscenePlayer } from '../game/cutscene';
+import { viewW } from '../core/viewRotation';
 
 const hex = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
 /** Characters whose relationship value is shown once Chapter 2 starts. */
@@ -32,10 +33,11 @@ export function buildCrewMenu(store: SaveStore, onBack: () => void): HTMLElement
   root.append(h('h2', 'rb-title', t('crew.title')));
   const career = store.data.career;
   const wall = document.createElement('canvas');
-  wall.width = 960;
-  wall.height = 300;
+  const narrow = viewW() < 620; // phones in portrait: two rows of prints with names big enough to read
+  wall.width = narrow ? 600 : 960;
+  wall.height = narrow ? 420 : 300;
   wall.style.cssText = 'width:min(900px,94cqw);border-radius:8px;border:1px solid #d4141c88;box-shadow:0 0 24px #d4141c44';
-  drawWall(wall, career.completed.length);
+  drawWall(wall, career.completed.length, tx('Every street remembers who bled for it.').replace(/\.$/, '').toUpperCase(), (s) => tx(s));
   root.append(h('div', 'rb-sub', t('crew.wall')), wall);
   const grid = h('div', 'rb-row');
   grid.style.alignItems = 'stretch';
