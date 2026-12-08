@@ -1,6 +1,6 @@
 # Neon Speed: owner's guide
 
-Last updated: 2026-11-25 (Underground round stages 1-4 and the NFS round are DEPLOYED to notcarlos.mosidealus.nl, version a0cdce8, with the open-world block).
+Last updated: 2026-12-08 (deployed up to 1eeadce; the Fable UI round fc719b8 is merged and deploys after its brightness check; you are on a long break).
 
 For Carlos. Plain language, no code reading needed. Updated at every checkpoint (last: 2026-11-20, after W2 lap boards, W3 lobby and Free Drive W5.1-W5.4: city, looks, traffic, maps, speed cameras). The technical version for Claude and Qwen is `docs/skills.md`; the list of changes by date is `docs/changelog.md`.
 
@@ -23,6 +23,8 @@ A 3D arcade street racer that runs in the browser (phone and PC), English and Sp
 - **Neon Harbor details (new, live since 2026-11-21):** roof clutter, sidewalk furniture, 8 more shop signs, five kinds of traffic (incl. yellow taxis), and a street + district line above the minimap.
 - **City races in Free Drive (new, live since 2026-11-21):** gold rings on the street, one per district (6). Stop in one and a card offers "Street race: Downtown Loop · 2 laps · 1.5 km · 3 rivals"; press Race (or Enter). The race uses a map drawn from the city's own streets (a loop found by the GPS), pays like a free race (once), keeps your best time, and "Back to Free Drive" puts you back at the ring. City races do not go to the online lap boards.
 - **Feedback and support:** players can send you a message from Crew > Feedback & support, and a "Support the game" tab shows your IBAN (voluntary).
+
+- **New in December (2026-12-07/08):** replays (Watch replay, Highlights, Save clip, Photo mode, send your race with feedback), a compact 3 km Free Drive city marked (beta), always-landscape on phones with a full-screen lock, fewer stutters, a rebuilt Drift Ring, a graphics pass (less glare, wet road, lamp light, gunmetal rims, softer neon) and a UI round for every screen size (done by Claude Fable). Before/after gallery: https://claude.ai/artifact/UMM6Hvd4rq8156qi4Vq5zE (private until you share it).
 
 ## 2. How it fits together
 ```
@@ -98,6 +100,8 @@ Run these in the Claude prompt with `!` in front, or in a WSL terminal. For anyt
 
 - Free Drive still open: lamp posts and street furniture can be driven through; some narrow gaps between downtown blocks are drivable; the Harbour is the slowest district to draw.
 - Open-world block (collisions, traffic model, camera arm, in-city outrun): measured with labs and one headless browser run; nobody has driven it by hand yet, and the rival's pace on hill roads and in rain is untested.
+
+- December work not yet checked on a real phone: replays/clips/photo mode, the landscape lock and black-flash fix, the stutter fixes (measured only with software rendering), the new road surface and lighting, the compact city's feel, and the Fable UI round (only 3 sizes fully re-photographed, Spanish only on settings).
 
 ## 7. How the documentation works (so it stays true)
 | File | Who reads it | What it holds |

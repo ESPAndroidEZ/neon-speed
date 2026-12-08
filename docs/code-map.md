@@ -398,7 +398,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - dynoGraph.ts (44) Draws a dyno chart: torque (cyan) and power (magenta) against rpm, with grid, axes, pea... | fn drawDyno
 - eventsMenu.ts (64) What the street-events screen needs (wired by game/freeDriveSetup once Free Drive is in... | fn openEvents; const setEvents, eventsButton; iface EventsDeps
 - feedback.ts (127) Small, non-identifying device facts that help with bug reports (only sent if the player... | fn openSupport
-- fitCss.ts (44) UI round 2026-12-09 (every screen on every display): shared rules that fix collisions, ... | const FIT_CSS
+- fitCss.ts (57) UI round 2026-12-09 (every screen on every display): shared rules that fix collisions, ... | const FIT_CSS
 - freeDriveButton.ts (10) main wires Free Drive here once it is installed (the menu is built before). | const setFreeDrive, freeDriveButton
 - fullscreenButton.ts (75) One-time "Add to Home Screen" card for iPhone Safari (no Fullscreen API there). `force`... | fn showHomescreenHint, fullscreenButton
 - gapTags.ts (53) Under lap / position: the rival just ahead (red, how far you are behind) and just behin... | fn attachGapTags
@@ -435,7 +435,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource
 - photoMode.ts (94) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
 - playerCode.ts (30) Settings rows for server saving: the player code (copy it, or type another to load that... | fn playerCodeRows
-- polishCss.ts (45) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
+- polishCss.ts (46) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
 - replayBar.ts (120) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay

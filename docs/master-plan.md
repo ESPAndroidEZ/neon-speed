@@ -1,6 +1,6 @@
 # Master plan (living file)
 
-The single list of big jobs. The prompt `docs/prompts/everything.md` points here: a new session reads this file and continues with the first item that is not DONE. Update the status of every item at every checkpoint (the checkpoint skill does it). Last updated: 2026-11-25 (U round: docs/underground-plan.md, U1-U4 DONE, real-phone playtest open; before that: all of W5 DONE except missions/jumps (owner input); deployed 2a6611b, lap-board tables applied, lobby installed; waiting: administrator /ws/, owner FEEDBACK_EMAIL, phone test W1.6, live board write test); W5.7 bench + QA done, deploy waits for the owner).
+The single list of big jobs. The prompt `docs/prompts/everything.md` points here: a new session reads this file and continues with the first item that is not DONE. Update the status of every item at every checkpoint (the checkpoint skill does it). Last updated: 2026-12-08 (gap plan blocks 0-2 DONE: outrun, Free Drive quick wins, compact city; replay block DONE; graphics steps 1-5 DONE, 6+ TODO; Fable UI round merged; owner on a long break).
 
 Status values: TODO, DOING, BLOCKED (waiting for the owner or the server administrator), DONE (verified, with the evidence in the changelog).
 

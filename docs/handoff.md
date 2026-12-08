@@ -6,13 +6,9 @@ Baton: claude
 Updated: 2026-11-25 (Underground round stages 1-4 built, tested and DEPLOYED as 15f70a3 to notcarlos.mosidealus.nl; live check: phones start races, 1366/1920 race start and service-worker activation time out under software rendering, .wav served as application/octet-stream by the managed nginx).
 
 ## Next
-- DEPLOYED 1eeadce on 2026-12-08 (live-check phones PASS). Open: gallery page (after-shots rendering), facade variety, sky, LOW glow, garage stage, online screen layout, drift-ring lap board reset (owner yes).
-- DEPLOYED a45e64b on 2026-12-08 (viewport ALL PASS; live-check phones PASS; known: 1366/1920 race start + SW activation time out under SwiftShader, .wav octet-stream). Queue: graphics steps 3-10, menu batch 2 rest (sticky Back + scroll cue, online screen, settings rows on narrow phones), Block 2 compact city, gallery page, drift-ring lap board reset (owner yes needed).
-- DEPLOYED c334fbb on 2026-12-08 (schema feedback_replay applied; live-check phones PASS; known: .wav octet-stream from managed nginx, 1366/1920 race start timeout under SwiftShader). viewport-check ALL PASS. Queue: graphics steps 3-10, menu batch 2, Block 2 compact city (2x2 km default; resetting old Free Drive finds needs the owner's explicit yes), gallery page.
-0. GAP PLAN (owner OK 2026-12-07, NFS = inspiration only, own names/numbers): Block 0 free-form outrun DONE; Block 1 quick wins (event colours, minimap edge icons, city near-miss + traffic-hit combo wipe, drift multiplier/labels, Street-style camera, solid furniture + block gaps, traffic amount + police setting); Block 2 compact ~1.5 km Neon Harbor (same engine); Block 3 daily goals, hidden shops, nitro meter, results podium. Research: docs/nfsu2-mechanics.md.
-1. Real-phone playtest of the Underground round (Street style, challengers, shops, REP areas, city sprint/drift/drag, Street events, paint shop) and tune drift targets / REP levels from it. DEPLOYED as a0cdce8 on 2026-11-25 (incl. the open-world block).
-2. Open QA: live-check 1366/1920 race start + service worker activation time out (software rendering?), .wav served as octet-stream by managed nginx (admin request), sprint minimap shows the whole loop, garage look panel still cramped on phones, earlier items (duels button, Snow card %, fly-by under loading card, cop/Day look).
-3. Not built: outrun lead-by-distance rule, per-kind ring colours, jumps, map variants, district radio, results podium, daily goals; owner items in docs/inbox/2026-11-21-owner-playtest.md.
+1. Owner on a long break (2026-12-08). On return: the HOOK, not new systems (short sessions, visible next goal after every race, friends' ghosts/boards); ask before self-assigning big features. Real players already tested and liked it.
+2. Deploy fc719b8 (Fable UI round, merged) once `npm run visual` passes on it (owner approved); then real-phone check of the owner's 3-line list in changelog 2026-12-09.
+3. Open graphics: facade variety / interiors, sky, LOW glow sprites, garage stage; drift-ring lap board reset (owner yes); .wav MIME (admin request).
 
 ## Done
 2026-12-08 Graphics gallery published (private to the owner): https://claude.ai/artifact/UMM6Hvd4rq8156qi4Vq5zE (15 spots x High/Low, before = logs/gfx/before, after = logs/gfx/after; Free Drive 'after' shots are the compact city). Fable (xhigh effort) is on menus + GUI in a worktree branch, to be reviewed and merged.
@@ -235,3 +231,4 @@ Round 3 additions: procedural cars got smoothed silhouettes (Chaikin-rounded pro
 - 2026-11-25 Claude: end-of-session checkpoint; build + 1880 tests green; Next rewritten.
 - 2026-11-25 Claude: open-world block (contact, traffic IDM, camera arm, off-road, in-city outrun); build + tests green; not deployed.
 - 2026-11-25 Claude: open-world block + playtest fixes deployed (a0cdce8); live-check phones PASS, 1366/1920 race start time out as before.
+- 2026-12-08 Claude: replays, Free Drive block 1 + compact city, landscape lock, stutter fixes, graphics 1-5 + gallery, Drift Ring rebuilt, Fable UI round merged; deployed up to 1eeadce; checkpoint.
