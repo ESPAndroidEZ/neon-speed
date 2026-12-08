@@ -45,3 +45,6 @@ export function toast(text: string, ms = 3500): void {
   document.body.appendChild(t);
   window.setTimeout(() => t.remove(), ms);
 }
+
+/** Touch screens have no keyboard: drop a trailing key hint such as " (Esc)" or " (M)" from a label there. */
+export const keyless = (s: string): string => (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? s.replace(/\s*\((?:Esc|Enter|Intro|M|R)\)$/, '') : s);

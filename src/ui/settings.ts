@@ -7,7 +7,7 @@ import { LEVELS, type PhysicsLevel } from '../physics/weatherLevels';
 import type { Voice } from './dialogue';
 import { drivingRows } from './drivingSettings';
 import { graphicsRows } from './graphicsSettings';
-import { button, h } from './uiKit';
+import { button, h, keyless } from './uiKit';
 import { CARS } from '../data/cars';
 import { t } from '../i18n';
 import { langRow } from './langRow';
@@ -91,7 +91,7 @@ export function buildSettings(d: SettingsDeps): HTMLElement {
   const sfxVol = slider(t('set.effects'), 'sfxVolume');
   const musVol = slider(t('set.music'), 'musicVolume');
 
-  const mute = h('label', 'rb-row', `<span class="rb-lbl">${t('set.mute')}</span>`);
+  const mute = h('label', 'rb-row', `<span class="rb-lbl">${keyless(t('set.mute'))}</span>`);
   const box = h('input') as HTMLInputElement;
   box.type = 'checkbox';
   box.checked = s.muted;

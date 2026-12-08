@@ -122,7 +122,7 @@ export class Menu {
     const el = h('div', 'rb-layer rb-hero');
     el.style.justifyContent = 'flex-end';
     el.style.paddingBottom = 'max(6vh,env(safe-area-inset-bottom))';
-    el.append(wordmark(), h('div', 'rb-sub', t('menu.chapter')), button(t('menu.press'), () => this.main(), 'hot'));
+    el.append(wordmark(), h('div', 'rb-sub', t('menu.chapter')), button(t(isPhone() ? 'menu.tap' : 'menu.press'), () => this.main(), 'hot'));
     if (!isPhone()) el.append(h('div', 'rb-hint', t('menu.keys')));
     el.append(langRow(undefined, false)); // first-run language choice (also in Settings)
     this.mount(el, 'title', 'main', () => this.title());

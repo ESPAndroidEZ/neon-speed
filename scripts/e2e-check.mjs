@@ -38,7 +38,7 @@ if (ONLY.includes('menu')) {
       try {
         await page.goto(`${BASE}?probe`, { waitUntil: 'load' });
         await page.waitForTimeout(1500);
-        await clickText(page, 'Press Enter');
+        await clickText(page, /Press Enter|Tap to start/);
         await clickText(page, 'Free Race');
         await page.locator('.rb-layer .rb-card, .rb-layer canvas').first().click({ timeout: 8000 });
         await page.waitForTimeout(400);

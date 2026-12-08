@@ -1,6 +1,6 @@
 import type { SaveSlots, SlotId } from '../core/gameSave';
 import { slotList } from './saveUi';
-import { button, h, injectCss } from './uiKit';
+import { button, h, injectCss, keyless } from './uiKit';
 import { onLangChange, t } from '../i18n';
 
 export interface PauseHandlers {
@@ -47,7 +47,7 @@ export class PauseMenu {
     el.append(h('h2', 'rb-title', t('pause.title')));
     if (this.status) el.append(h('div', 'rb-sub', this.status));
     el.append(
-      button(t('pause.resume'), () => this.hnd.onResume(), 'hot'),
+      button(keyless(t('pause.resume')), () => this.hnd.onResume(), 'hot'),
       button(t('pause.restart'), () => this.hnd.onRestart()),
       button(t('pause.save'), () => this.picker()),
       ...(this.hnd.settings ? [button(t('menu.settings'), () => this.openSettings())] : []),
