@@ -1,5 +1,5 @@
 import { LOOK_CONFIG } from '../render/lookConfig';
-import { DirectionalLight, HemisphereLight, type Group, type Scene, type Texture, type WebGLRenderer } from 'three';
+import { Color, DirectionalLight, HemisphereLight, type Group, type Scene, type Texture, type WebGLRenderer } from 'three';
 import { qualityNow } from '../core/quality';
 import { findTrackDef, buildTrack, type TrackDef } from '../data/tracks';
 import type { ObstacleField } from '../physics/obstacles';
@@ -63,7 +63,7 @@ function build(scene: Scene, env: Texture, def: TrackDef): Built {
   sky.setLook(look, pal);
   let clock = 0;
   // coloured rim lights from the district palette: key from one side, accent from the other (what makes facades and cars read)
-  const keyL = new DirectionalLight(pal.key, open ? 0.2 : def.theme === 'port' ? 1.2 : 0.6);
+  const keyL = new DirectionalLight(new Color(pal.key).lerp(new Color(0xffffff), 0.35), open ? 0.2 : def.theme === 'port' ? 1.2 : 0.55); // graphics 2026-12-08: a pure-neon key light flooded whole streets one colour; neon stays in the signs and windows
   keyL.position.set(-90, 38, 30);
   const accL = new DirectionalLight(pal.accent[0], open ? 0.2 : def.theme === 'port' ? 0.6 : 0.22);
   accL.position.set(70, 30, -60);

@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Graphics 5:** neon streets no longer drown in one colour (the Neon Strip used to turn everything magenta): buildings get a softer light, the neon stays in the signs and windows.
 - **Graphics 4:** street-lamp light cones fade from the lamp to the ground instead of showing as solid grey triangles; wheels are brushed gunmetal alloys instead of bright lilac discs; tyre sidewalls readable at night.
 - **Graphics 3, road surface:** the asphalt now has relief (grain, patch edges, fine cracks catch the light) on Medium and up, and in the rain the worn wheel tracks and oil stains shine like real wet tarmac instead of one even mirror. Race maps and Free Drive.
 - **More stutter fixes:** the automatic graphics quality no longer switches level in the middle of a race or drive (that recompiled every material, a short freeze exactly when the frame was already heavy, like a smoky drift); it waits for the next pause or menu. Resolution changes back up more slowly so it does not bounce.
