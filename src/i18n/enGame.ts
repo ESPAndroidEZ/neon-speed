@@ -13,7 +13,7 @@ export const EN_GAME = {
   'res.photo': 'PHOTO FINISH', 'res.split': 'Prize ${prize} · Drifting ${drift}',
   'res.top': 'Top speed', 'res.near': 'Near misses', 'res.slip': 'Slipstreams', 'res.clean': 'Clean corners',
   'res.tip': 'Tip: {name} (${price}). {why}',
-  'rp.watch': 'Watch replay', 'rp.title': 'REPLAY', 'rp.scrub': 'Replay position', 'rp.play': 'Play', 'rp.pause': 'Pause', 'rp.back': 'Back to results', 'rp.cam.chase': 'Chase cam', 'rp.cam.tv': 'TV cam', 'rp.cam.heli': 'Heli cam', 'rp.cam.bumper': 'Bumper cam',
+  'rp.watch': 'Watch replay', 'rp.title': 'REPLAY', 'rp.scrub': 'Replay position', 'rp.play': 'Play', 'rp.pause': 'Pause', 'rp.back': 'Back to results', 'rp.cam.chase': 'Chase cam', 'rp.cam.tv': 'TV cam', 'rp.cam.heli': 'Heli cam', 'rp.cam.bumper': 'Bumper cam', 'rp.reel': 'Highlights', 'rp.reelHint': 'Best 15 s ({o} overtakes, {n} near misses, {c} crashes) · H',
   'res.again': 'Race again', 'res.againKey': 'Race again (Enter)', 'res.menuKey': 'Menu (Esc)',
   'vs.accel': 'Accel', 'vs.top': 'Top', 'vs.slide': 'Slide', 'vs.grip': 'Grip', 'vs.you': 'You', 'vs.driver': 'Driver',
   'vs.target': 'Target', 'vs.against': 'Against', 'vs.points': '{n} points', 'vs.clock': 'The clock',

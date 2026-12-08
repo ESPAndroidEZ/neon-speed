@@ -65,6 +65,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - grade.ts (36) Per-weather look: exposure, bloom, colour grade and how strongly lights glow. Bad weath... | fn setGrade; const GRADES, grade; iface Grade
 - graphics.ts (93) Every graphics option. A preset fills all of them; the screen then lets each be changed... | fn sanitizeGraphics, applyGraphics, benchmark; const PRESETS, GRAPHICS, usePreset; iface Graphics, GraphicsHooks
 - guard.ts (71) Production hardening that must exist before anything else runs: | fn showErrorScreen, installGuard, watchContextLoss
+- highlights.ts (77) Highlight finder for replays (pure, no DOM, no three): the replay's first pass feeds mo... | class HighlightScan, MomentProbe; const MOMENT; type MomentKind
 - install.ts (65) "Install the app" support for the web build. | fn classifyInstall, installKind, runInstall, onInstallChange; type InstallKind
 - knockout.ts (38) Knockout (docs/nfs-vision.md section 2): every time the leader finishes a lap the car i... | class Knockout
 - lapCounter.ts (65) Lap logic from sequential track progress. Progress accumulates the wrapped change in ne... | class LapCounter
@@ -231,7 +232,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - radioHook.ts (40) DJ Switch's radio: feeds the race to the RadioDirector a few times per second and shows... | fn installRadio
 - recap.ts (13) "Previously..." cards before the first event of a season chapter: once per save, skippa... | fn playRecap
 - repAward.ts (16) REP for a finished race (story events pay half as much again; a failed story event a th... | fn repNote
-- replayPlayer.ts (121) Keyframe every 10 s: a seek restores the nearest one before the target and re-simulates... | class ReplayPlayer
+- replayPlayer.ts (152) Keyframe every 10 s: a seek restores the nearest one before the target and re-simulates... | class ReplayPlayer; const REEL_SECS
 - replayRec.ts (45) Everything outside the race state that shapes the player's physics: the resolved car (u... | fn capturePhysics, applyPhysics, beginRecording, lastReplay; iface ReplayPhysics, Replay
 - resultGap.ts (6) Gap to the winner for the results table: "+0.83" for a finisher behind the winner, "" f... | fn resultGap
 - roamActivities.ts (176) Free Drive activities (W5.4): speed cameras (and the drift zones and car meet that foll... | class RoamActivities
@@ -429,7 +430,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - polishCss.ts (31) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
-- replayBar.ts (94) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- replayBar.ts (98) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
 - results.ts (112) Story events add an objective verdict and their own buttons. | fn reopenResults; class ResultsScreen; const RESULT_ACTIONS; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
 - roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap

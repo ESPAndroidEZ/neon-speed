@@ -52,6 +52,8 @@ check('0.25x advances about a quarter as fast', slow.d > 0, `${slow.d} steps in 
 await page.evaluate(() => window.__rbGame.replay.nextCar());
 const name = await page.evaluate(() => window.__rbGame.replay.followName);
 check('follow another car', name && name !== 'You', name);
+const reel = await page.evaluate(async () => { const p = window.__rbGame.replay; const r = { ...p.reel, counts: { ...p.scan.counts } }; document.querySelector('.rb-rp button:nth-of-type(1)'); [...document.querySelectorAll('.rb-rp button')].find((b) => b.textContent === 'Highlights').click(); const cams = new Set(); const t0 = performance.now(); while (p.reelEnd >= 0 && performance.now() - t0 < 120000) { cams.add(p.cam.mode); await new Promise((x) => setTimeout(x, 250)); } return { ...r, cams: [...cams], stopped: p.paused && p.reelEnd === -1, at: p.k }; });
+check('Highlights plays the best 15 s, cuts cameras and stops by itself', reel.stopped && reel.cams.length >= 2 && reel.at - reel.start >= 15 * 60 - 2, `starts ${(reel.start / 60).toFixed(1)} s, score ${reel.score}, cams ${reel.cams.join('/')}, moments ${JSON.stringify(reel.counts)}`);
 await page.locator('.rb-rp button', { hasText: 'Back to results' }).click();
 const closed = await page.evaluate(() => ({ off: !document.body.classList.contains('rb-replay') && !document.querySelector('.rb-rp'), replay: window.__rbGame.replay }));
 check('Back closes the replay', closed.off && closed.replay === null);

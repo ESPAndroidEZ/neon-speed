@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Highlights** in the replay: the best 15 s of your race (overtakes, near misses, big drifts, nitro, crashes) with automatic TV-style camera cuts (key H).
 - **Watch replay** on the results screen: play, pause, scrub, 0.25x-2x, chase / TV / heli / bumper cameras, follow any car (keys: Space, arrows, C, V, Esc).
 - **Fixed: resuming a saved free race brought different rivals** (the save now remembers each rival's exact car, skill and upgrades).
 - **Races are recorded for replays** (groundwork, nothing visible yet): every race keeps its start and your inputs; replaying reproduces it exactly (186 s race = 63 KB).

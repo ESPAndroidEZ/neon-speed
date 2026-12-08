@@ -1,5 +1,6 @@
 import { ReplayCam, REPLAY_CAMS } from '../camera/replayCam';
 import { InputLog } from '../core/replayLog';
+import { HighlightScan, MomentProbe } from '../core/highlights';
 import { fillEnv, type PhysicsEnv } from '../physics/weatherLevels';
 import { createNeutralInput, type Weather } from '../types/game';
 import type { Game } from './game';
@@ -9,6 +10,9 @@ import { restoreGame } from './saveGame';
 
 /** Keyframe every 10 s: a seek restores the nearest one before the target and re-simulates the rest (< 10 s of physics). */
 const KF_EVERY = 600;
+/** Highlight reel length (s) and how long each camera holds before the reel cuts to the next one. */
+export const REEL_SECS = 15;
+const REEL_CUT = 3.75, REEL_CAMS = ['tv', 'chase', 'heli', 'bumper'] as const;
 interface Keyframe { k: number; race: unknown; weather: Weather; intensity: number; plan: { at: number; to: Weather } | null }
 
 /**
@@ -27,6 +31,12 @@ export class ReplayPlayer {
   /** Blend between the last two physics steps for the car views (slow motion stays smooth). */
   alpha = 1;
   readonly cam: ReplayCam;
+  /** Moments found in the first pass, and the best 15 s window (the highlight reel). */
+  readonly scan: HighlightScan;
+  readonly reel: { start: number; score: number };
+  /** Step where the reel stops, or -1 when not playing the reel; the reel cuts between cameras by itself. */
+  reelEnd = -1;
+  private reelCam = 0;
   private acc = 0;
   private readonly inp = createNeutralInput();
   private readonly env: PhysicsEnv = fillEnv({ name: 'CLEAR', grip: 1, fogDensity: 0, fogColor: 0, precipitation: 0, roadRoughness: 0, level: 'AGGRESSIVE', yawDampMul: 1, assistMul: 1, rearGripMul: 1, intensity: 1 }, 'CLEAR', 'AGGRESSIVE');
@@ -43,11 +53,16 @@ export class ReplayPlayer {
     game.rec = null;
     applyPhysics(rep.physics, game.tuning);
     this.cam = new ReplayCam(game.chase.camera, game.world.track.samples);
-    // one pass at full speed: keyframes for seeking (also proves the log runs to its end)
+    // one pass at full speed: keyframes for seeking and the moments for the highlight reel
+    this.scan = new HighlightScan(this.log.length);
+    const probe = new MomentProbe(), rm = (): Game['rm'] => game.rm;
     for (let k = 0; k < this.log.length; k++) {
       if (k % KF_EVERY === 0) this.frames.push(this.keyframe(k));
       this.tick(k);
+      const r = rm(), p = r.player, d = p.car.drift;
+      probe.step(this.scan, k, r.positionOf(p), r.rewards.seq, r.rewards.last, d.seq, d.last, p.car.drivetrain.nitroActive, Math.max(p.contact.impact, r.carImpact), p.finished);
     }
+    this.reel = this.scan.best(REEL_SECS, this.log.length);
     this.seek(0);
   }
 
@@ -97,6 +112,22 @@ export class ReplayPlayer {
     }
     this.alpha = this.k >= this.log.length ? 1 : Math.min(1, this.acc);
     if (this.k >= this.log.length) this.paused = true;
+    if (this.reelEnd >= 0) {
+      if (this.k >= this.reelEnd) { this.paused = true; this.reelEnd = -1; return; }
+      const c = Math.floor((this.k - this.reel.start) / (REEL_CUT * 60)) % REEL_CAMS.length;
+      if (c !== this.reelCam) { this.reelCam = c; this.cam.mode = REEL_CAMS[c]; this.cam.cut(); }
+    }
+  }
+
+  /** Plays the best 15 s at normal speed, cutting between cameras like a TV director. */
+  playReel(): void {
+    this.seek(this.reel.start / 60);
+    this.speed = 1;
+    this.paused = false;
+    this.reelEnd = this.reel.start + REEL_SECS * 60;
+    this.reelCam = 0;
+    this.cam.mode = REEL_CAMS[0];
+    this.follow = 0;
   }
 
   /** Called each display frame (Game.frame) instead of the chase camera. */

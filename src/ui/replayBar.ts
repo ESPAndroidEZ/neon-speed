@@ -46,8 +46,11 @@ function open(game: Game): void {
   const cam = h('button', 'rb-btn', '');
   const car = h('button', 'rb-btn', '');
   const back = h('button', 'rb-btn hot', t('rp.back'));
+  const reel = h('button', 'rb-btn', t('rp.reel'));
+  reel.title = t('rp.reelHint', { o: p.scan.counts.overtake, n: p.scan.counts.nearMiss, c: p.scan.counts.crash });
+  reel.addEventListener('click', () => { p.playReel(); sync(); });
   const gap = h('span', 'grow');
-  bar.append(tag, play, range, tm, spd, cam, car, gap, back);
+  bar.append(tag, play, range, tm, spd, cam, car, reel, gap, back);
   document.body.appendChild(bar);
   let dragging = false;
   const sync = (): void => {
@@ -59,10 +62,10 @@ function open(game: Game): void {
     cam.textContent = t(CAM_KEY[p.cam.mode]);
     car.textContent = p.followName;
   };
-  const toggle = (): void => { if (p.paused && p.k >= p.length) p.seek(0); p.paused = !p.paused; sync(); };
+  const toggle = (): void => { if (p.paused && p.k >= p.length) p.seek(0); p.reelEnd = -1; p.paused = !p.paused; sync(); };
   play.addEventListener('click', toggle);
   range.addEventListener('pointerdown', () => { dragging = true; });
-  range.addEventListener('input', () => { p.seek(Number(range.value)); sync(); });
+  range.addEventListener('input', () => { p.reelEnd = -1; p.seek(Number(range.value)); sync(); });
   range.addEventListener('change', () => { dragging = false; sync(); });
   cam.addEventListener('click', () => { p.nextCam(); sync(); });
   car.addEventListener('click', () => { p.nextCar(); sync(); });
@@ -73,6 +76,7 @@ function open(game: Game): void {
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { p.seek(p.time + (k === 'ArrowLeft' ? -5 : 5)); sync(); }
     else if (k === 'KeyC') { p.nextCam(); sync(); }
     else if (k === 'KeyV') { p.nextCar(); sync(); }
+    else if (k === 'KeyH') { p.playReel(); sync(); }
     else if (k === 'Escape' || k === 'Backspace') close();
     else if (k !== 'Enter' && k !== 'KeyR' && k !== 'KeyP') return;
     e.preventDefault();
