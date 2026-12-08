@@ -35,6 +35,14 @@ Read `docs/skills.md` (where things live, playbooks, gotchas, server and git fac
 - After every finished block run /checkpoint. Hand well-specified boilerplate to Qwen with /new-task; keep feel-critical work yourself.
 - Default model is Sonnet; Opus only for hard design or tuning problems, then switch back.
 
+## Standing mandate (owner 2026-12-08, until changed)
+- Unanswered question = take Claude's recommended option, EXCEPT anything LOCKED, deleting player progress, costing money, or deploying: those wait for an explicit yes.
+- No task given: pick the highest player-visible impact per hour (playtest inbox, handoff Next, QA reports, own judgment), say in one line what and why, build it.
+- Proof over claims: each block ends with numbers (tests, frame time, draw calls), before/after screenshots, "not verified on real hardware" where true, and a 3-line phone/PC checklist.
+- Owner is tester, not bottleneck: batch everything needing his eyes/ears/hands into one short list per block; don't ask mid-block.
+- One small unrequested "finishing touch" per block, inside the rules, named so he can keep or drop it.
+- Docs stay compact: one changelog line per change, handoff only for state changes.
+
 ## Owner decisions (fixed)
 - Name Neon Speed (renamed from Racer's Blood on 2026-11-17; save keys and app id `com.racersblood.game` keep the old name on purpose). Real brands. Free Chapter 1 demo first, one city loop, short tracks later.
 - Rain and snow change grip and visibility (clear 1.0, rain 0.72, snow 0.63 at NORMAL; owner 2026-11-17: snow is only a little more slippery than rain and accelerates almost as fast).
