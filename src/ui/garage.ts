@@ -13,6 +13,7 @@ import { onLangChange, t, tx } from '../i18n';
 import { garageLayout } from './garageConfig';
 import { carLevel, repLevel } from '../core/rep';
 import { speedText } from '../game/speedUnit';
+import { viewH, viewW } from '../core/viewRotation';
 
 export interface GarageDeps {
   store: SaveStore;
@@ -39,12 +40,12 @@ onLangChange(() => { langAt = performance.now(); });
 export function buildGarage(d: GarageDeps): HTMLElement {
   const root = h('div', 'rb-layer rb-garage-layer');
   // desktop: panel on the left, car on the right; narrow screens: bottom sheet
-  const wide = garageLayout(window.innerWidth) === 'side';
+  const wide = garageLayout(viewW(), viewH()) === 'side';
   root.style.justifyContent = wide ? 'center' : 'flex-end';
   root.style.alignItems = wide ? 'flex-start' : 'center';
-  root.style.padding = wide ? '0 0 0 max(24px,3vw)' : '0 0 2vh';
+  root.style.padding = wide ? '0 0 0 max(24px,3cqw)' : '0 0 2cqh';
   const panel = h('div', 'rb-panel rb-garage');
-  panel.style.cssText += ';width:min(400px,92vw);max-height:88vh;overflow:auto;text-align:center';
+  panel.style.cssText += ';width:min(400px,92cqw);max-height:88cqh;overflow:auto;text-align:center';
   root.append(panel);
   let idx = Math.max(0, CARS.findIndex((c) => c.id === d.store.data.selected));
   if (performance.now() - langAt < 400 && browsed >= 0) idx = browsed; // rebuilt by a language switch: keep the browsed car

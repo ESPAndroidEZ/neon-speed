@@ -16,7 +16,7 @@ export class LoadingCard {
     el.style.cssText += ';background:#020309;z-index:65;transition:opacity .5s;opacity:1';
     const tip = TIPS[this.bag.next()];
     el.append(h('div', 'rb-sub', t('loading')), h('div', '', tx(tip)));
-    (el.lastElementChild as HTMLElement).style.cssText = 'max-width:min(640px,88vw);text-align:center;font-size:clamp(16px,2.4vw,22px);font-style:italic;line-height:1.5';
+    (el.lastElementChild as HTMLElement).style.cssText = 'max-width:min(640px,88cqw);text-align:center;font-size:clamp(16px,2.4cqw,22px);font-style:italic;line-height:1.5';
     document.body.appendChild(el);
     window.setTimeout(() => (el.style.opacity = '0'), ms);
     window.setTimeout(() => el.remove(), ms + 600);

@@ -11,7 +11,7 @@ import { t, tx } from '../i18n';
 /** Rival duels (docs/nfs-vision.md): one card per rival with their car, map and weather; a first win takes their car and pays cash. */
 export function buildDuelMenu(d: { store: SaveStore; start: (duel: Duel) => void; onBack: () => void }): HTMLElement {
   const root = h('div', 'rb-layer dim');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3vh) 16px';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3cqh) 16px';
   root.append(h('h2', 'rb-title', t('duel.title')), h('div', 'rb-sub', t('duel.hint')));
   const level = repLevel(d.store.data.rep ?? 0);
   const row = h('div', 'rb-row');
@@ -19,7 +19,7 @@ export function buildDuelMenu(d: { store: SaveStore; start: (duel: Duel) => void
   for (const du of duelsFor(RIVALS)) {
     const rv = findRival(du.rival), car = findCar(rv.carId), done = !!d.store.data.career.flags[duelFlag(rv.id)], locked = level < du.level;
     const card = h('div', locked ? 'rb-card' : 'rb-card rb-pick');
-    card.style.cssText += ';width:min(250px,80vw);text-align:left' + (locked ? ';opacity:.7' : '');
+    card.style.cssText += ';width:min(250px,80cqw);text-align:left' + (locked ? ';opacity:.7' : '');
     const top = h('div');
     top.style.cssText = 'display:flex;gap:10px;align-items:center';
     top.append(portraitEl(rv.id, 'smirk', 52), h('div', '', `<div style="font-weight:900">${rv.name}</div><div class="rb-sub" style="letter-spacing:1px">${car.brand} ${car.name}</div>`));

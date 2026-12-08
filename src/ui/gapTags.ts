@@ -3,7 +3,7 @@ import { computeGaps, newGaps } from '../game/gapLogic';
 import type { Game } from '../game/game';
 import { t } from '../i18n';
 
-const CSS = `.rb-gap{position:absolute;right:var(--mr);top:calc(var(--mt) + clamp(76px,10.5vw,108px));text-align:right;font:800 clamp(12px,1.7vw,17px)/1.45 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s}
+const CSS = `.rb-gap{position:absolute;right:var(--mr);top:calc(var(--mt) + clamp(76px,10.5cqw,108px));text-align:right;font:800 clamp(12px,1.7cqw,17px)/1.45 system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s}
 .rb-gap.on{opacity:1}.rb-gap .up{color:var(--red,#ff3b4e)}.rb-gap .dn,.rb-gap .ah{color:var(--green,#3dff8a)}.rb-gap .bh{color:var(--red,#ff3b4e)}.rb-gap div{width:max-content;margin:3px 0 0 auto;padding:1px 10px;border-radius:8px;background:#050812bf}.rb-gap div:empty{display:none}`;
 
 const fmt = (s: number): string => s.toFixed(1);

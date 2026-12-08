@@ -13,7 +13,7 @@ export function openLayoutEditor(touch: TouchControls, prefs: ControlStore): voi
   const root = h('div', 'rb-layer');
   root.style.cssText += ';z-index:2700;background:#05060dd9;pointer-events:none;justify-content:flex-start;padding-top:max(10px,env(safe-area-inset-top));gap:8px';
   const bar = h('div', 'rb-row');
-  bar.style.cssText += ';pointer-events:auto;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(560px,60vw)';
+  bar.style.cssText += ';pointer-events:auto;flex-wrap:wrap;justify-content:center;gap:8px;max-width:min(560px,60cqw)';
   const set = (next: typeof c.layout): void => {
     for (const k of Object.keys(c.layout)) delete c.layout[k]; // same object: the drag handler keeps writing to it
     Object.assign(c.layout, next);

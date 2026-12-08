@@ -11,7 +11,7 @@ export const GARAGE_CONFIG = {
   main: { x: 0, y: 0 },
   menu: { x: 0.3, y: 0 },
   side: { x: 0.33, y: 0 },
-  sheet: { x: 0, y: 0 },
+  sheet: { x: 0, y: 0.45 }, // portrait: the car sits in the top part, above the bottom sheet (capped at 56 % of the height, fitCss)
   /** Width in px above which the garage uses the side panel; narrower screens use the bottom sheet. */
   sideLayoutMinWidth: 800,
   /** Orbit camera: distance (m), height (m), extra height per metre of distance, the point looked at (m, aims low so the car sits above menu panels), vertical fov, orbit speed (rad/s). */
@@ -28,4 +28,4 @@ export const GARAGE_CONFIG = {
 export type GarageLayout = 'main' | 'menu' | 'side' | 'sheet';
 
 /** Garage layout for a screen width. */
-export const garageLayout = (widthPx: number): GarageLayout => (widthPx > GARAGE_CONFIG.sideLayoutMinWidth ? 'side' : 'sheet');
+export const garageLayout = (widthPx: number, heightPx = 0): GarageLayout => (widthPx > GARAGE_CONFIG.sideLayoutMinWidth || widthPx > heightPx * 1.1 ? 'side' : 'sheet'); // any landscape uses the side panel (phoneCss narrows it)

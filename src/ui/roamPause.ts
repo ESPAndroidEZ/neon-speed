@@ -15,7 +15,7 @@ export function roamPause(a: { time: { label: () => string; cycle: () => void };
   const go = (fn: () => void) => () => { close(); fn(); };
   const time = button(a.time.label(), () => { a.time.cycle(); time.textContent = a.time.label(); });
   const panel = h('section', 'rb-panel');
-  panel.style.width = 'min(480px,94vw)';
+  panel.style.width = 'min(480px,94cqw)';
   const places = h('div', 'rb-row'), labels: [DistrictId, HTMLElement][] = [];
   places.style.cssText += ';flex-wrap:wrap;justify-content:center';
   for (const d of DISTRICTS) {

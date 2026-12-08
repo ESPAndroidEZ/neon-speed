@@ -12,7 +12,7 @@ const WEATHERS = ['CLEAR', 'RAIN', 'SNOW'] as const;
 /** Online screen: name, create or join a room by code; in the room the player list, the host's track and weather, and "Start race for everyone". */
 export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
   const root = h('div', 'rb-layer dim');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3vh) 14px max(20px,4vh)';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3cqh) 14px max(20px,4cqh)';
   const L = o.lobby;
   let code = '';
 
@@ -23,7 +23,7 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
     if (!L.inRoom) {
       const me = o.me();
       const panel = h('section', 'rb-panel');
-      panel.style.width = 'min(460px,94vw)';
+      panel.style.width = 'min(460px,94cqw)';
       const name = h('input') as HTMLInputElement;
       name.className = 'rb-input';
       name.maxLength = 16;
@@ -51,9 +51,9 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
     }
     const host = L.role === 'host';
     root.append(h('div', 'rb-sub', t('on.room')), h('div', 'rb-logo', L.code));
-    root.lastElementChild?.setAttribute('style', 'letter-spacing:10px;font-size:clamp(34px,8vw,56px)');
+    root.lastElementChild?.setAttribute('style', 'letter-spacing:10px;font-size:clamp(34px,8cqw,56px)');
     const list = h('section', 'rb-panel');
-    list.style.width = 'min(460px,94vw)';
+    list.style.width = 'min(460px,94cqw)';
     list.append(h('h3', '', t('on.players', { n: L.players.length, max: MAX_PLAYERS })));
     for (const p of L.players) {
       const tags = [p.id === L.hostId ? t('on.host') : '', p.id === L.me.id ? t('on.you') : ''].filter(Boolean).join(' · ');
@@ -65,7 +65,7 @@ export function buildOnlineMenu(o: Online, onBack: () => void): HTMLElement {
     if (L.players.length < 2) list.append(h('div', 'rb-sub', t('on.share')));
     root.append(list);
     const set = h('section', 'rb-panel');
-    set.style.width = 'min(460px,94vw)';
+    set.style.width = 'min(460px,94cqw)';
     const pick = (label: string, items: readonly { id: string; name: string }[], cur: string, onPick: (id: string) => void) => {
       const r = h('div', 'rb-row', `<span class="rb-lbl">${label}</span>`);
       r.style.flexWrap = 'wrap';

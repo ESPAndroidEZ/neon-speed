@@ -26,7 +26,7 @@ export function openEvents(store: SaveStore): void {
   if (!deps) return;
   const d = deps, level = repLevel(store.data.rep ?? 0), all = d.list();
   const root = h('div', 'rb-layer dim rb-events');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3vh) 16px;z-index:40;background:#05060df2'; // over the menu header and its buttons
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3cqh) 16px;z-index:40;background:#05060df2'; // over the menu header and its buttons
   const bar = h('div', 'rb-tabbar'), grid = h('div', 'rb-row');
   grid.style.cssText += ';align-items:stretch;justify-content:center';
   const close = (): void => { root.remove(); window.removeEventListener('keydown', onKey, true); };
@@ -39,7 +39,7 @@ export function openEvents(store: SaveStore): void {
       const best = kind === 'drift' ? store.data.trackBest[`${r.id}:drift`] : store.data.trackBest[`${r.id}:CLEAR`];
       const km = (((r.def.sprintEnd ?? 1) * r.length * (kind === 'circuit' || kind === 'drift' ? r.def.laps : 1)) / 1000).toFixed(1);
       const card = h('div', 'rb-card');
-      card.style.cssText += `;width:min(260px,86vw);text-align:left;display:flex;flex-direction:column;gap:6px;${open ? '' : 'opacity:.55'}`;
+      card.style.cssText += `;width:min(260px,86cqw);text-align:left;display:flex;flex-direction:column;gap:6px;${open ? '' : 'opacity:.55'}`;
       const badge = `<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:${MK[MARK[kind]]};color:#05060d;font:800 14px system-ui;margin-right:8px">${GLYPH[MARK[kind]] ?? ''}</span>`;
       card.append(h('div', '', `<div style="display:flex;align-items:center;font-size:19px;font-weight:900">${badge}${tx(r.def.name)}${won ? ' <span style="color:#3ddc97;margin-left:6px">✓</span>' : ''}</div>
         <div class="rb-sub">${t(`district.${r.district}` as StringKey)} · ${km} km${kind === 'drift' ? ` · ${t('ev.target', { n: (r.def.driftTarget ?? 0).toLocaleString() })}` : ''}</div>

@@ -23,8 +23,8 @@ const bar = (label: string, v: number, color: string): string =>
 function side(who: string, name: string, car: CarSpec, align: 'left' | 'right', color: string, tag: string): HTMLElement {
   const s = statsOf(car);
   const col = h('div');
-  col.style.cssText = `display:flex;flex-direction:column;gap:8px;align-items:${align === 'left' ? 'flex-start' : 'flex-end'};width:min(300px,42vw)`;
-  const head = h('div', '', `<div class="rb-sub" style="color:${color}">${tag}</div><div style="font-size:clamp(22px,4vw,34px);font-weight:900;font-style:italic">${name}</div><div class="rb-sub">${car.brand} ${car.name}</div>`);
+  col.style.cssText = `display:flex;flex-direction:column;gap:8px;align-items:${align === 'left' ? 'flex-start' : 'flex-end'};width:min(300px,42cqw)`;
+  const head = h('div', '', `<div class="rb-sub" style="color:${color}">${tag}</div><div style="font-size:clamp(22px,4cqw,34px);font-weight:900;font-style:italic">${name}</div><div class="rb-sub">${car.brand} ${car.name}</div>`);
   head.style.textAlign = align;
   const p = portraitEl(who, align === 'left' ? 'neutral' : 'smirk', 120);
   const bars = h('div', '', bar(t('vs.accel'), 1 - (s.accel - 3.5) / 3.5, color) + bar(t('vs.top'), (s.topKph - 180) / 120, color) + bar(t('vs.slide'), s.slide / 1.4, color) + bar(t('vs.grip'), (s.grip - 1) / 0.8, color));
@@ -43,25 +43,25 @@ export function showVersus(d: { player: CarSpec; weather: Weather; def: TrackDef
   layer.style.cssText += ';z-index:40;background:radial-gradient(ellipse at center,#05060dcc,#05060dff);cursor:pointer';
   const lead = [...d.rivalIds].map(findRival).sort((a, b) => b.skill - a.skill)[0];
   const row = h('div');
-  row.style.cssText = 'display:flex;gap:clamp(12px,4vw,60px);align-items:center;justify-content:center;width:100%';
+  row.style.cssText = 'display:flex;gap:clamp(12px,4cqw,60px);align-items:center;justify-content:center;width:100%';
   const mid = h('div');
   mid.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px';
   const cv = document.createElement('canvas');
   cv.width = 220;
   cv.height = 130;
-  cv.style.cssText = 'width:min(220px,28vw);opacity:.9';
+  cv.style.cssText = 'width:min(220px,28cqw);opacity:.9';
   drawOutline(cv, d.def);
-  mid.append(h('div', '', '<div style="font-size:clamp(40px,8vw,80px);font-weight:900;font-style:italic;color:#ff2a9d;text-shadow:0 0 30px #ff2a9d">VS</div>'), cv, h('div', 'rb-sub', `${d.def.name} · ${t(`weather.${d.weather}`).toLowerCase()}`));
+  mid.append(h('div', '', '<div style="font-size:clamp(40px,8cqw,80px);font-weight:900;font-style:italic;color:#ff2a9d;text-shadow:0 0 30px #ff2a9d">VS</div>'), cv, h('div', 'rb-sub', `${d.def.name} · ${t(`weather.${d.weather}`).toLowerCase()}`));
   row.append(side('rookie', t('vs.you'), d.player, 'left', '#18d8ff', t('vs.driver')));
   row.append(mid);
   const bark = lead ? BARKS[lead.id]?.[Math.floor(Math.random() * 4)] : undefined;
   if (lead) row.append(side(lead.id, lead.name, findCar(lead.carId), 'right', '#ff2a9d', t(`style.${lead.style}`)));
   else {
-    const clock = h('div', '', `<div class="rb-sub" style="color:#ff2a9d">${t(d.def.type === 'drift' ? 'vs.target' : 'vs.against')}</div><div style="font-size:clamp(24px,4vw,36px);font-weight:900;font-style:italic">${d.def.type === 'drift' ? t('vs.points', { n: (d.def.driftTarget ?? 0).toLocaleString() }) : t('vs.clock')}</div><div class="rb-sub">${tx(d.def.blurb).slice(0, 80)}…</div>`);
-    clock.style.cssText = 'width:min(260px,40vw);text-align:right';
+    const clock = h('div', '', `<div class="rb-sub" style="color:#ff2a9d">${t(d.def.type === 'drift' ? 'vs.target' : 'vs.against')}</div><div style="font-size:clamp(24px,4cqw,36px);font-weight:900;font-style:italic">${d.def.type === 'drift' ? t('vs.points', { n: (d.def.driftTarget ?? 0).toLocaleString() }) : t('vs.clock')}</div><div class="rb-sub">${tx(d.def.blurb).slice(0, 80)}…</div>`);
+    clock.style.cssText = 'width:min(260px,40cqw);text-align:right';
     row.append(clock);
   }
-  if (bark && lead) layer.append(h('div', '', `<div class="rb-sub" style="color:#ff2a9d">${t('vs.says', { name: lead.name })}</div><div style="font-size:20px;font-style:italic;max-width:min(620px,88vw);text-align:center">“${tx(bark)}”</div>`));
+  if (bark && lead) layer.append(h('div', '', `<div class="rb-sub" style="color:#ff2a9d">${t('vs.says', { name: lead.name })}</div><div style="font-size:20px;font-style:italic;max-width:min(620px,88cqw);text-align:center">“${tx(bark)}”</div>`));
   const others = d.rivalIds.filter((id) => id !== lead?.id);
   layer.append(row);
   if (others.length) {

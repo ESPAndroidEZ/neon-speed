@@ -28,13 +28,13 @@ function relBar(v: number): HTMLElement {
 /** Crew screen: bios (with the spoiler gate on Cain and DJ Switch) and the Red Hand Wall. */
 export function buildCrewMenu(store: SaveStore, onBack: () => void): HTMLElement {
   const root = h('div', 'rb-layer dim');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(18px,3vh) 16px';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(18px,3cqh) 16px';
   root.append(h('h2', 'rb-title', t('crew.title')));
   const career = store.data.career;
   const wall = document.createElement('canvas');
   wall.width = 960;
   wall.height = 300;
-  wall.style.cssText = 'width:min(900px,94vw);border-radius:8px;border:1px solid #d4141c88;box-shadow:0 0 24px #d4141c44';
+  wall.style.cssText = 'width:min(900px,94cqw);border-radius:8px;border:1px solid #d4141c88;box-shadow:0 0 24px #d4141c44';
   drawWall(wall, career.completed.length);
   root.append(h('div', 'rb-sub', t('crew.wall')), wall);
   const grid = h('div', 'rb-row');
@@ -42,7 +42,7 @@ export function buildCrewMenu(store: SaveStore, onBack: () => void): HTMLElement
   for (const c of CREW) {
     if (c.gate && !career.flags[c.gate]) continue;
     const card = h('div', 'rb-card');
-    card.style.cssText += `;cursor:default;width:min(270px,88vw);text-align:left;border-color:${hex(c.color)}66`;
+    card.style.cssText += `;cursor:default;width:min(270px,88cqw);text-align:left;border-color:${hex(c.color)}66`;
     const bio = tx(career.epilogueSeen && c.truth ? c.truth : career.endingSeen && c.revealed ? c.revealed : c.bio);
     const rel = career.rel[c.id] ?? 0;
     const mood = rel > 0 ? 'smirk' : rel < 0 ? 'angry' : 'neutral';

@@ -22,7 +22,7 @@ function eventCard(ev: StoryEvent, n: number, career: CareerState, start: (ev: S
   const done = career.completed.includes(ev.id);
   const open = isUnlocked(career, ev.id);
   const card = h('div', open ? 'rb-card rb-pick' : 'rb-card');
-  card.style.cssText += `;width:min(250px,86vw);text-align:left;opacity:${open ? 1 : 0.5};${open && !done ? 'border-color:#ff2a9d;box-shadow:0 0 22px #ff2a9d55' : ''}`;
+  card.style.cssText += `;width:min(250px,86cqw);text-align:left;opacity:${open ? 1 : 0.5};${open && !done ? 'border-color:#ff2a9d;box-shadow:0 0 22px #ff2a9d55' : ''}`;
   const car = ev.carId ? findCar(ev.carId) : null;
   const rivals = ev.rivals.length ? ev.rivals.map((r) => findRival(r).name).join(', ') : t('story.noRivals');
   const tag = done ? 'var(--green)' : open ? 'var(--magenta)' : 'var(--text-faint)';
@@ -44,7 +44,7 @@ export function buildStoryMenu(d: StoryMenuDeps): HTMLElement {
   const root = h('div', 'rb-layer dim');
   root.style.overflow = 'auto';
   root.style.justifyContent = 'flex-start';
-  root.style.padding = 'max(20px,4vh) 16px';
+  root.style.padding = 'max(20px,4cqh) 16px';
   const career = d.store.data.career;
   let n = 0;
   for (const [ch, title, tag] of [[1, CHAPTER.title, CHAPTER.tagline], [2, CHAPTER_2.title, CHAPTER_2.tagline], [3, CHAPTER_3.title, CHAPTER_3.tagline], [4, CHAPTER_4.title, CHAPTER_4.tagline], [5, CHAPTER_5.title, CHAPTER_5.tagline]] as const) {

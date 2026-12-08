@@ -33,7 +33,7 @@ export class ResultsScreen {
   constructor(parent: HTMLElement, handlers: { onAgain: () => void; onMenu?: () => void; tip?: () => string | null }) {
     this.handlers = handlers;
     this.root.className = 'rb-results';
-    this.root.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#05060dcc;color:#e8f6ff;font:600 clamp(12px,3.6vh,16px) system-ui,sans-serif;z-index:20;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box;overflow:auto';
+    this.root.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#05060dcc;color:#e8f6ff;font:600 clamp(12px,3.6cqh,16px) system-ui,sans-serif;z-index:20;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box;overflow:auto';
     parent.appendChild(this.root);
     current = this;
   }
@@ -58,8 +58,8 @@ export class ResultsScreen {
     const split = cs ? `<div style="font-size:.8em;opacity:.75;margin-bottom:8px">${t('res.split', { prize: cs.prize.toLocaleString(), drift: cs.drift.toLocaleString() })}</div>` : '';
     const pb = !extra && r.note ? [`<div style="color:#18d8ff;font-size:.9em">${r.note}</div>`] : [];
     const notes = pb.join('') + (tip ? [tip] : extra?.notes ?? []).map((n) => `<div style="color:#ffd27d">${n}</div>`).join('');
-    this.root.innerHTML = `<div style="min-width:min(340px,86vw);max-width:calc(100vw - 24px);max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;padding:clamp(14px,3vmin,28px) clamp(16px,4vmin,36px);border:1px solid #18d8ff55;border-radius:12px;background:#0a0d1cee;box-shadow:0 0 40px #18d8ff33">
-      <div style="font-size:clamp(30px,6vw,46px);font-style:italic;color:${color}">${head}</div>${verdict}
+    this.root.innerHTML = `<div style="min-width:min(340px,86cqw);max-width:calc(100cqw - 24px);max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;padding:clamp(14px,3cqmin,28px) clamp(16px,4cqmin,36px);border:1px solid #18d8ff55;border-radius:12px;background:#0a0d1cee;box-shadow:0 0 40px #18d8ff33">
+      <div style="font-size:clamp(30px,6cqw,46px);font-style:italic;color:${color}">${head}</div>${verdict}
       <table style="width:100%;margin:14px 0;border-collapse:collapse;line-height:1.8">${rows}</table>
       <div>${t('res.bestLap')} <b>${Number.isFinite(r.bestLap) ? fmt(r.bestLap) : '--'}</b> &nbsp; ${t('res.drift')} <b>${r.driftScore}</b></div>${splits}${st}
       <div id="rs-cash" style="font-size:30px;margin:10px 0 ${split ? '2px' : '10px'};color:var(--green)">+ $${r.cash.toLocaleString()}</div>${split}${notes}<div id="rs-lb" style="font-size:.8em;opacity:.8;color:#8fd8ff;min-height:1.2em"></div>
@@ -71,7 +71,7 @@ export class ResultsScreen {
       const b = document.createElement('button');
       b.textContent = label;
       b.className = `rb-btn${hot ? ' hot' : ''}`;
-      b.style.minWidth = 'min(200px,40vw)';
+      b.style.minWidth = 'min(200px,40cqw)';
       b.addEventListener('click', action);
       box?.appendChild(b);
     };

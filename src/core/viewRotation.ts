@@ -28,8 +28,4 @@ export const effectiveAngle = (osAngle: number): number => (VIEW.rot === 90 ? 90
 export const ROT_CSS = `html.rb-rot90 body,html.rb-rot-90 body{position:fixed!important;top:0;left:0;width:100dvh!important;height:100dvw!important;transform-origin:0 0}
 html.rb-rot90 body{transform:translateX(100dvw) rotate(90deg)}
 html.rb-rot-90 body{transform:translateY(100dvh) rotate(-90deg)}
-html.rb-rot90 #app,html.rb-rot-90 #app{width:100dvh!important;height:100dvw!important}
-html.rb-rot90 .rb-stack,html.rb-rot-90 .rb-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-html.rb-rot90 .rb-main .rb-btn,html.rb-rot-90 .rb-main .rb-btn{min-width:min(220px,30dvh);padding-top:8px;padding-bottom:8px}
-html.rb-rot90 .rb-layer .rb-row:has(>.rb-card.rb-pick),html.rb-rot-90 .rb-layer .rb-row:has(>.rb-card.rb-pick){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42dvh),1fr));gap:8px;width:100%;box-sizing:border-box}
-html.rb-rot90 .rb-layer .rb-row:has(>.rb-card.rb-pick)>.rb-card,html.rb-rot-90 .rb-layer .rb-row:has(>.rb-card.rb-pick)>.rb-card{min-width:0;width:auto!important;margin:0}`; // media queries still see the portrait screen: the short-landscape menu rules, mirrored for the turned page
+html.rb-rot90 #app,html.rb-rot-90 #app{width:100dvh!important;height:100dvw!important}`; // the menus need no copies of their rules here: UI CSS asks the body container (@container rb, cq units), which is landscape when turned

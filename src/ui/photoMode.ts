@@ -6,7 +6,7 @@ import { t, tx } from '../i18n';
 import { takePhoto } from './photo';
 import { h } from './uiKit';
 
-const CSS = `.rb-ph{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:31;width:min(260px,calc(100vw - 20px));display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;color:#e8f6ff;font:600 13px system-ui,sans-serif}
+const CSS = `.rb-ph{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:31;width:min(260px,calc(100cqw - 20px));display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;color:#e8f6ff;font:600 13px system-ui,sans-serif}
 .rb-ph label{display:flex;flex-direction:column;gap:2px}.rb-ph input{accent-color:#ff2a9d;height:28px}.rb-ph .rb-btn{min-width:0;min-height:44px;padding:0 12px}.rb-ph .row{display:flex;gap:6px}.rb-ph .row .rb-btn{flex:1 1 0}
 .rb-ph .on{outline:2px solid #ff2a9d}body.rb-photo .rb-rp{display:none!important}`;
 

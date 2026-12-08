@@ -8,8 +8,8 @@ import type { Game } from '../game/game';
 import { t } from '../i18n';
 
 const KEY = 'ns.coach';
-const CSS = `.rb-coach{position:fixed;left:50%;bottom:max(130px,18vh);transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#050812b3;
-border:2px solid #18d8ff88;color:#e8f6ff;font:800 clamp(13px,1.8vw,17px)/1.2 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+const CSS = `.rb-coach{position:fixed;left:50%;bottom:max(130px,18cqh);transform:translateX(-50%);padding:8px 16px;border-radius:12px;background:#050812b3;
+border:2px solid #18d8ff88;color:#e8f6ff;font:800 clamp(13px,1.8cqw,17px)/1.2 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
 .rb-coach.on{opacity:1}`;
 
 function load(): CoachMemory {

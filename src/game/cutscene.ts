@@ -14,15 +14,15 @@ import type { Game } from './game';
  * its per-frame update to `frame` while a cutscene runs, so the clock is the game's frame time.
  */
 const CSS = `.rb-cut{position:fixed;inset:0;z-index:3500;pointer-events:none;font-family:system-ui,sans-serif;color:#fff}
-.rb-cut .bar{position:absolute;left:0;right:0;height:11vh;background:#000;transition:transform .8s ease}
-.rb-cut .top{top:0;transform:translateY(-100%)}.rb-cut .bot{bottom:0;transform:translateY(100%);display:flex;align-items:center;justify-content:center;padding:0 6vw}
+.rb-cut .bar{position:absolute;left:0;right:0;height:11cqh;background:#000;transition:transform .8s ease}
+.rb-cut .top{top:0;transform:translateY(-100%)}.rb-cut .bot{bottom:0;transform:translateY(100%);display:flex;align-items:center;justify-content:center;padding:0 6cqw}
 .rb-cut.on .top,.rb-cut.on .bot{transform:none}
-.rb-cut .cap{text-align:center;font-weight:700;font-size:clamp(14px,2.6vw,22px);line-height:1.3;text-shadow:0 0 8px #000;min-height:2.6em;opacity:0;transition:opacity .25s}
+.rb-cut .cap{text-align:center;font-weight:700;font-size:clamp(14px,2.6cqw,22px);line-height:1.3;text-shadow:0 0 8px #000;min-height:2.6em;opacity:0;transition:opacity .25s}
 .rb-cut .cap.show{opacity:1}.rb-cut .cap b{display:block;font-size:.72em;letter-spacing:.22em;text-transform:uppercase;margin-bottom:2px}
 .rb-cut .card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity .7s;text-align:center}
-.rb-cut .card{background:radial-gradient(ellipse 75% 38% at 50% 50%,#000b,#0000 72%)}.rb-cut .card.show{opacity:1}.rb-cut .card i{font-style:normal;font-weight:800;letter-spacing:.4em;font-size:clamp(14px,2.8vw,24px);color:#fff;text-shadow:0 0 12px #18d8ff,0 0 4px #000}
-.rb-cut .card strong{font-size:clamp(30px,8vw,84px);font-style:italic;font-weight:900;text-shadow:0 0 18px #ff2a9d,0 0 50px #ff2a9d88}
-.rb-cut .skip{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(11vh + 10px);pointer-events:auto;min-width:0;padding:6px 14px;font-size:12px}
+.rb-cut .card{background:radial-gradient(ellipse 75% 38% at 50% 50%,#000b,#0000 72%)}.rb-cut .card.show{opacity:1}.rb-cut .card i{font-style:normal;font-weight:800;letter-spacing:.4em;font-size:clamp(14px,2.8cqw,24px);color:#fff;text-shadow:0 0 12px #18d8ff,0 0 4px #000}
+.rb-cut .card strong{font-size:clamp(30px,8cqw,84px);font-style:italic;font-weight:900;text-shadow:0 0 18px #ff2a9d,0 0 50px #ff2a9d88}
+.rb-cut .skip{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(11cqh + 10px);pointer-events:auto;min-width:0;padding:6px 14px;font-size:12px}
 .rb-cut .fade{position:absolute;inset:0;background:#000;opacity:1;transition:opacity .9s}`;
 
 export interface CutsceneDeps { game: Game; cast: Cast | null }

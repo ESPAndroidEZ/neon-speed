@@ -9,7 +9,7 @@ export interface OutrunHud { show(name: string): void; update(youLead: boolean, 
  */
 export function outrunHud(): OutrunHud {
   const root = h('div', 'rb-panel');
-  root.style.cssText = 'position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);z-index:13;display:none;flex-direction:column;align-items:center;gap:4px;padding:6px 14px;min-width:min(300px,80vw);font:700 13px var(--font,system-ui);color:#ffd1ea;pointer-events:none';
+  root.style.cssText = 'position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);z-index:13;display:none;flex-direction:column;align-items:center;gap:4px;padding:6px 14px;min-width:min(300px,80cqw);font:700 13px var(--font,system-ui);color:#ffd1ea;pointer-events:none';
   const line = h('div', '');
   const bar = h('div', '');
   bar.style.cssText = 'position:relative;width:100%;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden';

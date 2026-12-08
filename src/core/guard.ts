@@ -20,9 +20,9 @@ export function showErrorScreen(message: string): void {
     'background:#05060df2;color:#e8f6ff;font:600 16px/1.4 system-ui,sans-serif;text-align:center';
   const safe = message.replace(/[<>&]/g, '').slice(0, 160);
   el.innerHTML =
-    '<div style="font:900 italic clamp(26px,6vw,44px) system-ui;color:#fff;text-shadow:0 0 18px #ff2a9d">' + t('guard.title') + '</div>' +
+    '<div style="font:900 italic clamp(26px,6cqw,44px) system-ui;color:#fff;text-shadow:0 0 18px #ff2a9d">' + t('guard.title') + '</div>' +
     '<div style="max-width:440px;opacity:.85">' + t('guard.body') + '</div>' +
-    `<code style="max-width:90vw;opacity:.5;font-size:12px;word-break:break-word">${safe}</code>`;
+    `<code style="max-width:90cqw;opacity:.5;font-size:12px;word-break:break-word">${safe}</code>`;
   const btn = (label: string, fn: () => void): HTMLButtonElement => {
     const b = document.createElement('button');
     b.textContent = label;

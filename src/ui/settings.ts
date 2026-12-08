@@ -68,7 +68,7 @@ export function applySettings(d: Omit<SettingsDeps, 'onBack'>): void {
 export function buildSettings(d: SettingsDeps): HTMLElement {
   const s = d.store.data.settings;
   const root = h('div', 'rb-layer dim');
-  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3vh) max(12px,env(safe-area-inset-right)) max(20px,4vh) max(12px,env(safe-area-inset-left))';
+  root.style.cssText += ';overflow:auto;justify-content:flex-start;padding:max(16px,3cqh) max(12px,env(safe-area-inset-right)) max(20px,4cqh) max(12px,env(safe-area-inset-left))';
   root.append(h('h2', 'rb-title', t('set.title')));
   const slider = (label: string, key: 'volume' | 'sfxVolume' | 'engineVolume' | 'musicVolume'): HTMLElement => {
     const row = h('div', 'rb-row', `<span class="rb-lbl">${label}</span>`);

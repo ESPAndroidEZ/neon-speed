@@ -1,11 +1,14 @@
 /** Design tokens of docs/ui-style.md as CSS custom properties. Injected once by `injectCss` (uiKit); every screen may use `var(--...)`. */
 export const THEME_CSS = `
+/* <body> is the size container "rb": UI CSS uses @container rb (...) and cqw/cqh/cqmin instead of @media and vw/vh, so a
+   page turned to landscape on a portrait phone (core/viewRotation) gets exactly the landscape layout (2026-12-09) */
+body{container:rb / size}
 :root{
   --bg:#05060d; --panel:#0a0d1ccc; --panel-solid:#0a0d1c; --line:#18d8ff55;
   --cyan:#18d8ff; --magenta:#ff2a9d; --violet:#7a2fd6; --amber:#ffb347; --green:#7dff9a; --red:#ff5470;
   --text:#e8f6ff; --text-dim:#e8f6ffb3; --text-faint:#e8f6ff66;
   --font:system-ui,'Segoe UI',Roboto,sans-serif;
-  --fs-xs:11px; --fs-sm:13px; --fs-md:16px; --fs-lg:22px; --fs-xl:clamp(28px,5vw,44px); --fs-hero:clamp(44px,9vw,96px);
+  --fs-xs:11px; --fs-sm:13px; --fs-md:16px; --fs-lg:22px; --fs-xl:clamp(28px,5cqw,44px); --fs-hero:clamp(44px,9cqw,96px);
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:40px;
   --radius:10px; --radius-sm:6px;
   --glow-cyan:0 0 22px #18d8ff66; --glow-magenta:0 0 22px #ff2a9d66;
