@@ -13,7 +13,7 @@ const first = mk('mat_body');
 g.add(first, mk('glass'), mk('tyre'), new Mesh(new BoxGeometry(1, 1, 1), first.material));
 const bodies = upgradeCarMaterials(g, { env: null });
 const mats = g.children.map((c) => (c as Mesh).material as MeshPhysicalMaterial);
-check('body is clearcoated physical, envMapIntensity 1.5', mats[0] instanceof MeshPhysicalMaterial && mats[0].clearcoat === 1 && mats[0].clearcoatRoughness <= 0.05 && mats[0].envMapIntensity === 1.5, '');
+check('body is clearcoated physical, envMapIntensity 2.5 (env-map emitters dimmed 2026-12-08, the paint reflects more of it)', mats[0] instanceof MeshPhysicalMaterial && mats[0].clearcoat === 1 && mats[0].clearcoatRoughness <= 0.05 && mats[0].envMapIntensity === 2.5, '');
 check('glass is dark, glossy, translucent', mats[1].roughness < 0.1 && mats[1].opacity < 1 && mats[1].transparent, '');
 check('tyre is rubber', mats[2].roughness > 0.9 && mats[2].clearcoat === 0, '');
 check('shared materials are converted once', mats[0] === mats[3] && bodies.length === 1, `${bodies.length} body mat`);
