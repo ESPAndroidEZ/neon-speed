@@ -1,4 +1,6 @@
 import type { Game } from '../game/game';
+import type { Engine } from '../core/engine';
+import { openPhoto } from './photoMode';
 import { ReplayPlayer } from '../game/replayPlayer';
 import { lastReplay } from '../game/replayRec';
 import { t } from '../i18n';
@@ -7,7 +9,7 @@ import { RESULT_ACTIONS, reopenResults } from './results';
 import { clipMime, deliverClip, recordClip } from './clipExport';
 
 const SPEEDS = [0.25, 0.5, 1, 2] as const;
-const CAM_KEY = { chase: 'rp.cam.chase', tv: 'rp.cam.tv', heli: 'rp.cam.heli', bumper: 'rp.cam.bumper' } as const;
+const CAM_KEY = { chase: 'rp.cam.chase', tv: 'rp.cam.tv', heli: 'rp.cam.heli', bumper: 'rp.cam.bumper', photo: 'rp.photo' } as const;
 const CSS = `body.rb-replay #hud,body.rb-replay .rb-tc,body.rb-replay .rb-combo,body.rb-replay .rb-cg,body.rb-replay .rb-results{display:none!important}
 .rb-rp{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(960px,calc(100vw - 20px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#0a0d1cdd;border:1px solid #18d8ff44;box-shadow:0 0 30px #18d8ff22;color:#e8f6ff;font:600 14px system-ui,sans-serif}
 .rb-rp input[type=range]{flex:1 1 200px;min-width:140px;accent-color:#ff2a9d;height:32px}
@@ -20,12 +22,12 @@ const clock = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(
  * followed car and Back. Keys: Space pause, Left/Right 5 s, C camera, V car, Esc back (taken before the podium's own
  * Enter/Esc keys). The HUD and touch controls hide while it is open.
  */
-export function installReplay(game: Game): void {
-  if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__rbReplay = () => open(game); // labs: tests/lab/replay.mjs
-  RESULT_ACTIONS.push({ label: () => t('rp.watch'), show: () => (lastReplay()?.log.length ?? 0) > 120 && !game.replay, action: () => open(game) });
+export function installReplay(game: Game, engine: Engine): void {
+  if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__rbReplay = () => open(game, engine); // labs: tests/lab/replay.mjs
+  RESULT_ACTIONS.push({ label: () => t('rp.watch'), show: () => (lastReplay()?.log.length ?? 0) > 120 && !game.replay, action: () => open(game, engine) });
 }
 
-function open(game: Game): void {
+function open(game: Game, engine: Engine): void {
   const rep = lastReplay();
   if (!rep) return;
   const state = game.state;
@@ -50,6 +52,8 @@ function open(game: Game): void {
   const reel = h('button', 'rb-btn', t('rp.reel'));
   reel.title = t('rp.reelHint', { o: p.scan.counts.overtake, n: p.scan.counts.nearMiss, c: p.scan.counts.crash });
   reel.addEventListener('click', () => { p.playReel(); sync(); });
+  const photo = h('button', 'rb-btn', t('rp.photo'));
+  photo.addEventListener('click', () => { window.removeEventListener('keydown', onKey, true); openPhoto(p, engine, () => { window.addEventListener('keydown', onKey, true); sync(); }); });
   const clip = h('button', 'rb-btn', t('rp.clip'));
   if (!clipMime()) clip.hidden = true; // no MediaRecorder (old Safari): no button
   let recording = false;
@@ -67,7 +71,7 @@ function open(game: Game): void {
     sync();
   });
   const gap = h('span', 'grow');
-  bar.append(tag, play, range, tm, spd, cam, car, reel, clip, gap, back);
+  bar.append(tag, play, range, tm, spd, cam, car, reel, clip, photo, gap, back);
   document.body.appendChild(bar);
   let dragging = false;
   const sync = (): void => {

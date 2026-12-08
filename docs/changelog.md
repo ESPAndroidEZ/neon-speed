@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-08
+- **Photo mode** in the replay: orbit the car (drag, wheel or pinch), height, zoom, background blur, the three looks, then save a PNG without any UI.
 - **Save clip** in the replay: records the 15 s highlights as a video with game sound (MP4 where the browser can, else WebM); phones open the share sheet.
 - **Highlights** in the replay: the best 15 s of your race (overtakes, near misses, big drifts, nitro, crashes) with automatic TV-style camera cuts (key H).
 - **Watch replay** on the results screen: play, pause, scrub, 0.25x-2x, chase / TV / heli / bumper cameras, follow any car (keys: Space, arrows, C, V, Esc).

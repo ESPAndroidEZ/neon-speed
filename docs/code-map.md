@@ -43,7 +43,7 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - cameraStyle.ts (20) Street camera: stays closer and lower at speed, follows the heading a little faster, bi... | fn chaseStyle; const STREET_CAM
 - chaseCam.ts (186) Fraction of the slip angle the camera yaw follows. | fn createChaseTuning; class ChaseCam; iface ChaseTuning
 - cinematicCam.ts (195) Engine's camera. The cinematic rig and the chase rig share it. | class CinematicCam; iface CinematicOptions
-- replayCam.ts (82) Trackside posts: one every POST_GAP metres, on a pole leaning just over the road edge (... | class ReplayCam; const REPLAY_CAMS; type ReplayCamMode
+- replayCam.ts (104) Trackside posts: one every POST_GAP metres, on a pole leaning just over the road edge (... | class ReplayCam; const REPLAY_CAMS; type ReplayCamMode
 - shotSampler.ts (44) Working pose: a CameraPose plus roll (radians). | fn buildCurves, samplePath, addShake; const makePose, copyPose; iface Pose
 - shots.ts (105) Circular orbit around the subject. `angle` 0 = in front of the nose; increasing angle s... | fn createIntroShots, createFlybyShots; iface OrbitPath, SplinePath, CameraShot; type Pair, ShotPath
 ## src/core
@@ -427,11 +427,12 @@ One line per file: `name (lines) description | exports by kind`. Search here bef
 - pauseMenu.ts (108) Extra buttons under the list (full screen, recalibrate tilt); nulls are skipped. | class PauseMenu; iface PauseHandlers
 - phoneCss.ts (19) Phone fixes from the UI audit (docs/ui-story.md): short landscape screens get a narrow ... | const PHONE_CSS
 - photo.ts (63) What photo mode needs from the engine: the canvas and a way to draw one more frame of t... | fn photoName, takePhoto, photoButton; iface PhotoSource
+- photoMode.ts (92) Photo mode inside a replay: the replay pauses, the camera orbits the followed car (drag... | fn openPhoto
 - playerCode.ts (30) Settings rows for server saving: the player code (copy it, or type another to load that... | fn playerCodeRows
 - polishCss.ts (31) GUI polish round (owner 2026-11-23: "make the GUI better looking"): menu hierarchy, hor... | const POLISH_CSS
 - portraits.ts (130) Draw hair behind (`back`) or in front of (`front`) the face. | fn drawPortrait, portraitEl
 - repChip.ts (14) Top-right header of the menus: the REP level with its bar, and the cash. | fn menuHeader
-- replayBar.ts (115) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
+- replayBar.ts (119) Post-race replay screen: "Watch replay" on the results opens it; a bar with play/pause,... | fn installReplay
 - results.ts (112) Story events add an objective verdict and their own buttons. | fn reopenResults; class ResultsScreen; const RESULT_ACTIONS; iface ResultsExtra
 - roamCss.ts (66) Free Drive overlay styles in the menu style (docs/ui-style.md): glass pills, cyan hairl... | fn injectRoamCss; const ROAM_CSS, ICON_RESPAWN, ICON_MAP, ICON_PAUSE
 - roamFullMap.ts (128) What the minimap owns and the full map reads. | fn fullMap; const ROAD_COL, MK, GLYPH; iface Marker, MapState, FullMap

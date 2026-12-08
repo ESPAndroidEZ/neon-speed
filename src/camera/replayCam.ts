@@ -1,7 +1,7 @@
 import { MathUtils, type PerspectiveCamera, Vector3 } from 'three';
 import type { TrackSample } from '../types/game';
 
-export type ReplayCamMode = 'chase' | 'tv' | 'heli' | 'bumper';
+export type ReplayCamMode = 'chase' | 'tv' | 'heli' | 'bumper' | 'photo';
 export const REPLAY_CAMS: readonly ReplayCamMode[] = ['chase', 'tv', 'heli', 'bumper'];
 
 /** Trackside posts: one every POST_GAP metres, on a pole leaning just over the road edge (street circuits have facades at the kerb). */
@@ -21,9 +21,14 @@ export class ReplayCam {
   private readonly want = new Vector3();
   private post = -1;
   private snap = true;
+  /** Photo mode's free orbit around the car: yaw (rad, 0 = behind), pitch (rad above the horizon), distance (m), field of view. */
+  readonly orbit = { yaw: 0.6, pitch: 0.18, dist: 7, fov: 45 };
+
+  private readonly track: readonly TrackSample[];
 
   constructor(cam: PerspectiveCamera, track: readonly TrackSample[]) {
     this.cam = cam;
+    this.track = track;
     let len = 0;
     for (let i = 1; i < track.length; i++) len += Math.hypot(track[i].position.x - track[i - 1].position.x, track[i].position.z - track[i - 1].position.z);
     const step = Math.max(1, Math.round((track.length * POST_GAP) / Math.max(1, len))), n = Math.floor(track.length / step);
@@ -45,7 +50,16 @@ export class ReplayCam {
   update(dt: number, x: number, y: number, z: number, h: number, speed: number): void {
     const fx = Math.sin(h), fz = Math.cos(h), c = this.cam;
     let fov = 60, ease = 6;
-    if (this.mode === 'tv') {
+    if (this.mode === 'photo') {
+      const o = this.orbit, a = h + Math.PI + o.yaw, cp = Math.cos(o.pitch);
+      // street circuits have facades at the kerb: pull the camera in until it stands over the road (or above the roofs)
+      let d = o.dist;
+      for (let i = 0; i < 10 && d > 2 && o.pitch < 0.9 && this.onRoad(x, z) && !this.onRoad(x + Math.sin(a) * d * cp, z + Math.cos(a) * d * cp); i++) d *= 0.85;
+      this.want.set(x + Math.sin(a) * d * cp, y + 0.7 + Math.sin(o.pitch) * d, z + Math.cos(a) * d * cp);
+      this.look.set(x, y + 0.7, z);
+      fov = o.fov;
+      ease = 1000;
+    } else if (this.mode === 'tv') {
       let best = -1, bd = Infinity;
       for (let p = 0; p < this.posts.length / 3; p++) {
         const dx = this.posts[p * 3] - x, dz = this.posts[p * 3 + 2] - z, d = dx * dx + dz * dz;
@@ -78,5 +92,13 @@ export class ReplayCam {
     c.position.copy(this.pos);
     c.lookAt(this.look);
     if (Math.abs(c.fov - fov) > 0.01) { c.fov = fov; c.updateProjectionMatrix(); }
+  }
+
+  /** Is (x, z) over the road (centre line +- half width + 1 m)? Photo mode only: a plain search over the samples. */
+  private onRoad(x: number, z: number): boolean {
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < this.track.length; i++) { const p = this.track[i].position, d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = i; } }
+    const s = this.track[best];
+    return Math.abs((x - s.position.x) * -s.tangent.z + (z - s.position.z) * s.tangent.x) <= s.width / 2 + 1;
   }
 }

@@ -60,6 +60,22 @@ const file = await dl;
 let clipInfo = 'no download';
 if (file) { const to = `logs/replay/sample-clip-${tier}.${file.suggestedFilename().split('.').pop()}`; await file.saveAs(to); const { statSync } = await import('node:fs'); clipInfo = `${to}, ${(statSync(to).size / 1024).toFixed(0)} KB`; }
 check('Save clip records the highlights to a video file', !!file && !clipInfo.includes(' 0 KB'), clipInfo);
+await page.evaluate(() => { const p = window.__rbGame.replay; for (let t = 4; t < p.duration; t += 0.5) { p.seek(t); const s = window.__rbGame.rm.player.car.state; if (Math.abs(s.speed) > 12 && p.cam.onRoad(s.position.x, s.position.z)) break; } p.paused = true; }); // a moment where the car is driving on the road
+await page.locator('.rb-rp button', { hasText: 'Photo mode' }).click();
+await page.waitForTimeout(800);
+const cvBox = await page.locator('#app canvas').boundingBox();
+await page.mouse.move(cvBox.x + 300, cvBox.y + 300); await page.mouse.down(); await page.mouse.move(cvBox.x + 520, cvBox.y + 260, { steps: 6 }); await page.mouse.up();
+await page.evaluate(() => { const r = document.querySelectorAll('.rb-ph input[type=range]')[2]; r.value = '0.6'; r.dispatchEvent(new Event('input')); });
+await page.waitForTimeout(2500);
+await page.screenshot({ path: `logs/replay/${tier}-photo-ui.png` });
+const pdl = page.waitForEvent('download', { timeout: 60000 }).catch(() => null);
+await page.locator('.rb-ph button', { hasText: 'Photo' }).first().click();
+const pf = await pdl;
+if (pf) await pf.saveAs(`logs/replay/${tier}-photo.png`);
+const ph = await page.evaluate(() => ({ yaw: window.__rbGame.replay.cam.orbit.yaw, passes: window.__rbGame.d.engine.composer.passes.length }));
+await page.locator('.rb-ph button', { hasText: 'Done' }).click();
+const after = await page.evaluate(() => ({ passes: window.__rbGame.d.engine.composer.passes.length, mode: window.__rbGame.replay.cam.mode, panel: !!document.querySelector('.rb-ph') }));
+check('photo mode: drag orbits, depth of field pass only while open, PNG saved, Done restores', !!pf && ph.yaw !== 0.6 && ph.passes === after.passes + 1 && after.mode !== 'photo' && !after.panel, `yaw ${ph.yaw.toFixed(2)}, passes ${ph.passes} -> ${after.passes}`);
 await page.locator('.rb-rp button', { hasText: 'Back to results' }).click();
 const closed = await page.evaluate(() => ({ off: !document.body.classList.contains('rb-replay') && !document.querySelector('.rb-rp'), replay: window.__rbGame.replay }));
 check('Back closes the replay', closed.off && closed.replay === null);
