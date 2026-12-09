@@ -54,4 +54,20 @@ body:has(.rb-garage-layer) .rb-np{bottom:auto!important;top:calc(max(10px,env(sa
 .rb-tune .rb-row>.rb-sub,.rb-tune .rb-panel>h3:has(+canvas){text-transform:none;letter-spacing:.3px}.rb-tune .rb-row>.rb-sub{font-size:12.5px}
 .rb-lang .ls{display:none}
 @container rb (max-width:520px){.rb-lang .lf{display:none}.rb-lang .ls{display:inline}.rb-lang .rb-btn{padding:4px 10px!important}}
+/* Short landscape phones (iPhone 15 Pro in Safari: 852 x 340-393; owner 2026-12-09: story + free race screens 'suck'):
+   Back goes to the top-left corner (no sticky band across the cards), titles shrink, pick cards become compact tiles:
+   small map preview, 2-line blurb, tighter padding, so a whole row of choices fits without scrolling. */
+@container rb (max-height:430px){
+.rb-layer>.rb-back{position:fixed!important;top:max(6px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));bottom:auto!important;min-width:0!important;min-height:40px!important;padding:4px 16px!important;z-index:33;box-shadow:0 2px 10px #0009}
+.rb-layer:not(.rb-pause):has(>.rb-back)::after{display:none}
+.rb-hdr{left:auto!important;background:none!important}
+.rb-layer:has(>.rb-back){padding-bottom:max(10px,env(safe-area-inset-bottom))!important;padding-top:max(52px,calc(env(safe-area-inset-top) + 46px))!important;gap:6px!important}
+.rb-layer .rb-title{font-size:22px!important;margin:0!important}
+.rb-layer>.rb-sub{font-size:11px;margin:0}
+.rb-layer .rb-row:has(>.rb-card.rb-pick){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(178px,1fr))!important;gap:8px!important;width:100%}
+.rb-layer .rb-row:has(>.rb-card.rb-pick)>.rb-card{min-width:0!important;width:auto!important;margin:0!important;padding:8px 10px!important;font-size:12px!important;line-height:1.3!important}
+.rb-card.rb-pick canvas,.rb-card.rb-pick img{max-height:50px!important;width:auto!important;max-width:100%;margin:0 auto;display:block}
+.rb-card.rb-pick div[style*="font-size:22px"],.rb-card.rb-pick div[style*="font-size:26px"]{font-size:16px!important;margin-top:4px!important}
+.rb-card.rb-pick div[style*="line-height:1.35"],.rb-card.rb-pick p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0!important}
+}
 `;
