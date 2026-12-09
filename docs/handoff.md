@@ -7,7 +7,7 @@ Updated: 2026-11-25 (Underground round stages 1-4 built, tested and DEPLOYED as 
 
 ## Next
 1. Owner on a long break (2026-12-08). On return: the HOOK, not new systems (short sessions, visible next goal after every race, friends' ghosts/boards); ask before self-assigning big features. Real players already tested and liked it.
-2. Deploy fc719b8 (Fable UI round, merged) once `npm run visual` passes on it (owner approved); then real-phone check of the owner's 3-line list in changelog 2026-12-09.
+2. DEPLOYED 2e54242 on 2026-12-09 (Fable UI round + iPhone landscape fix; viewport + visual ALL PASS, live-check phones PASS). Owner: real-phone check of the 3-line list in changelog 2026-12-09.
 3. Open graphics: facade variety / interiors, sky, LOW glow sprites, garage stage; drift-ring lap board reset (owner yes); .wav MIME (admin request).
 
 ## Done

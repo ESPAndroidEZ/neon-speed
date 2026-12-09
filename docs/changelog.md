@@ -3,6 +3,7 @@
 Updated at every checkpoint. One short section per working day or session. Technical detail is in `docs/handoff.md` (Done) and `docs/skills.md`.
 
 ## 2026-12-09
+- **DEPLOYED as 2e54242** (Fable UI round + iPhone-size landscape fix).
 - **iPhone-size landscape (e.g. iPhone 15 Pro in Safari):** Story and Free Race screens show compact cards four per row (small map preview, two-line description), Back sits in the top-left corner instead of a band across the cards, titles are smaller: the whole list fits with little or no scrolling.
 - **Free Drive is marked "(beta)"** in the main menu (Spanish "Conducción libre (beta)").
 - **Phones held upright now get the real landscape layout:** the turned page used to keep phone-portrait rules (main menu cut off, garage panel half off-screen, smaller text); every menu and HUD rule now asks the game's own landscape box instead of the portrait screen.
